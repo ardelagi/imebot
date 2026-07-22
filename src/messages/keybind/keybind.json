@@ -1,0 +1,59 @@
+{
+  "keybind": {
+    "channel": "1382018949910102068",
+    "sections": [
+      {
+        "text": "## ⌨️ LIST KEYBIND IME ROLEPLAY\n-# Referensi tombol praktis untuk memudahkan bermain di dalam kota.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🎮 KEYBOARD (OTOT)\n**`F1`** — Radial Menu\n**`F2`** — Inventory\n**`F3`** — Emote Menu\n**`F8`** — Command Menu\n**`F10`** — HUD Menu\n**`1`–`5`** — Shortcuts Inventory\n**`LALT`** — Otot Mata (View ID / Kantong)\n**`LCTRL`** — Jongkok\n**`T`** — Chat\n**`ESC / P`** — Map & Settings\n**`Y`** — Mode Suara\n**`CAPS`** — Radio Talk\n**`M`** — On/Off Mesin Kendaraan\n**`L`** — Lock / Unlock Kendaraan\n**`J`** — Toggle Animasi Senjata\n**`H`** — Toggle Ammo HUD\n**`K`** — Clothing Menu\n**`B`** — Seatbelt (Mobil) / Menunjuk in game\n**`N`** — Push To Talk *(tidak perlu jika Voice Activated aktif)*\n**`X`** — Angkat Tangan / Cancel Progress\n**`BACKSPACE`** — Cancel UI",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## ➕ TAMBAHAN\n**`5`** — Makan\n**`2`** — Buka HP\n**`/`** — Buka HP Lipat\n**`3`** — Buku Panduan\n**`F3`** + `/e [emote]` — Emote List *(contoh: `/e hug`)*\n**`Alt Kiri`** + Klik — Lihat Kantong via Otot Mata",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 💻 COMMAND\n-# Gunakan via **T** atau **F8** jika T tidak bisa digunakan.\n\n**`/me`** — Aksi karakter\n**`/do`** — Deskripsi situasi\n**`/ooc`** — Chat OOC\n**`/scene`** — Membuat scene world\n**`/job`** — Melihat job\n**`/cash`** — Melihat uang di kantong\n**`/bank`** — Melihat uang di bank\n**`/docs`** — Membuka dokumen\n**`/anchor`** — Turunkan jangkar\n**`/aim`** — Ganti Aim Animation *(gang / hillbilly / default)*\n**`/record`** — Mulai record Rockstar\n**`/clip`** — Stop record Rockstar\n**`/saveclip`** — Simpan clip\n**`/delclip`** — Hapus clip\n**`/editor`** — Rockstar Editor\n**`/e [nama emote]`** — Mainkan animasi\n**`/streamermode`** — Streamer Mode *(matikan musik)*\n**`/streamermode2`** — Matikan atau filter suara speaker / boombox\n**`/maps`** — Ganti maps\n**`/report`** — Kirim report ke admin\n**`/aimedic`** — Kirim sinyal kecemasan jika sekarat\n**`/fixui`** — Perbaiki kursor hilang / stuck\n**`/reloadskin`** — Refresh tampilan karakter\n**`/clearstuckprops`** — Hapus prop yang nyangkut di badan\n**`/fps`** — Atur grafik ke Low / Very Low\n**`/givekeys`** — Berikan kunci kendaraan\n**`/hudmenu`** — Buka pengaturan HUD\n**`/terjebak`** — Keluar dari ruangan saat spawn di tempat aneh",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🚨 EMERGENCY\n**`/911 [laporan]`** — Kirim laporan ke polisi\n**`/311 [lokasi + keterangan]`** — Kirim sinyal ke EMS\n**`/511 [kendala + lokasi + kendaraan]`** — Kirim sinyal ke mekanik *(jika tersedia)*",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🚁 HELIKOPTER\n**`E`** — Toggle Cam\n**`SPACE`** — Lock Cam\n**`G`** — Spotlight\n**`X`** — Rappel",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 📻 DISPATCH SYSTEM (UNTUK PETUGAS)\n**`U`** — Open / Close Dispatch\n**`I`** — Move Dispatch\n**`,`** — MDT Calls\n**`.`** — Dispatch Calls\n**`O`** — Panic Button",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🚓 POLICE ONLY\n**`H`** — Megaphone *(dari dalam mobil)*\n**`F6`** — Toggle Radar\n**`F7`** — Edit Radar\n**`/callsign [nomor]`** — Set ID Callsign\n**`/vehcallsign [kode]`** — Set ID Kendaraan\n**`/jailcp`** — Jail Menu\n**`/anklet`** — Pasang gelang GPS\n**`/ankletlocation [citizen_id]`** — Cek posisi GPS gelang"
+      }
+    ]
+  }
+}

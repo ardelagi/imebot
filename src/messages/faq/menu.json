@@ -1,0 +1,31 @@
+{
+  "faq-menu": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 🗂️ DAFTAR ISI FAQ\n-# Klik link di bawah untuk langsung melompat ke topik yang kamu cari."
+      },
+      {
+        "text": "**🎮 Tutorial**\n1. [Tutorial Starterpack](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104426216783974)\n2. [Tutorial Pawnshop](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104453140021462)\n3. [Mengganti Karakter / Akun Rockstar](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104428783571110)",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**🔧 Masalah Teknis**\n4. [Gagal Masuk / CURL Error / Download Error](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104455924781218)\n5. [Internet Kencang tapi Susah Connect](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104459213111497)\n6. [\"You Must Open Discord\" Error](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104463659208765)\n7. [Crash Rockstar Editor](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104467136413828)\n8. [Error: Could Not Load CitizenGame.dll](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104469531234516)\n9. [Error: Steam Rejected Authentication](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104470982590544)\n10. [Error: Couldn't Start Resource](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104472639082536)\n11. [Kenapa Setiap Badai Harus Download Lagi?](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104491463119020)",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**❓ Lainnya**\n12. [Barang Hilang Setelah Pingsan / Crash](https://discord.com/channels/1357345255728480356/1495100443926466771/1495104457418211430)",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      }
+    ]
+  }
+}

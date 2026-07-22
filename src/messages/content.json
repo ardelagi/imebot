@@ -1,0 +1,548 @@
+{
+  "discord-rules": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## DISCORD RULES\nHarap membaca dan mematuhi seluruh peraturan di bawah ini. Aturan ini dibuat untuk menjaga server tetap aman, tertib, dan nyaman bagi semua member.\n\n**1. KETENTUAN UMUM**\n- Seluruh anggota terikat dengan **Discord Terms of Service** dan **Community Guidelines**.\n- Bahasa utama adalah **Bahasa Indonesia**. Bahasa Inggris diperbolehkan selama sopan dan mudah dipahami.\n- Hormati semua member dan staff. Tidak ada toleransi untuk sikap merendahkan atau memprovokasi.\n\n**2. PERILAKU DI SERVER**\n- Perlakukan orang lain dengan sopan dan wajar.\n- Dilarang membuat orang lain merasa tidak nyaman.\n- Konten yang dilarang: NSFW, SARA, rasisme, ujaran kebencian, dan provokasi.\n- Nama panggilan, avatar, bio, dan isi pesan wajib **SFW**.\n\n**3. SIKAP & KEDISIPLINAN**\n- Gunakan akal sehat. Tidak perlu mencari celah aturan.\n- Diskusi diperbolehkan, selama masih sehat dan tidak menyerang pribadi.\n- Toxic, memprovokasi, atau mengganggu orang lain di chat, voice, maupun DM tidak diperbolehkan.\n\n**4. INTERAKSI DENGAN STAFF**\n- Staff memiliki wewenang memberikan **warning / mute / kick / ban** kepada pelanggar.\n- Admin berhak mengambil tindakan tanpa harus berdebat panjang.\n- Dilarang spam tag atau DM ke staff.\n- Staff boleh menghentikan atau memindahkan topik obrolan demi menjaga suasana kondusif.\n\n**5. ATURAN CHANNEL**\n- Dilarang membagikan undangan server lain atau promosi eksternal.\n- Gambar dan video hanya boleh di channel **media** atau channel yang ditentukan.\n- Dilarang spam pesan, spam tag, atau spam reaction.\n- Tidak boleh membagikan informasi pribadi orang lain dalam bentuk apa pun.\n\n**6. PRIVASI & KEAMANAN**\n- Dilarang menyebarkan cheat, mod berbahaya, atau file yang dapat merugikan orang lain.\n- Membocorkan data pribadi (nama, foto, alamat, nomor, keluarga, dll.) akan dikenakan tindakan berat.\n- Jika ada pihak yang meminta data pribadi, segera laporkan ke staff."
+      }
+    ]
+  },
+  "pelanggaran-sanksi": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## PELANGGARAN & SANKSI"
+      },
+      {
+        "text": "**PELANGGARAN RINGAN**\nContoh:\n- Spam teks ringan / emoji berlebihan\n- Tag staff sembarangan\n- Bahasa tidak sopan yang tidak disengaja\n\n**Sanksi:** Warning → Timeout 10–60 menit",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**PELANGGARAN SEDANG**\nContoh:\n- Toxic ringan\n- Perdebatan yang tidak sehat\n- Promosi terselubung\n\n**Sanksi:** Timeout 1–24 jam → Kick jika berulang",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**PELANGGARAN BERAT**\nContoh:\n- Promosi server lain\n- Menghina staff atau komunitas\n- Hoaks, fitnah, dan provokasi\n- Rasisme, pelecehan, dan konten ilegal\n- Mengacaukan ketertiban server\n\n**Sanksi:** Ban permanen tanpa peringatan",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## CATATAN\n- Tindakan dan keputusan staff bersifat mutlak.\n- Jika merasa ada salah paham, ajukan laporan dengan sopan melalui sistem tiket.\n- Server ini dibuat untuk komunitas yang sehat. Gunakan dengan bijak."
+      }
+    ]
+  },
+  "tips-warga-baru": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## TIPS UNTUK WARGA BARU (WAJIB DIBACA)"
+      },
+      {
+        "text": "**1. Baca Semua Ketentuan**\nPastikan kamu sudah membaca seluruh rules pada channel berikut:\n- <#1357364219716047009>\n- <#1357364913655382276>\n- <#1357364683686023410>",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**2. Wajib Memiliki Role Discord**\nAgar dapat mengakses channel dan server FiveM IME Roleplay:\n- **Role IME Roleplay** — Didapatkan melalui channel:\n  https://discord.com/channels/1204973330449567774/1236271445437321216 di server discord.gg/motionime\n- **Role Civilian** — Diperoleh dengan klik tombol di bawah untuk membuka seluruh channel di Discord ini.\n\nJika salah satu role tidak dimiliki, kamu akan gagal masuk ke server.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**3. Urutan Masuk ke Server FiveM**\n1. Buka **Discord** (bukan Discord Web / Browser)\n2. Buka **Steam**\n3. Buka **FiveM**\n4. Join server **IME Roleplay**\n\nJika Discord belum terbuka atau tidak login, sistem tidak akan membaca role kamu dan kamu akan gagal masuk.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**4. Gunakan Channel Sesuai Fungsi**\nContoh:\n- <#1370450287193620560> — Untuk pembahasan OOC\n- <#1390311057951821874> — AI untuk bertanya seputar kota, tutorial, bantuan, dan informasi lainnya.\n\nGunakan channel sesuai namanya agar tidak salah tempat dan tidak mengganggu member lain."
+      }
+    ]
+  },
+  "role-civilian": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## Take Role Civilian\n\nKlik tombol di bawah untuk mendapatkan role **Civilian** dan membuka akses seluruh channel di server ini.\n\nRole ini wajib dimiliki agar kamu dapat:\n- Mengakses semua channel Discord\n- Masuk ke server FiveM IME Roleplay\n\n-# Pastikan kamu sudah membaca rules server sebelum mengambil role."
+      }
+    ]
+  },
+  "kunci-gerbang": {
+    "channel": "1414252955640791060",
+    "sections": [
+      {
+        "text": "## Aturan Wajib Sebelum Masuk ke Server FiveM IME Roleplay"
+      },
+      {
+        "text": "-\nUntuk memastikan koneksi dan proses verifikasi berjalan lancar saat masuk ke server FiveM IME Roleplay, ikuti aturan berikut secara lengkap.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**1. Wajib Memiliki Role di Discord**\nAgar dapat terverifikasi dan masuk ke server, kamu wajib memiliki role berikut:\n- **Role Motion Life** — Didapatkan melalui channel https://discord.com/channels/1204973330449567774/1236271445437321216 di server discord.gg/motionime\n- **Role Civilian** — Didapatkan melalui channel https://discord.com/channels/1357345255728480356/1357362772043895107 di server discord.gg/imeroleplay\n\nTanpa kedua role ini, kamu tidak akan bisa masuk ke server FiveM IME Roleplay.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**2. Buka Discord Sebelum FiveM**\nDiscord harus dalam keadaan aktif dan login sebelum kamu membuka FiveM. Jika tidak, proses integrasi Discord–FiveM tidak akan berjalan dan kamu akan gagal masuk ke server.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**3. Jangan Jalankan Discord sebagai Administrator**\nMenjalankan Discord dengan mode Administrator dapat menyebabkan integrasi Discord dan FiveM gagal. Pastikan kamu membuka Discord secara normal (tanpa klik kanan → \"Run as Administrator\").",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "***Jika kamu tidak mengikuti aturan ini, kamu kemungkinan besar akan menerima pesan kesalahan seperti:***\n- \"No Valid Role (Motion Life)\"\n- \"No Valid Role (Civilian)\"\n\nPastikan semua langkah dilakukan dengan benar sebelum mencoba masuk ke server."
+      }
+    ]
+  },
+  "kamus-dasar-1": {
+    "channel": "1494919654555127809",
+    "sections": [
+      {
+        "text": "## 📖 KAMUS DASAR ROLEPLAY\n-# Panduan istilah-istilah yang sering digunakan dalam Roleplay"
+      },
+      {
+        "text": "## Istilah Umum Roleplay\n- **IC (In-Character)** — Bertindak atau berbicara sebagai karakter dalam game, bukan sebagai diri sendiri.\n  - Contoh: *\"Bro, lu masuk wilayah gue tanpa izin!\"* (IC sebagai anggota geng)\n- **OOC (Out-of-Character)** — Bertindak atau berbicara sebagai pemain di dunia nyata, bukan karakter.\n  - Contoh: *\"Guys, server lag nih, OOC dulu ya.\"*\n- **Mixing** — Melakukan RP dengan menggunakan informasi dari OOC, atau membahas hal OOC di dalam RP (info dari streaming, Discord, dll.).\n  - Contoh: Tiba-tiba datang ke lokasi yang diketahui dari streaming orang lain.\n- **RP (Roleplay)** — Memerankan karakter dengan cerita, tindakan, dan dialog realistis sesuai dunia game.\n- **Metagaming** — Menggunakan informasi OOC untuk keuntungan IC. Misalnya, mengetahui lokasi musuh dari Discord.\n- **Power Gaming** — Melakukan tindakan tidak realistis untuk keuntungan. Misalnya, bertahan tanpa cedera setelah ditabrak mobil.\n- **Non-Fear RP** — Bertindak tanpa rasa takut di situasi berbahaya. Misalnya, menantang polisi saat ditodong senjata.\n- **RDM (Random Deathmatch)** — Menyerang atau membunuh tanpa alasan IC.\n- **VDM (Vehicle Deathmatch)** — Menggunakan kendaraan untuk menyerang tanpa alasan IC.\n- **NLR (New Life Rule)** — Lupakan kejadian RP sebelumnya setelah koma atau respawn. Dilarang kembali ke lokasi konflik selama 30 menit.\n- **CK (Character Kill)** — Kematian permanen karakter dengan persetujuan. Biasanya kehilangan aset IC dan ganti nama.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## Istilah Badside (Gang / Mafia)\n- **Badside** — Kelompok kriminal seperti geng, mafia, atau preman yang beroperasi di Red Zone.\n- **Family / Keluarga** — Istilah mafia untuk kelompok terorganisir. Contoh: *\"This is family business, bro.\"*\n- **OG** — Pemimpin gang, mengatur strategi.\n- **UnderOG** — Wakil pemimpin gang.\n- **Presiden** — Pemimpin MC, mengatur strategi.\n- **Wakil Presiden** — Wakil pemimpin MC.\n- **Don / Boss** — Pemimpin tertinggi mafia.\n- **Underboss / Wakil** — Wakil pemimpin mafia, mengelola operasi harian.\n- **Capo / Ketua Lapangan** — Pemimpin tim kecil dalam mafia.\n- **Soldier / Anggota Inti** — Anggota resmi mafia yang menjalankan tugas kriminal.\n- **Associate / Pemula / Prospect / Hangaound** — Anggota baru yang belum resmi, bertugas menyelesaikan tugas kecil.\n- **Preman** — Istilah lokal untuk anggota geng atau kriminal yang menguasai wilayah.\n- **Respect / Hormat** — Prinsip mafia untuk menunjukkan loyalitas kepada keluarga atau sekutu.\n- **Omertà** — Kode diam mafia. Dilarang snitching (membocorkan rahasia) ke polisi.\n- **Snitching / Ngadu** — Membocorkan rahasia kelompok ke polisi atau musuh. Biasanya punya konsekuensi IC berat.\n- **Jaga Wilayah** — Mengontrol area tertentu (misalnya Red Zone) untuk kekuasaan atau bisnis.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "kamus-dasar-2": {
+    "channel": "1494919654555127809",
+    "sections": [
+      {
+        "text": "## Istilah Kriminal\n- **Warung Robbery / Ngerampok Warung** — Merampok toko kecil (warung) di Red Zone, hanya boleh menggunakan pistol.\n  - Contoh: *\"Ayo hit warung di Davis, bro, cepet duit!\"*\n- **Heist / Perampokan Besar** — Perampokan terorganisir seperti bank (Fleeca, Pacific) atau fasilitas besar (Bobcat, Maze Bank).\n- **Uang Jaga** — Uang \"perlindungan\" yang diminta dari bisnis atau warga dengan alur RP, bukan pembegalan.\n  - Contoh: *\"Warung lu aman kalau bayar jaga tiap minggu, paham?\"*\n- **Duit Haram** — Uang dari aktivitas kriminal seperti jual narkoba atau perampokan.\n- **Pencucian Uang** — Menyembunyikan duit haram melalui bisnis legal IC (misalnya warung, bengkel).\n- **Boosting** — Mencuri kendaraan untuk tujuan kriminal, biasanya dengan alur RP.\n- **Sandera** — Menyandera seseorang untuk tuntutan RP. Dilarang pakai sandera palsu atau hanya untuk uang berulang (Power Gaming).",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## Slang Budaya Campuran\n- **Homie / Bro** — Teman atau sekutu dalam geng atau mafia.\n  - Contoh: *\"Chill, homie, ini wilayah kita.\"*\n- **Opps / Musuh** — Lawan atau geng lain.\n  - Contoh: *\"Opps masuk Grove Street, siapin senjata!\"*\n- **Capisce / Paham** — Mengerti. Sering digunakan oleh mafia.\n  - Contoh: *\"Bayar jaga, capisce?\"*\n- **Stackin' Paper / Ngejar Duit** — Mengumpulkan uang dari aktivitas kriminal.\n- **Tribute / Uang Jaga** — Pembayaran untuk \"perlindungan\" dari mafia atau geng.\n- **Clash / Bentrok** — Konflik antar geng. Misalnya gang war.\n  - Contoh: *\"Lu masuk wilayah gue, siap clash, bro!\"*\n- **Piece / Pistol** — Senjata api, biasanya pistol dalam konteks perampokan.\n  - Contoh: *\"Bawa piece, kita hit warung malam ini.\"*",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## Istilah Lokasi\n- **Green Zone** — Area rumah sakit, kantor polisi, gedung pemerintahan, tempat kerja disnaker, dan instansi lainnya. Pengecualian berlaku untuk RP besar yang sudah dibangun lama. **(Hanya berlaku untuk instansi whitelist)**\n- **TKP (Tempat Kejadian Perkara)** — Lokasi perampokan atau kejahatan. Wajib menunggu polisi minimal 5 menit jika belum tiba.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "kamus-dasar-3": {
+    "channel": "1494919654555127809",
+    "sections": [
+      {
+        "text": "## Istilah Interaksi\n- **Negosiasi / Ngobrol** — Berbicara dengan polisi atau pihak lain untuk menyelesaikan konflik IC.\n  - Contoh: *\"Pak, kita bisa bicarakan dulu soal ini.\"*\n- **Suap / Deal** — Menawarkan uang atau keuntungan ke polisi untuk menghindari masalah.\n  - Contoh: *\"Officer, kita deal berapa biar ini selesai?\"*\n- **Lost Visual** — Polisi kehilangan pandangan terhadap perampok setelah ±10 menit pengejaran. Perampok boleh ganti pakaian.\n- **IC (In Character)** — Segala bentuk aktivitas, informasi, dan interaksi yang berkaitan langsung dengan karakter yang kamu perankan dalam dunia roleplay. Nama, latar belakang, dan segala hal yang menyangkut kehidupan karakter di dunia game adalah bagian dari IC dan harus dipisahkan dari kehidupan nyata.\n- **OOC (Out Of Character)** — Segala hal yang berasal dari luar dunia roleplay, termasuk informasi tentang dirimu di dunia nyata seperti tempat tinggal, kehidupan pribadi, atau pendapat pribadi. Informasi ini tidak boleh dibawa masuk ke alur cerita roleplay.\n- **Mixing** — Ketika kamu mencampur-adukkan informasi dari dunia nyata (OOC) ke dalam karakter dan cerita di dalam game (IC). Misalnya, kamu menonton livestream seseorang lalu informasi tersebut kamu masukkan ke dalam kota tanpa alur yang jelas.\n- **Refuse RP** — Tindakan menolak jalannya roleplay yang sedang berlangsung secara sepihak tanpa alasan yang valid. Tindakan ini tidak menghargai skenario yang telah dibangun bersama.\n- **Bug Abuse** — Tindakan memanfaatkan celah atau kesalahan dalam sistem game untuk keuntungan pribadi. Sangat dilarang dan akan dikenakan sanksi. Jika menemukan bug, segera laporkan ke admin.\n- **Non-RP Behavior** — Perilaku yang tidak mencerminkan sikap dan reaksi realistis karakter dalam situasi yang dihadapi. Misalnya, tidak menunjukkan rasa takut saat dijadikan sandera.\n- **Competitive RolePlay** — Sikap memainkan roleplay seolah-olah ini adalah ajang menang atau kalah, bukan sebuah alur cerita bersama.\n- **Zona Hijau** — Area publik yang ramai digunakan untuk roleplay pelayanan masyarakat seperti RS, kantor polisi, balai kota, bengkel, dan area spawn. Pemain diharapkan tetap menjaga etika dan tidak mengganggu skenario RP lain.\n- **Zona Merah** — Zona untuk roleplay berisiko tinggi, terutama kriminalitas. Semua pemain yang berada di zona merah harus siap menerima konsekuensi roleplay yang berat secara IC."
+      }
+    ]
+  },
+  "kamus-dasar-4": {
+    "channel": "1494919654555127809",
+    "sections": [
+      {
+        "text": "- **Force CK (Karakter Kill Paksa)** — Tindakan memaksa pemain lain untuk melakukan Character Kill tanpa persetujuan. Tidak dibenarkan dalam roleplay, kecuali dalam kondisi yang diatur resmi oleh server. Force CK hanya diperbolehkan jika dilakukan oleh pihak berwenang melalui proses RP yang jelas, seperti hukuman mati.\n- **CK (Character Kill)** — Penghapusan permanen karakter yang dimainkan. Karakter yang sudah CK tidak boleh lagi digunakan. Jika ingin bermain kembali, wajib membuat karakter baru yang tidak memiliki keterkaitan apa pun dengan karakter sebelumnya.\n- **RMT (Real Money Trading)** — Praktik jual beli item, uang, kendaraan, akun, atau aset virtual menggunakan uang asli. Dilarang keras. Satu-satunya transaksi yang diperbolehkan adalah melalui sistem donasi resmi server. Pelanggaran dapat berujung pada banned permanen tanpa peringatan.\n- **Penyalahgunaan Fitur** — Menggunakan sistem atau fasilitas dalam kota tidak sesuai fungsi dan tujuannya. Misalnya, menggunakan fitur iklan untuk mencari EMS atau mengobrol bebas di luar konteks iklan.\n- **VDM** — Menabrak warga dengan sengaja menggunakan kendaraan apa pun. Contoh: ada warga bergerombol lalu ditabrak hingga pingsan.\n- **RDM** — Tindakan menyerang atau membunuh orang lain tanpa alasan IC yang jelas, hanya untuk kesenangan pribadi. Contoh: tiba-tiba menembak warga di jalan tanpa ada alur cerita.\n- **Meta Unlock** — Karakter baru harus benar-benar dimulai dari nol. Tidak mengenal siapapun, tidak mengetahui apapun, dan tidak memiliki hubungan keluarga dengan orang yang ada di kota. Hubungan seperti adik, kakak, atau anak hanya bisa terjalin setelah saling mengenal lama di dalam kota.\n- **Keyboard / Tombol = Otot** — Dalam roleplay, keyboard dianggap sebagai otot. Contoh: *\"untuk membuka pintu mobil harus otot apa?\"* → *\"itu pakai otot F\"*. Dilarang menggunakan kata \"pencet\" atau \"teken\".\n- **OTOT MATA (ALT)** — Tombol ALT kiri digunakan untuk interaksi dengan NPC, objek, atau pemain. Disebut \"otot mata\" dalam roleplay.\n- **Kantong = No ID Player** — Untuk mengetahui nomor ID pemain lain, gunakan istilah \"nomor kantong\". Contoh: *\"eh kamu nomor kantong berapa?\"*\n- **Headphone = Kuping** — Dalam roleplay, headphone disebut kuping. Contoh: *\"kok aku gak bisa denger apa-apa ya\"* → *\"mungkin kuping-nya bermasalah, coba copot pasang dulu\"*\n- **Microphone = Tenggorokan** — Dalam roleplay, mikrofon disebut tenggorokan.\n- **Mouse = Tikus** — Dalam roleplay, mouse disebut tikus.\n- **Device = Otak** — Dalam roleplay, perangkat (PC/laptop) disebut otak.\n- **Keram** — Istilah untuk memukul secara tidak sengaja. Contoh: *\"maaf, tidak sengaja, tangan saya keram\"*\n- **Loading Asset = Mikir** — Saat baru masuk server dan mengalami lag karena download asset. Contoh: *\"maaf, saya baru masuk kota dan masih harus banyak mikir\"*\n- **Lag = Melambat** — Saat mengalami lag, disebut melambat. Contoh: *\"bentar, saya melambat ini\"*"
+      }
+    ]
+  },
+  "kamus-dasar-5": {
+    "channel": "1494919654555127809",
+    "sections": [
+      {
+        "text": "- **FPS = Kedipan** — FPS dalam roleplay disebut kedipan. Contoh: *\"otak baru saya bisa nembus kedipan sampai 144\"*\n- **Ping (Jaringan) = PingPong** — Ping jaringan disebut pingpong. Contoh: *\"maaf, saya melambat karena pingpong lagi tinggi\"*\n- **PL (Packet Loss) = Pelangi / Paket Lontong** — Packet loss disebut pelangi atau paket lontong. Contoh: *\"maaf, paket lontong saya tinggi nih\"*\n- **Time Out / Keluar dari Game = Kesantet** — Tiba-tiba keluar dari game tanpa keinginan sendiri (RTO, down server, kick, dll.). Contoh: *\"tadi aku kesantet karena pingpong tinggi\"*\n- **Koneksi Internet / Provider = Satelit** — Provider internet disebut satelit. Contoh: *\"kamu pakai satelit apa?\"*\n- **Melamun = AFK** — Karakter tidak digerakkan karena pemainnya sedang AFK. Contoh: *\"bentar ya, mau melamun sebentar\"*\n- **Diri Kita di Real Life = Arwah** — Pemain menyebut diri mereka di dunia nyata sebagai arwah. Contoh: *\"arwah saya sekarang umurnya...\"*\n- **Cheater yang Rusuh = Alien** — Jika ada cheater yang merusak server, disebut alien.\n- **Streaming / Vlog = Nge Drone** — Bermain sambil streaming disebut nge drone. Merekam disebut lempar drone.\n- **Relog = Migrasi / Cuci Muka** — Restart game disebut migrasi. Contoh: *\"aku mau migrasi sebentar\"*\n- **Maintenance Server = Badai** — Saat server melakukan reset atau maintenance.\n- **Keluar dari Server / Game = Tidur / Keluar Kota** — Menyudahi sesi bermain disebut tidur atau keluar kota.\n- **Delay Antar Player = Beda Mata** — Perbedaan posisi real-time antar pemain akibat lag. Contoh: *\"maaf, tadi ke tabrak karena beda mata\"*\n- **/me** — Digunakan untuk menjelaskan tindakan atau ekspresi karakter secara naratif (IC). Contoh: `/me mengeluarkan dompet dari saku celana`\n- **/do** — Digunakan sebagai respons terhadap `/me`, atau untuk menggambarkan hasil dari suatu tindakan. Contoh: `/do Dompet berhasil dikeluarkan dan terlihat jelas di tangan kanan.`"
+      }
+    ]
+  },
+  "keybind": {
+    "channel": "1494919706220429472",
+    "sections": [
+      {
+        "text": "## ⌨️ LIST KEYBIND IME ROLEPLAY\n-# Referensi tombol praktis untuk memudahkan bermain di dalam kota.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🎮 KEYBOARD (OTOT)\n**`F1`** — Radial Menu\n**`F2`** — Inventory\n**`F3`** — Emote Menu\n**`F8`** — Command Menu\n**`F10`** — HUD Menu\n**`1`–`5`** — Shortcuts Inventory\n**`LALT`** — Otot Mata (View ID / Kantong)\n**`LCTRL`** — Jongkok\n**`T`** — Chat\n**`ESC / P`** — Map & Settings\n**`Y`** — Mode Suara\n**`CAPS`** — Radio Talk\n**`M`** — On/Off Mesin Kendaraan\n**`L`** — Lock / Unlock Kendaraan\n**`J`** — Toggle Animasi Senjata\n**`H`** — Toggle Ammo HUD\n**`K`** — Clothing Menu\n**`B`** — Seatbelt (Mobil) / Menunjuk in game\n**`N`** — Push To Talk *(tidak perlu jika Voice Activated aktif)*\n**`X`** — Angkat Tangan / Cancel Progress\n**`BACKSPACE`** — Cancel UI",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## ➕ TAMBAHAN\n**`5`** — Makan\n**`2`** — Buka HP\n**`/`** — Buka HP Lipat\n**`3`** — Buku Panduan\n**`F3`** + `/e [emote]` — Emote List *(contoh: `/e hug`)*\n**`Alt Kiri`** + Klik — Lihat Kantong via Otot Mata",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 💻 COMMAND\n-# Gunakan via **T** atau **F8** jika T tidak bisa digunakan.\n\n**`/me`** — Aksi karakter\n**`/do`** — Deskripsi situasi\n**`/ooc`** — Chat OOC\n**`/scene`** — Membuat scene world\n**`/job`** — Melihat job\n**`/cash`** — Melihat uang di kantong\n**`/bank`** — Melihat uang di bank\n**`/docs`** — Membuka dokumen\n**`/anchor`** — Turunkan jangkar\n**`/aim`** — Ganti Aim Animation *(gang / hillbilly / default)*\n**`/record`** — Mulai record Rockstar\n**`/clip`** — Stop record Rockstar\n**`/saveclip`** — Simpan clip\n**`/delclip`** — Hapus clip\n**`/editor`** — Rockstar Editor\n**`/e [nama emote]`** — Mainkan animasi\n**`/streamermode`** — Streamer Mode *(matikan musik)*\n**`/streamermode2`** — Matikan atau filter suara speaker / boombox\n**`/maps`** — Ganti maps\n**`/report`** — Kirim report ke admin\n**`/aimedic`** — Kirim sinyal kecemasan jika sekarat\n**`/fixui`** — Perbaiki kursor hilang / stuck\n**`/reloadskin`** — Refresh tampilan karakter\n**`/clearstuckprops`** — Hapus prop yang nyangkut di badan\n**`/fps`** — Atur grafik ke Low / Very Low\n**`/givekeys`** — Berikan kunci kendaraan\n**`/hudmenu`** — Buka pengaturan HUD\n**`/terjebak`** — Keluar dari ruangan saat spawn di tempat aneh",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🚨 EMERGENCY\n**`/911 [laporan]`** — Kirim laporan ke polisi\n**`/311 [lokasi + keterangan]`** — Kirim sinyal ke EMS\n**`/511 [kendala + lokasi + kendaraan]`** — Kirim sinyal ke mekanik *(jika tersedia)*",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🚁 HELIKOPTER\n**`E`** — Toggle Cam\n**`SPACE`** — Lock Cam\n**`G`** — Spotlight\n**`X`** — Rappel",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 📻 DISPATCH SYSTEM (UNTUK PETUGAS)\n**`U`** — Open / Close Dispatch\n**`I`** — Move Dispatch\n**`,`** — MDT Calls\n**`.`** — Dispatch Calls\n**`O`** — Panic Button",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## 🚓 POLICE ONLY\n**`H`** — Megaphone *(dari dalam mobil)*\n**`F6`** — Toggle Radar\n**`F7`** — Edit Radar\n**`/callsign [nomor]`** — Set ID Callsign\n**`/vehcallsign [kode]`** — Set ID Kendaraan\n**`/jailcp`** — Jail Menu\n**`/anklet`** — Pasang gelang GPS\n**`/ankletlocation [citizen_id]`** — Cek posisi GPS gelang"
+      }
+    ]
+  },
+  "faq-1": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## ❓ FREQUENTLY ASKED QUESTIONS (FAQ)"
+      }
+    ]
+  },
+  "faq-2": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 TUTORIAL STARTERPACK\n\n**1.** Setelah membuat karakter, cek di tas **(Inventory)** untuk mengambil starter pack kamu."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/starter1.png",
+            "caption": "Starter pack ada di Inventory"
+          }
+        ]
+      },
+      {
+        "text": "**2.** Gunakan starter pack dengan **klik kanan**. Saat muncul info kendaraan diterima, kamu bisa mengambilnya di **garasi airport**.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/starter2.png",
+            "caption": "Klik kanan untuk use starter pack"
+          }
+        ],
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-3": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 MENGGANTI KARAKTER, AKUN ROCKSTAR, DAN STEAM / EPIC GAMES\n\nTutorial ini **wajib diikuti tiap langkahnya** agar tidak terjadi tabrakan akun Steam / Epic Games dengan Rockstar baru.\n\n**Step 1** — Pastikan dulu **Logout** akun Steam dan Epic Games di device tempat kamu main.\n**Step 2** — Tekan tombol **`WINDOWS + R`** secara bersamaan *(akan muncul jendela Run)*.\n**Step 3** — Ketik `appdata` lalu tekan Enter.\n**Step 4** — Masuk ke folder **Local**.\n**Step 5** — Hapus folder **DigitalEntitlements**, lalu tutup.\n**Step 6** — Masuk ke **Recycle Bin** dan hapus juga folder DigitalEntitlements dari sana agar hilang sepenuhnya.\n**Step 7** — Ulangi Step 2 dan Step 3.\n**Step 8** — Masuk ke folder **Roaming**.\n**Step 9** — Hapus folder **CitizenFX**.\n**Step 10** — Masuk ke **Recycle Bin** dan hapus juga folder CitizenFX dari sana agar hilang sepenuhnya.\n**Step 11** — Buka **FiveM** dan login akun Rockstar kamu.\n**Step 12** — Login kembali akun **Steam / Epic Games** kamu.\n\n> ***Catatan:***\n> - Usahakan beli akun GTA 5 (akun Rockstar) original dari Steam atau Epic Games. Jangan beli dari orang lain yang sudah pernah main FiveM sebelumnya.\n> - Jangan pernah meminjamkan akun Rockstar pribadi ke siapapun untuk menghindari penyalahgunaan dan risiko banned.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-4": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 TUTORIAL PAWNSHOP\n\n**1.** Pawn shop adalah tempat untuk **menjual atau membeli barang-barang disnaker**. Datang ke kantor pemerintahan **(703)** lalu cari tempat yang sudah diberi tanda dolar kuning."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop1.png",
+            "caption": "Lokasi Pawn Shop di peta"
+          }
+        ]
+      },
+      {
+        "text": "**2.** Gunakan **Otot Mata (Alt Kiri)** ke pintu pawnshop, lalu pilih ingin menjual atau membeli barang disnaker.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop2.png",
+            "caption": "Otot mata ke pintu"
+          },
+          {
+            "url": "assets/pawnshop3.png",
+            "caption": "Pilih menu jual atau beli"
+          }
+        ]
+      },
+      {
+        "text": "**3.** Jika ingin menjual, taruh barang yang akan dijual di **slot pertama Inventory (jari-jari 1)**.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop4.png",
+            "caption": "Letakkan barang di slot 1"
+          }
+        ]
+      },
+      {
+        "text": "**4.** Pilih item yang ingin dijual, lalu masukkan jumlahnya.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop5.png",
+            "caption": "Pilih item"
+          },
+          {
+            "url": "assets/pawnshop6.png",
+            "caption": "Masukkan jumlah"
+          }
+        ]
+      },
+      {
+        "text": "**5.** Kamu akan langsung menerima uang sesuai harga barang yang dijual.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop7.png",
+            "caption": "Uang langsung masuk"
+          }
+        ],
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-5": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 GAGAL MASUK ATAU DOWNLOAD ERROR? (CURL Error / 500 Internal Server Error)\n\nJika kamu sering mengalami error saat masuk server atau muncul **500 Internal Server Error** saat download asset, coba ganti DNS ke yang lebih stabil berikut ini.\n\n**Rekomendasi DNS (Aman & Open Source)**\n- **IPv4 Primary DNS:** `103.87.68.194` *(WAJIB dipakai)*\n- **IPv4 Secondary DNS:** `103.245.159.58` *(Opsional)*\n- **IPv6 Primary:** `2a06:9f44:f3e0:beba:51d::53` *(Opsional, jika ISP kamu support IPv6)*\n\n**Keunggulan DNS ini:**\n- Tanpa pelacak\n- Netral & open source\n- Tanpa blokir situs\n- EDNS Pass\n- Aman 100%\n\n**Cara Ganti DNS di Windows:**\n1. Buka **Control Panel → Network and Internet → Network and Sharing Center**\n2. Klik **Change Adapter Settings**\n3. **Klik kanan** adapter yang kamu pakai → **Properties**\n4. Pilih **Internet Protocol Version 4 (TCP/IPv4)** → klik **Properties**\n5. Centang **\"Use the following DNS server addresses\"**\n6. Masukkan `103.87.68.194` sebagai DNS utama. Kosongkan DNS kedua.\n\n**Cara Ganti DNS di Router:**\n1. Masuk ke router kamu *(biasanya 192.168.1.1)*\n2. Buka menu **LAN** atau **Internet Settings**\n3. Set DNS 1 = `103.87.68.194`, DNS 2 dan 3 kosongkan dengan `0.0.0.0`\n4. **Save / Apply**\n\n**Cara Cek DNS Sudah Aktif:**\n1. Buka https://www.dnsleaktest.com/\n2. Klik **Extended Test**\n3. Jika hasilnya keluar nama seperti **PDWNet** atau **Atharva**, berarti sudah berhasil.\n\n-# Source: https://github.com/bebasid/bebasdns",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-6": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 BARANG HILANG SETELAH TENGGELAM, PINGSAN, ATAU CRASH\n\nSelama kamu keluar kota *(quit / crash)* dalam keadaan pingsan **dan tidak menekan atau menahan tombol `E`**, maka barangmu **tidak akan hilang**.\n\nPastikan **jangan tekan `E` saat pingsan** jika ingin barang tetap aman.\n\n> ***Catatan:** Jika barang hilang karena respawn atau menekan E saat pingsan, barang **TIDAK BISA DI-REFUND**.*",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-7": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 INTERNET KENCANG 100 MBPS TAPI SUSAH CONNECT KE SERVER?\n\nKecepatan internet saja tidak cukup. Bisa jadi route ISP kamu ke Jakarta kurang bagus, atau tipe NAT jaringan kamu kurang cocok. Cek tipe NAT kamu di https://www.checkmynat.com/\n\nSederhananya, NAT itu seperti **\"pintu\" rumah jaringan** kamu. Kalau pintunya terlalu sempit atau banyak gembok, server susah masuk dan komunikasi jadi putus-putus. Kalau pintunya lebar, server gampang masuk dan main jadi lancar.\n\n**Tipe NAT & pengaruhnya:**\n- ✅ **Full Cone NAT** — Paling direkomendasikan. Koneksi lancar dan jarang bermasalah.\n- ✅ **Restricted Cone NAT** — Masih bagus, hampir sama seperti Full Cone NAT.\n- ⚠️ **Port Restricted Cone NAT** — Bisa main, tapi kadang gagal join session atau voice chat bermasalah.\n- ❌ **Symmetric NAT** — Paling sering menyebabkan error *\"unable to connect\"*. Server sulit mempertahankan koneksi.\n\n**Tips:**\n- Jika NAT kamu Symmetric, coba hubungi ISP untuk minta public IP / static IP *(biasanya ada biaya tambahan)*.\n- Kamu juga bisa menggunakan **VPN gaming** yang support port forwarding.\n- Atau ganti ISP yang tidak menggunakan CGNAT.\n\n> ***Catatan:** NAT yang lebih terbuka = koneksi lebih stabil & pengalaman bermain lebih lancar.*\n\n**Kenapa setiap setelah badai download lama padahal internet kencang?**\nSaat badai selesai, server harus mendownload asset data baru. Trafik CDN *(Content Delivery Network)* juga lebih sibuk karena banyak orang berlomba-lomba masuk kota secara bersamaan, sehingga kecepatan download ikut turun. Disarankan untuk mendownload cache dari luar: https://discord.com/channels/1357345255728480356/1382295903066525807",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-8": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 KENAPA \"YOU MUST OPEN DISCORD TO JOIN THE SERVER\"?\n\nKamu wajib mendownload dan membuka **aplikasi Discord desktop** terlebih dahulu. Tidak support buka di browser.\n\n1. Download Discord di https://discord.com/download\n2. Buka aplikasi Discord dan login akun kamu."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/discord1.png",
+            "caption": "Pastikan aplikasi Discord terbuka, bukan browser"
+          }
+        ]
+      },
+      {
+        "text": "**Urutan yang benar:**\n\n**1.** Buka aplikasi Discord terlebih dahulu. Standby di background, pastikan sudah login. ***(JANGAN Run as Administrator)***",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**2.** Buka FiveM ***(JANGAN langsung connect)***. Tunggu beberapa detik sampai muncul popup \"Authorize FiveM\" di Discord, lalu klik **Authorize**.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/discord2.png",
+            "caption": "Klik Authorize saat popup muncul"
+          }
+        ]
+      },
+      {
+        "text": "**3.** Buka **Settings Discord** *(ikon gerigi ⚙️)* → menu **Authorized Apps** → pastikan ada aplikasi **FiveM** di sana.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/discord3.png",
+            "caption": "FiveM harus muncul di Authorized Apps"
+          }
+        ]
+      },
+      {
+        "text": "**4.** Baru connect ke **IME Roleplay** dan selamat bermain!\n\n> ***Jika gagal:*** Close FiveM terlebih dahulu, lalu buka kembali agar proses autorasi ter-trigger ulang.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-9": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 CRASH ROCKSTAR EDITOR TANPA DOWNLOAD FULL CACHE\n\nBerikut ini ada tools untuk memperbaiki crash Rockstar Editor."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/crashre1.png",
+            "caption": "Contoh tampilan crash Rockstar Editor"
+          }
+        ]
+      },
+      {
+        "text": "**1.** Download tools di [sini](https://github.com/Frostcloud-Development/clip2load-repository/releases). *(Tidak perlu khawatir karena Open Source)*\n\n**2.** Baca readme-nya di [sini](https://github.com/Frostcloud-Development/clip2load-repository/blob/production/README.md). Singkatnya:\n- Buka tools, lalu arahkan ke folder video clips Rockstar Editor.\n  Biasanya ada di: `AppData/Local/Rockstar Games/GTA V/videos/clips`\n- Pilih clip, lalu tambahkan resource:\n  - `amb-*` → resource Roxwood\n  - `ime_*` → script assets IME\n- Kamu bisa cek resources lainnya di https://servers.fivem.net/servers/detail/zrvmg4 dan tambahkan sesuai kebutuhan.\n\n**3.** Klik **Start Conversion Process**. Setelah selesai, masuk kembali ke Rockstar Editor dan selamat editing!\n\n-# Untuk info lebih lanjut, bisa baca dari [sini](https://discord.com/channels/1357345255728480356/1483121328818229248/1487061827031400621).",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/crashre2.png",
+            "caption": "Tampilan tools setelah berhasil"
+          }
+        ],
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-10": {
+    "channel": "1494919601111175220",
+    "sections": [
+      {
+        "text": "## 📌 FIVEM CLIENT F.A.Q & TROUBLESHOOTING\n\n> 💡 Pastikan mencari solusi di forum terlebih dahulu. Bertanya sesuatu yang sudah ada jawabannya bisa menyebabkan peringatan, kick, atau ban.\n> 💡 Jangan menuntut bantuan atau mengeluh soal masalahmu. Bantuan ini bersifat sukarela.\n> 💡 Berikan detail yang jelas! Jelaskan langkah-langkahnya agar masalah bisa ditelusuri.\n\n**⚠️ Link Penting**\n- Portal: <https://portal.cfx.re>\n- Bantuan Client: <https://forum.cfx.re/c/technical-support>\n- Status Server: <https://status.cfx.re/>\n\n**❓ Stuck di Loading Screen**\nCoba masuk ke server yang di-pin pada server list terlebih dahulu. Pastikan filter web, anti-virus, dan firewall sudah dinonaktifkan. Coba gunakan VPN. Jika hanya terjadi di satu server, hubungi owner server tersebut.\n\n**❓ Background Layar Berwarna tapi Tidak Ada Menu**\nPaksa PC untuk menggunakan GPU dedicated kamu (Nvidia/AMD). Lihat panduan di: <https://forum.cfx.re/t/solution-forcing-fivem-to-use-your-discrete-gpu-infinite-loading-fix/217731>\n\n**❓ Error: Could not load CitizenGame.dll atau file .dll lain**\nFile FiveM kamu mungkin missing atau corrupted. Uninstall atau nonaktifkan Anti-virus, atau tambahkan `FiveM.exe` dan folder FiveM ke daftar pengecualian Anti-virus. Hapus `content_index.xml` di dalam folder `%localappdata%\\FiveM\\FiveM.app\\data`, lalu jalankan kembali FiveM.\n\n**❓ Peringatan CURL Error**\nEntah server sedang offline atau jaringanmu bermasalah. Matikan filter web, anti-virus, dan firewall. Jika tidak berhasil, gunakan VPN seperti <https://hide.me> atau <https://protonvpn.com>.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  }
+}

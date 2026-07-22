@@ -1,0 +1,40 @@
+{
+  "autoReplies": [
+    {
+      "command": "direct",
+      "channels": [
+        "1370450287193620560",
+        "1384119615529029683"
+      ],
+      "cooldown": 30000,
+      "keywords": [
+        "offline",
+        "server offline",
+        "servernya offline",
+        "ga bisa masuk",
+        "gabisa masuk",
+        "gak bisa masuk",
+        "ga bisa connect",
+        "gabisa connect",
+        "gak bisa connect",
+        "tidak bisa connect",
+        "ga bisa join",
+        "gabisa join",
+        "gak bisa join",
+        "cara connect",
+        "cara masuk",
+        "direct connect",
+        "connect ke server",
+        "connection failed",
+        "cannot connect",
+        "can not connect",
+        "private",
+        "server private",
+        "couldn't resolve",
+        "couldnt resolve",
+        "resolve url",
+        "join server"
+      ]
+    }
+  ]
+}

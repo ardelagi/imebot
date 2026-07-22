@@ -1,0 +1,82 @@
+{
+  "discord-rules": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## DISCORD RULES\nHarap membaca dan mematuhi seluruh peraturan di bawah ini. Aturan ini dibuat untuk menjaga server tetap aman, tertib, dan nyaman bagi semua member.\n\n**1. KETENTUAN UMUM**\n- Seluruh anggota terikat dengan **Discord Terms of Service** dan **Community Guidelines**.\n- Bahasa utama adalah **Bahasa Indonesia**. Bahasa Inggris diperbolehkan selama sopan dan mudah dipahami.\n- Hormati semua member dan staff. Tidak ada toleransi untuk sikap merendahkan atau memprovokasi.\n\n**2. PERILAKU DI SERVER**\n- Perlakukan orang lain dengan sopan dan wajar.\n- Dilarang membuat orang lain merasa tidak nyaman.\n- Konten yang dilarang: NSFW, SARA, rasisme, ujaran kebencian, dan provokasi.\n- Nama panggilan, avatar, bio, dan isi pesan wajib **SFW**.\n\n**3. SIKAP & KEDISIPLINAN**\n- Gunakan akal sehat. Tidak perlu mencari celah aturan.\n- Diskusi diperbolehkan, selama masih sehat dan tidak menyerang pribadi.\n- Toxic, memprovokasi, atau mengganggu orang lain di chat, voice, maupun DM tidak diperbolehkan.\n\n**4. INTERAKSI DENGAN STAFF**\n- Staff memiliki wewenang memberikan **warning / mute / kick / ban** kepada pelanggar.\n- Admin berhak mengambil tindakan tanpa harus berdebat panjang.\n- Dilarang spam tag atau DM ke staff.\n- Staff boleh menghentikan atau memindahkan topik obrolan demi menjaga suasana kondusif.\n\n**5. ATURAN CHANNEL**\n- Dilarang membagikan undangan server lain atau promosi eksternal.\n- Gambar dan video hanya boleh di channel **media** atau channel yang ditentukan.\n- Dilarang spam pesan, spam tag, atau spam reaction.\n- Tidak boleh membagikan informasi pribadi orang lain dalam bentuk apa pun.\n\n**6. PRIVASI & KEAMANAN**\n- Dilarang menyebarkan cheat, mod berbahaya, atau file yang dapat merugikan orang lain.\n- Membocorkan data pribadi (nama, foto, alamat, nomor, keluarga, dll.) akan dikenakan tindakan berat.\n- Jika ada pihak yang meminta data pribadi, segera laporkan ke staff."
+      }
+    ]
+  },
+  "pelanggaran-sanksi": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## PELANGGARAN & SANKSI"
+      },
+      {
+        "text": "**PELANGGARAN RINGAN**\nContoh:\n- Spam teks ringan / emoji berlebihan\n- Tag staff sembarangan\n- Bahasa tidak sopan yang tidak disengaja\n\n**Sanksi:** Warning → Timeout 10–60 menit",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**PELANGGARAN SEDANG**\nContoh:\n- Toxic ringan\n- Perdebatan yang tidak sehat\n- Promosi terselubung\n\n**Sanksi:** Timeout 1–24 jam → Kick jika berulang",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**PELANGGARAN BERAT**\nContoh:\n- Promosi server lain\n- Menghina staff atau komunitas\n- Hoaks, fitnah, dan provokasi\n- Rasisme, pelecehan, dan konten ilegal\n- Mengacaukan ketertiban server\n\n**Sanksi:** Ban permanen tanpa peringatan",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "## CATATAN\n- Tindakan dan keputusan staff bersifat mutlak.\n- Jika merasa ada salah paham, ajukan laporan dengan sopan melalui sistem tiket.\n- Server ini dibuat untuk komunitas yang sehat. Gunakan dengan bijak."
+      }
+    ]
+  },
+  "tips-warga-baru": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## TIPS UNTUK WARGA BARU (WAJIB DIBACA)"
+      },
+      {
+        "text": "**1. Baca Semua Ketentuan**\nPastikan kamu sudah membaca seluruh rules pada channel berikut:\n- <#1357364219716047009>\n- <#1357364913655382276>\n- <#1357364683686023410>",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**2. Wajib Memiliki Role Discord**\nAgar dapat mengakses channel dan server FiveM IME Roleplay:\n- **Role IME Roleplay** — Didapatkan melalui channel:\n  https://discord.com/channels/1204973330449567774/1236271445437321216 di server discord.gg/motionime\n- **Role Civilian** — Diperoleh dengan klik tombol di bawah untuk membuka seluruh channel di Discord ini.\n\nJika salah satu role tidak dimiliki, kamu akan gagal masuk ke server.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**3. Urutan Masuk ke Server FiveM**\n1. Buka **Discord** (bukan Discord Web / Browser)\n2. Buka **Steam**\n3. Buka **FiveM**\n4. Join server **IME Roleplay**\n\nJika Discord belum terbuka atau tidak login, sistem tidak akan membaca role kamu dan kamu akan gagal masuk.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**4. Gunakan Channel Sesuai Fungsi**\nContoh:\n- <#1370450287193620560> — Untuk pembahasan OOC\n- <#1390311057951821874> — AI untuk bertanya seputar kota, tutorial, bantuan, dan informasi lainnya.\n\nGunakan channel sesuai namanya agar tidak salah tempat dan tidak mengganggu member lain."
+      }
+    ]
+  },
+  "role-civilian": {
+    "channel": "1452341782216966256",
+    "sections": [
+      {
+        "text": "## Take Role Civilian\n\nKlik tombol di bawah untuk mendapatkan role **Civilian** dan membuka akses seluruh channel di server ini.\n\nRole ini wajib dimiliki agar kamu dapat:\n- Mengakses semua channel Discord\n- Masuk ke server FiveM IME Roleplay\n\n-# Pastikan kamu sudah membaca rules server sebelum mengambil role."
+      }
+    ]
+  }
+}

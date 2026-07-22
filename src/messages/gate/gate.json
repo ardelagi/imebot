@@ -1,0 +1,41 @@
+{
+  "kunci-gerbang": {
+    "channel": "1414252955640791060",
+    "sections": [
+      {
+        "text": "## Aturan Wajib Sebelum Masuk ke Server FiveM IME Roleplay"
+      },
+      {
+        "text": "-\nUntuk memastikan koneksi dan proses verifikasi berjalan lancar saat masuk ke server FiveM IME Roleplay, ikuti aturan berikut secara lengkap.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**1. Wajib Memiliki Role di Discord**\nAgar dapat terverifikasi dan masuk ke server, kamu wajib memiliki role berikut:\n- **Role Motion Life** — Didapatkan melalui channel https://discord.com/channels/1204973330449567774/1236271445437321216 di server discord.gg/motionime\n- **Role Civilian** — Didapatkan melalui channel https://discord.com/channels/1357345255728480356/1357362772043895107 di server discord.gg/imeroleplay\n\nTanpa kedua role ini, kamu tidak akan bisa masuk ke server FiveM IME Roleplay.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**2. Buka Discord Sebelum FiveM**\nDiscord harus dalam keadaan aktif dan login sebelum kamu membuka FiveM. Jika tidak, proses integrasi Discord–FiveM tidak akan berjalan dan kamu akan gagal masuk ke server.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**3. Jangan Jalankan Discord sebagai Administrator**\nMenjalankan Discord dengan mode Administrator dapat menyebabkan integrasi Discord dan FiveM gagal. Pastikan kamu membuka Discord secara normal (tanpa klik kanan → \"Run as Administrator\").",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "***Jika kamu tidak mengikuti aturan ini, kamu kemungkinan besar akan menerima pesan kesalahan seperti:***\n- \"No Valid Role (Motion Life)\"\n- \"No Valid Role (Civilian)\"\n\nPastikan semua langkah dilakukan dengan benar sebelum mencoba masuk ke server."
+      }
+    ]
+  }
+}

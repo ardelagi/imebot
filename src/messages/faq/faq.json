@@ -1,0 +1,336 @@
+{
+  "faq-header": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## ❓ FREQUENTLY ASKED QUESTIONS (FAQ)"
+      }
+    ]
+  },
+  "faq-starterpack": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 TUTORIAL STARTERPACK\n\n**1.** Setelah membuat karakter, cek di tas **(Inventory)** untuk mengambil starter pack kamu."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/starter1.png",
+            "caption": "Starter pack ada di Inventory"
+          }
+        ]
+      },
+      {
+        "text": "**2.** Gunakan starter pack dengan **klik kanan**. Saat muncul info kendaraan diterima, kamu bisa mengambilnya di **garasi airport**.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/starter2.png",
+            "caption": "Klik kanan untuk use starter pack"
+          }
+        ],
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-ganti-akun": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 MENGGANTI KARAKTER, AKUN ROCKSTAR, DAN STEAM / EPIC GAMES\n\nTutorial ini **wajib diikuti tiap langkahnya** agar tidak terjadi tabrakan akun Steam / Epic Games dengan Rockstar baru.\n\n**Step 1** — Pastikan dulu **Logout** akun Steam dan Epic Games di device tempat kamu main.\n**Step 2** — Tekan tombol **`WINDOWS + R`** secara bersamaan *(akan muncul jendela Run)*.\n**Step 3** — Ketik `appdata` lalu tekan Enter.\n**Step 4** — Masuk ke folder **Local**.\n**Step 5** — Hapus folder **DigitalEntitlements**, lalu tutup.\n**Step 6** — Masuk ke **Recycle Bin** dan hapus juga folder DigitalEntitlements dari sana agar hilang sepenuhnya.\n**Step 7** — Ulangi Step 2 dan Step 3.\n**Step 8** — Masuk ke folder **Roaming**.\n**Step 9** — Hapus folder **CitizenFX**.\n**Step 10** — Masuk ke **Recycle Bin** dan hapus juga folder CitizenFX dari sana agar hilang sepenuhnya.\n**Step 11** — Buka **FiveM** dan login akun Rockstar kamu.\n**Step 12** — Login kembali akun **Steam / Epic Games** kamu.\n\n> ***Catatan:***\n> - Usahakan beli akun GTA 5 (akun Rockstar) original dari Steam atau Epic Games. Jangan beli dari orang lain yang sudah pernah main FiveM sebelumnya.\n> - Jangan pernah meminjamkan akun Rockstar pribadi ke siapapun untuk menghindari penyalahgunaan dan risiko banned.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-pawnshop": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 TUTORIAL PAWNSHOP\n\n**1.** Pawn shop adalah tempat untuk **menjual atau membeli barang-barang disnaker**. Datang ke kantor pemerintahan **(703)** lalu cari tempat yang sudah diberi tanda dolar kuning."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop1.png",
+            "caption": "Lokasi Pawn Shop di peta"
+          }
+        ]
+      },
+      {
+        "text": "**2.** Gunakan **Otot Mata (Alt Kiri)** ke pintu pawnshop, lalu pilih ingin menjual atau membeli barang disnaker.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop2.png",
+            "caption": "Otot mata ke pintu"
+          },
+          {
+            "url": "assets/pawnshop3.png",
+            "caption": "Pilih menu jual atau beli"
+          }
+        ]
+      },
+      {
+        "text": "**3.** Jika ingin menjual, taruh barang yang akan dijual di **slot pertama Inventory (jari-jari 1)**.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop4.png",
+            "caption": "Letakkan barang di slot 1"
+          }
+        ]
+      },
+      {
+        "text": "**4.** Pilih item yang ingin dijual, lalu masukkan jumlahnya.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop5.png",
+            "caption": "Pilih item"
+          },
+          {
+            "url": "assets/pawnshop6.png",
+            "caption": "Masukkan jumlah"
+          }
+        ]
+      },
+      {
+        "text": "**5.** Kamu akan langsung menerima uang sesuai harga barang yang dijual.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/pawnshop7.png",
+            "caption": "Uang langsung masuk"
+          }
+        ],
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-dns": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 GAGAL MASUK ATAU DOWNLOAD ERROR? (CURL Error / 500 Internal Server Error)\n\nJika kamu sering mengalami error saat masuk server atau muncul **500 Internal Server Error** saat download asset, coba ganti DNS ke yang lebih stabil berikut ini.\n\n**Rekomendasi DNS (Aman & Open Source)**\n- **IPv4 Primary DNS:** `103.87.68.194` *(WAJIB dipakai)*\n- **IPv4 Secondary DNS:** `103.245.159.58` *(Opsional)*\n- **IPv6 Primary:** `2a06:9f44:f3e0:beba:51d::53` *(Opsional, jika ISP kamu support IPv6)*\n\n**Keunggulan DNS ini:**\n- Tanpa pelacak\n- Netral & open source\n- Tanpa blokir situs\n- EDNS Pass\n- Aman 100%\n\n**Cara Ganti DNS di Windows:**\n1. Buka **Control Panel → Network and Internet → Network and Sharing Center**\n2. Klik **Change Adapter Settings**\n3. **Klik kanan** adapter yang kamu pakai → **Properties**\n4. Pilih **Internet Protocol Version 4 (TCP/IPv4)** → klik **Properties**\n5. Centang **\"Use the following DNS server addresses\"**\n6. Masukkan `103.87.68.194` sebagai DNS utama. Kosongkan DNS kedua.\n\n**Cara Ganti DNS di Router:**\n1. Masuk ke router kamu *(biasanya 192.168.1.1)*\n2. Buka menu **LAN** atau **Internet Settings**\n3. Set DNS 1 = `103.87.68.194`, DNS 2 dan 3 kosongkan dengan `0.0.0.0`\n4. **Save / Apply**\n\n**Cara Cek DNS Sudah Aktif:**\n1. Buka https://www.dnsleaktest.com/\n2. Klik **Extended Test**\n3. Jika hasilnya keluar nama seperti **PDWNet** atau **Atharva**, berarti sudah berhasil.\n\n-# Source: https://github.com/bebasid/bebasdns",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-barang-hilang": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 BARANG HILANG SETELAH TENGGELAM, PINGSAN, ATAU CRASH\n\nSelama kamu keluar kota *(quit / crash)* dalam keadaan pingsan **dan tidak menekan atau menahan tombol `E`**, maka barangmu **tidak akan hilang**.\n\nPastikan **jangan tekan `E` saat pingsan** jika ingin barang tetap aman.\n\n> ***Catatan:** Jika barang hilang karena respawn atau menekan E saat pingsan, barang **TIDAK BISA DI-REFUND**.*",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-koneksi": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 INTERNET KENCANG 1 GBPS TAPI SUSAH CONNECT KE SERVER?\n\nKecepatan internet saja tidak cukup. Bisa jadi route ISP kamu ke Jakarta kurang bagus, atau tipe NAT jaringan kamu kurang cocok. Cek tipe NAT kamu di https://www.checkmynat.com/\n\nSederhananya, NAT itu seperti **\"pintu\" rumah jaringan** kamu. Kalau pintunya terlalu sempit atau banyak gembok, server susah masuk dan komunikasi jadi putus-putus.\n\n**Tipe NAT & pengaruhnya:**\n- ✅ **Full Cone NAT** — Paling direkomendasikan. Koneksi lancar dan jarang bermasalah.\n- ✅ **Restricted Cone NAT** — Masih bagus, hampir sama seperti Full Cone NAT.\n- ⚠️ **Port Restricted Cone NAT** — Bisa main, tapi kadang gagal join session atau voice chat bermasalah.\n- ❌ **Symmetric NAT** — Paling sering menyebabkan error *\"unable to connect\"*. Server sulit mempertahankan koneksi.\n\n**Tips:**\n- Jika NAT kamu Symmetric, coba hubungi ISP untuk minta public IP / static IP *(biasanya ada biaya tambahan)*.\n- Kamu juga bisa menggunakan **VPN gaming** yang support port forwarding.\n- Atau ganti ISP yang tidak menggunakan CGNAT.\n\n> ***Catatan:** NAT yang lebih terbuka = koneksi lebih stabil & pengalaman bermain lebih lancar.*",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-discord-error": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 KENAPA \"YOU MUST OPEN DISCORD TO JOIN THE SERVER\"?\n\nKamu wajib mendownload dan membuka **aplikasi Discord desktop** terlebih dahulu. Tidak support buka di browser.\n\n1. Download Discord di https://discord.com/download\n2. Buka aplikasi Discord dan login akun kamu."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/discord1.png",
+            "caption": "Pastikan aplikasi Discord terbuka, bukan browser"
+          }
+        ]
+      },
+      {
+        "text": "**Urutan yang benar:**\n\n**1.** Buka aplikasi Discord terlebih dahulu. Standby di background, pastikan sudah login. ***(JANGAN Run as Administrator)***",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**2.** Buka FiveM ***(JANGAN langsung connect)***. Tunggu beberapa detik sampai muncul popup \"Authorize FiveM\" di Discord, lalu klik **Authorize**.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/discord2.png",
+            "caption": "Klik Authorize saat popup muncul"
+          }
+        ]
+      },
+      {
+        "text": "**3.** Buka **Settings Discord** *(ikon gerigi ⚙️)* → menu **Authorized Apps** → pastikan ada aplikasi **FiveM** di sana.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/discord3.png",
+            "caption": "FiveM harus muncul di Authorized Apps"
+          }
+        ]
+      },
+      {
+        "text": "**4.** Baru connect ke **IME Roleplay** dan selamat bermain!\n\n> ***Jika gagal:*** Close FiveM terlebih dahulu, lalu buka kembali agar proses otorisasi ter-trigger ulang.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-rockstar-editor": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 CRASH ROCKSTAR EDITOR TANPA DOWNLOAD FULL CACHE\n\nBerikut ini ada tools untuk memperbaiki crash Rockstar Editor."
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/crashre2.png",
+            "caption": "Contoh tampilan crash Rockstar Editor"
+          }
+        ]
+      },
+      {
+        "text": "**1.** Download tools di [sini](https://github.com/Frostcloud-Development/clip2load-repository/releases). *(Tidak perlu khawatir karena Open Source)*\n\n**2.** Baca readme-nya di [sini](https://github.com/Frostcloud-Development/clip2load-repository/blob/production/README.md). Singkatnya:\n- Buka tools, lalu arahkan ke folder video clips Rockstar Editor.\n  Biasanya ada di: `AppData/Local/Rockstar Games/GTA V/videos/clips`\n- Pilih clip, lalu tambahkan resource:\n  - `amb-*` → resource Roxwood\n  - `ime_*` → script assets IME\n- Kamu bisa cek resources lainnya di https://servers.fivem.net/servers/detail/zrvmg4 dan tambahkan sesuai kebutuhan.\n\n**3.** Klik **Start Conversion Process**. Setelah selesai, masuk kembali ke Rockstar Editor dan selamat editing!\n\n-# Untuk info lebih lanjut, bisa baca dari [sini](https://discord.com/channels/1357345255728480356/1483121328818229248/1487061827031400621).",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "type": "media",
+        "items": [
+          {
+            "url": "assets/crashre1.png",
+            "caption": "Tampilan tools setelah berhasil"
+          }
+        ],
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-dll-error": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 ERROR: COULD NOT LOAD CITIZENGAME.DLL (ATAU FILE .DLL LAINNYA)\n\nMasalah ini biasanya terjadi karena file FiveM hilang *(missing)* atau rusak *(corrupted)*.\n\n**Penyebab Umum**\n- File FiveM terhapus oleh antivirus\n- Instalasi FiveM tidak sempurna\n- File cache atau data rusak\n\n**Cara Mengatasi**\n\n**1. Cek Antivirus**\n- Nonaktifkan sementara antivirus kamu, atau tambahkan pengecualian *(whitelist)* untuk:\n  - `FiveM.exe`\n  - Folder instalasi FiveM\n\n**2. Hapus File Cache Bermasalah**\n- Tekan **`Win + R`**, lalu ketik: `%localappdata%\\FiveM\\FiveM.app\\data`\n- Cari dan hapus file `content_index.xml`\n\n**3. Jalankan Ulang FiveM**\n- Buka kembali FiveM seperti biasa\n- Tunggu proses download ulang file yang diperlukan\n\n> ***Tips:** Jika masih error setelah langkah di atas, coba reinstall FiveM. Pastikan koneksi internet stabil saat membuka FiveM.*",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-steam-auth": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 ERROR: STEAM REJECTED AUTHENTICATION: INVALID TICKET\n\nError ini biasanya terjadi karena koneksi autentikasi antara Steam dan FiveM tidak sinkron.\n\n**Penyebab Umum**\n- Steam belum terbuka dengan benar\n- Session login Steam tidak terbaca oleh FiveM\n- Bug sementara saat membuka FiveM\n\n**Cara Mengatasi**\n\n**1. Pastikan Steam Sudah Terbuka**\n- Jalankan Steam terlebih dahulu\n- Pastikan sudah login dan tidak dalam mode offline\n\n**2. End Task FiveM**\n- Tekan **`Ctrl + Shift + Esc`** untuk membuka Task Manager\n- Cari **FiveM**, lalu klik **End Task**\n\n**3. Buka Kembali FiveM**\n- Jalankan ulang FiveM seperti biasa\n\n**4. Connect Manual ke Server**\n- Tekan **`F8`** untuk membuka console\n- Ketik `connect main.imeroleplay.com`",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-resource-error": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 ERROR: COULDN'T START RESOURCE XXXX\n\nError ini biasanya muncul karena waktu *(tanggal & jam)* di komputer tidak sinkron, sehingga resource FiveM gagal dijalankan.\n\n**Penyebab Umum**\n- Tanggal & jam di PC tidak sesuai\n- Timezone salah atau belum diatur\n- Belum tersinkronisasi dengan server waktu Windows\n\n**Cara Mengatasi**\n\n**1. Buka Pengaturan Tanggal & Waktu**\n- Tekan **`Win + I`** → masuk ke **Time & Language** → **Date & Time**\n\n**2. Aktifkan Pengaturan Otomatis**\n- Nyalakan **Set time automatically**\n- Nyalakan **Set time zone automatically**\n\n**3. Sinkronisasi Waktu**\n- Scroll ke bawah, lalu klik **Sync now**\n\n**4. Restart FiveM**\n- Tutup FiveM sepenuhnya, lalu jalankan kembali dan coba masuk server",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  },
+  "faq-download-badai": {
+    "channel": "1495100443926466771",
+    "sections": [
+      {
+        "text": "## 📌 KENAPA SETIAP BADAI HARUS DOWNLOAD DATA LAGI?\n\nHal ini normal dan wajar terjadi. Setiap kali terjadi badai *(restart/maintenance)*, biasanya ada perubahan pada server seperti penambahan asset baru, perbaikan bug, atau update file dan resource.\n\nKarena ada perubahan tersebut, FiveM perlu mendownload ulang sebagian data agar:\n- Data kamu tetap sinkron dengan server\n- Menghindari error atau crash saat bermain\n- Semua fitur dan asset berjalan dengan normal\n\nWalaupun kamu sudah mendownload cache sebelumnya dari [sini](https://discord.com/channels/1357345255728480356/1382295903066525807), tetap akan ada download ulang jika ada update dari server.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  }
+}

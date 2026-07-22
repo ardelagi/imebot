@@ -1,0 +1,22 @@
+{
+  "name": "discord.js-v14-v2-template",
+  "version": "2.0.0",
+  "description": "A Discord.js v14 bot with auto-spawn messages and SQLite storage",
+  "license": "ISC",
+  "main": "src/zar.js",
+  "scripts": {
+    "start": "node src/zar.js",
+    "reload": "pm2 restart imebot && pm2 logs imebot",
+    "logs": "pm2 logs imebot"
+  },
+  "type": "commonjs",
+  "author": "ZarScape",
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "colors": "^1.4.0",
+    "discord-hybrid-sharding": "^3.0.1",
+    "discord.js": "^14.26.3",
+    "dotenv": "^17.4.2",
+    "ioredis": "^5.10.1"
+  }
+}
