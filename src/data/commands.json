@@ -3,24 +3,24 @@
     "description": "Menampilkan daftar semua prefix command yang tersedia",
     "response": null
   },
-
   "mt": {
     "description": "Menampilkan jadwal maintenance server",
     "response": "# Jadwal Maintenance Server\n\n- Maintenance berlangsung setiap **18.00 – 20.00 WIB**.\n- Server akan melakukan **restart rutin setiap hari pukul 06.00 WIB**.\n\n**Catatan:**\nJika saat mencoba masuk ke server muncul tulisan **\"Admin-only\"** atau **\"Whitelisted Mode\"** pada pukul **18.00 – 20.00 WIB**, berarti server sedang dalam proses maintenance.\n\nSilakan tunggu hingga maintenance selesai dan pantau pengumuman **Server Up** di <#1419589149480058970>."
   },
-
   "direct": {
     "description": "Menampilkan cara Direct Connect ke server",
     "response": "# Cara Connect menggunakan Direct Connect jika server Offline atau terdapat kendala lainnya\n\n1. Buka **FiveM**.\n2. Tekan **F8**.\n3. Gunakan salah satu command berikut:\n\n**Main Gate**\n`connect main.imeroleplay.com`\n\n**International Gate**\n`connect inter.imeroleplay.com`\n\n**Kapan menggunakan Direct Connect?**\n- Jika server tidak muncul di server list atau status offline.\n- Jika mengalami kendala saat connect melalui server list.\n\n**Catatan:**\n- Coba **Main Gate** terlebih dahulu.\n- Jika masih tidak bisa connect, gunakan **International Gate** sebagai alternatif.\n- Pastikan kamu sudah memiliki role sebelum bergabung ke server."
   },
-
   "donate": {
     "description": "Panduan donasi item in-game melalui Tebex",
     "response": "# Donasi Item In-Game (Tebex)\n\nSeluruh donasi item in-game di IME Roleplay diproses melalui **Tebex**.\n\n**Cara Donasi**\n1. Kunjungi Tebex Store IME Roleplay: https://ime-rp.tebex.io/\n2. Lakukan **Top Up Tebex Coin** sesuai kebutuhan.\n3. Gunakan Tebex Coin untuk membeli item yang tersedia di Tebex Store.\n\n**Cara Melihat Item Donasi di Dalam Game**\n1. Masuk ke server IME Roleplay.\n2. Tekan tombol **T** untuk membuka chat.\n3. Ketik command `/donate`.\n4. Pilih item yang ingin dibeli.\n\nTutorial lengkap dapat dilihat di channel https://discord.com/channels/1357345255728480356/1444964065792233573\n\n**Catatan**\n- Seluruh transaksi donasi hanya diproses melalui **Tebex**."
   },
-
   "fini": {
     "description": "Informasi mengenai sistem FiniAC dan proses unban",
     "response": "# Apa itu FiniAC?\nFiniAC adalah sistem **global anti-cheat** yang digunakan oleh banyak server FiveM untuk mendeteksi cheat, spoofing, dan aktivitas mencurigakan. Data ban akan dibagikan secara **real-time** antar server yang menggunakan FiniAC.\n\n**Jenis Ban**\n- **Global Ban** → Dapat disebabkan oleh penggunaan cheat, spoofing, bermain di warnet, akun sharing/hasil beli, atau terlalu sering berganti perangkat maupun akun.\n- **HWID Ban** → Ban berdasarkan perangkat (Hardware ID), sehingga seluruh akun yang digunakan pada perangkat tersebut dapat ikut terdampak.\n- **False Ban** → Dalam kondisi tertentu dapat terjadi akibat aktivitas yang dianggap tidak wajar, seperti spam tombol, spam command, atau aktivitas anomali lainnya.\n\n**Biaya & Ketentuan Unban**\n- Pengajuan **Unban Global Ban** dikenakan biaya **Rp250.000**.\n- Jika terkena **Global Ban sebanyak 2 kali**, akun akan masuk **Blacklist Permanen** dan **tidak dapat di-unban** hingga ada kebijakan baru dari pihak FiniAC.\n\n**Alias Akun (License Terhubung)**\nBeberapa license dapat saling terhubung karena login menggunakan akun lain, akun digunakan pada perangkat lain, atau beberapa perangkat memainkan FiveM dalam jaringan yang sama. Jika salah satu license terkena ban, maka license lain yang terhubung juga berpotensi ikut terdampak.\n\n## Hal yang Harus Dihindari\n- Bermain di warnet.\n- Menggunakan akun sharing atau akun hasil beli.\n- Terlalu sering berganti akun atau perangkat.\n- Menjalankan game lain, game crack, mod menu, cheat, spoofing, atau aplikasi pihak ketiga saat FiveM sedang berjalan.\n- Menggunakan cheat atau spoofing dalam bentuk apa pun.\n\n**Sudah Terkena Ban FiniAC?**\nSeluruh proses **unban** dilakukan melalui Discord https://discord.gg/D6jmBmTqS8"
+  },
+  "tes": {
+    "description": "wkwk",
+    "response": "apa lek"
   }
 }
