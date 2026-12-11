@@ -1,7 +1,7 @@
 {
-  "name": "discord.js-v14-v2-template",
-  "version": "2.0.0",
-  "description": "A Discord.js v14 bot with auto-spawn messages and SQLite storage",
+  "name": "imebot",
+  "version": "2.1.0",
+  "description": "Discord bot untuk komunitas IME Roleplay (FiveM)",
   "license": "ISC",
   "main": "src/zar.js",
   "scripts": {
@@ -10,7 +10,7 @@
     "logs": "pm2 logs imebot"
   },
   "type": "commonjs",
-  "author": "ZarScape",
+  "author": "ardelagi",
   "dependencies": {
     "better-sqlite3": "^9.4.3",
     "colors": "^1.4.0",
