@@ -1,5 +1,6 @@
 // src/index.js
-require('dotenv').config({ quiet: true });
+const config = require('./config');
+config.validateEnv(['TOKEN']);
 require('./console/watermark');
 
 const { Client, Partials, Collection, GatewayIntentBits } = require('discord.js');
@@ -26,11 +27,6 @@ const client = new Client({
 
 module.exports = client;
 
-if (!process.env.TOKEN) {
-    console.log('[WARN] Discord token not found! Set TOKEN in your .env file.'.yellow);
-    process.exit();
-}
-
 client.commands  = new Collection();
 client.events    = new Collection();
 client.slash     = new Collection();
@@ -41,7 +37,7 @@ client.cluster = new ClusterClient(client);
 require('./handlers/event')(client);
 require('./handlers/slash')(client).catch(console.error);
 
-client.login(process.env.TOKEN)
+client.login(config.env.token)
     .then(() => console.log('[INFO] Bot logged in successfully.'.green))
     .catch(err => {
         console.error('[CRASH] Login failed:', err);

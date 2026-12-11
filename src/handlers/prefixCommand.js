@@ -1,15 +1,11 @@
-const {
-  MessageFlags,
-  TextDisplayBuilder,
-  ContainerBuilder,
-} = require('discord.js');
-
 const path   = require('path');
 const fs     = require('fs');
 const colors = require('colors');
+const ui     = require('../utils/ui');
+const { env } = require('../config');
 
 const COMMANDS_PATH = path.join(__dirname, '../data/commands.json');
-const PREFIX        = process.env.PREFIX || '.';
+const PREFIX        = env.prefix;
 
 // ========================= GUILD-SPECIFIC COMMAND FILES =========================
 // Format: '<guildId>': path.join(__dirname, '../data/<file>.json'),
@@ -106,14 +102,7 @@ async function handlePrefixCommand(message) {
 
   if (cmdName === 'help') {
     const helpText = buildHelpText(globalCmds, guildCmds);
-    await message.channel.send({
-      flags: MessageFlags.IsComponentsV2,
-      components: [
-        new ContainerBuilder().addTextDisplayComponents(
-          new TextDisplayBuilder().setContent(helpText)
-        ),
-      ],
-    });
+    await message.channel.send(ui.message(helpText));
     message.delete().catch(() => null);
     return true;
   }
@@ -126,14 +115,7 @@ async function handlePrefixCommand(message) {
     const responseText = cmd.response.replaceAll('{{args}}', argsText);
 
     try {
-      await message.channel.send({
-        flags: MessageFlags.IsComponentsV2,
-        components: [
-          new ContainerBuilder().addTextDisplayComponents(
-            new TextDisplayBuilder().setContent(responseText)
-          ),
-        ],
-      });
+      await message.channel.send(ui.message(responseText));
 
       message.delete().catch(() => null);
 
@@ -155,15 +137,7 @@ async function handlePrefixCommand(message) {
   const responseText = cmd.response.replaceAll('{{args}}', argsText);
 
   try {
-    await message.reply({
-      flags: MessageFlags.IsComponentsV2,
-      components: [
-        new ContainerBuilder().addTextDisplayComponents(
-          new TextDisplayBuilder().setContent(responseText)
-        ),
-      ],
-      allowedMentions: { repliedUser: false },
-    });
+    await message.reply(ui.message(responseText, { allowedMentions: { repliedUser: false } }));
     console.log(colors.cyan(
       `[PREFIX] ${message.author.tag} used ${PREFIX}${cmdName} in #${message.channel.name} (${message.guild?.name})`
     ));
@@ -177,7 +151,7 @@ async function handlePrefixCommand(message) {
 // ========================= HELPERS =========================
 
 function buildHelpText(globalCmds, guildCmds) {
-  const prefix = process.env.PREFIX || '.';
+  const prefix = PREFIX;
   const lines  = [`**Daftar Prefix Command** (prefix: \`${prefix}\`)\n`];
 
   for (const [name, data] of Object.entries(globalCmds)) {

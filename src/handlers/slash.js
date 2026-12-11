@@ -2,7 +2,7 @@
 const { REST, Routes, SlashCommandBuilder } = require('discord.js');
 const fs = require('fs');
 const colors = require('colors');
-require('dotenv').config({ quiet: true });
+const { env } = require('../config');
 
 module.exports = async (client) => {
     const slash = [];
@@ -50,15 +50,15 @@ module.exports = async (client) => {
     });
     console.log(colors.green(bottom));
 
-    if (!process.env.TOKEN || !process.env.CLIENTID) {
+    if (!env.token || !env.clientId) {
         console.log(colors.red('[SLASH] ERROR: TOKEN or CLIENTID missing from .env — slash commands not registered.'));
         return;
     }
 
-    const rest = new REST({ version: '10' }).setToken(process.env.TOKEN);
+    const rest = new REST({ version: '10' }).setToken(env.token);
     try {
         await rest.put(
-            Routes.applicationCommands(process.env.CLIENTID),
+            Routes.applicationCommands(env.clientId),
             { body: slash }
         );
         console.log(colors.magenta('[SLASH] Slash commands registered successfully!'));
