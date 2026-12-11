@@ -53,7 +53,7 @@
         }
       },
       {
-        "text": "**2. Wajib Memiliki Role Discord**\nAgar dapat mengakses channel dan server FiveM IME Roleplay:\n- **Role IME Roleplay** — Didapatkan melalui channel:\n  https://discord.com/channels/1204973330449567774/1236271445437321216 di server discord.gg/motionime\n- **Role Civilian** — Diperoleh dengan klik tombol di bawah untuk membuka seluruh channel di Discord ini.\n\nJika salah satu role tidak dimiliki, kamu akan gagal masuk ke server.",
+        "text": "**2. Wajib Memiliki Role Discord**\nAgar dapat mengakses channel dan server FiveM IME Roleplay:\n- **Role IME Roleplay** — Didapatkan melalui channel:\n  https://discord.com/channels/1204973330449567774/1236271445437321216 di server discord.gg/motionime\n- **Role Civilian** — Diperoleh dengan cara **Verifikasi** di channel <#1494391200105369601> untuk membuka seluruh channel di Discord ini.\n\nJika salah satu role tidak dimiliki, kamu akan gagal masuk ke server.",
         "separator": {
           "divider": false,
           "spacing": "Small"
@@ -68,14 +68,6 @@
       },
       {
         "text": "**4. Gunakan Channel Sesuai Fungsi**\nContoh:\n- <#1370450287193620560> — Untuk pembahasan OOC\n- <#1390311057951821874> — AI untuk bertanya seputar kota, tutorial, bantuan, dan informasi lainnya.\n\nGunakan channel sesuai namanya agar tidak salah tempat dan tidak mengganggu member lain."
-      }
-    ]
-  },
-  "role-civilian": {
-    "channel": "1452341782216966256",
-    "sections": [
-      {
-        "text": "## Take Role Civilian\n\nKlik tombol di bawah untuk mendapatkan role **Civilian** dan membuka akses seluruh channel di server ini.\n\nRole ini wajib dimiliki agar kamu dapat:\n- Mengakses semua channel Discord\n- Masuk ke server FiveM IME Roleplay\n\n-# Pastikan kamu sudah membaca rules server sebelum mengambil role."
       }
     ]
   }

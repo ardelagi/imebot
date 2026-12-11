@@ -1,0 +1,71 @@
+{
+  "streamer-rules": {
+    "channel": "1382284964871278653",
+    "sections": [
+      {
+        "text": "## STREAMER RULES IME ROLEPLAY\n-# Berlaku untuk seluruh Streamer IME Roleplay. Mohon dibaca dan dipatuhi demi menjaga kualitas konten dan kenyamanan komunitas."
+      },
+      {
+        "text": "## PERATURAN STREAMER\n\n**1. Wajib Menggunakan Hashtag Streaming**\nSetiap live streaming wajib mencantumkan hashtag:\n`#IMERP` `#IMEROLEPLAY` `#MOTIONIME`\n\n> Tanpa hashtag tersebut, bot tidak akan mendeteksi bahwa kamu sedang melakukan live streaming."
+      },
+      {
+        "text": "**2. Jaga Konten Tetap Kondusif**\nDilarang membahas politik, agama, SARA, maupun topik sensitif lainnya selama streaming.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**3. Dilarang Menggiring Opini Negatif**\nDilarang membuat atau menyebarkan opini negatif terhadap individu, kelompok, staff, maupun komunitas IME Roleplay.\n\n**Sanksi:** Ditindak tegas oleh Admin.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**4. Dilarang Konten NSFW / Pornografi**\nDilarang membuat, menampilkan, atau membagikan konten pornografi maupun NSFW saat live streaming.\n\n**Sanksi:** Ban permanen tanpa peringatan.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**5. Tetap Wajib Mematuhi Rules IME Roleplay**\nStreamer tetap wajib mengikuti seluruh peraturan server. Pelanggaran RP seperti Mixing, Metagaming, Bug Abuse, Refuse RP, dan pelanggaran lainnya tetap akan ditindak meskipun dilakukan saat membuat konten.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**6. Wewenang Admin**\nAdmin berhak memberikan teguran, mencabut role Streamer, atau mencabut status Official Streamer kapan saja apabila ditemukan pelanggaran."
+      },
+      {
+        "text": "## PERSYARATAN OFFICIAL STREAMER IME ROLEPLAY"
+      },
+      {
+        "text": "**1. Minimal 25 Konten dalam 1 Bulan**\nKonten dapat berupa live streaming atau video gameplay selama bermain di IME Roleplay.\n\n**2. Minimal Streaming 2 Jam per Hari**\nStreaming wajib dilakukan di dalam kota (In-City). Stream singkat tidak akan dihitung.\n\n**3. Konten Wajib Memiliki Storyline Roleplay**\nKonten harus berisi interaksi dan alur cerita RP. Konten yang hanya keliling kota, AFK, atau melamun tidak dihitung.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**4. Seluruh Konten Wajib Public**\nDilarang menggunakan Member Only, Private, atau Restricted Access sampai proses verifikasi selesai.\n\nPelanggaran dapat menggugurkan proses verifikasi.",
+        "separator": {
+          "divider": false,
+          "spacing": "Small"
+        }
+      },
+      {
+        "text": "**5. Verifikasi Official Streamer**\nJika seluruh persyaratan sudah terpenuhi, Admin akan melakukan verifikasi dan memberikan role <@&1382285121922535455>."
+      },
+      {
+        "text": "## CATATAN\n- Status Official Streamer dapat dicabut jika melanggar aturan.\n- Manipulasi konten atau pelanggaran rules dapat menggugurkan verifikasi.\n- Keputusan Admin mengenai status Streamer bersifat mutlak.",
+        "separator": {
+          "divider": true,
+          "spacing": "Small"
+        }
+      }
+    ]
+  }
+}

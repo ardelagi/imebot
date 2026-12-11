@@ -19,8 +19,20 @@
     "description": "Informasi mengenai sistem FiniAC dan proses unban",
     "response": "# Apa itu FiniAC?\nFiniAC adalah sistem **global anti-cheat** yang digunakan oleh banyak server FiveM untuk mendeteksi cheat, spoofing, dan aktivitas mencurigakan. Data ban akan dibagikan secara **real-time** antar server yang menggunakan FiniAC.\n\n**Jenis Ban**\n- **Global Ban** → Dapat disebabkan oleh penggunaan cheat, spoofing, bermain di warnet, akun sharing/hasil beli, atau terlalu sering berganti perangkat maupun akun.\n- **HWID Ban** → Ban berdasarkan perangkat (Hardware ID), sehingga seluruh akun yang digunakan pada perangkat tersebut dapat ikut terdampak.\n- **False Ban** → Dalam kondisi tertentu dapat terjadi akibat aktivitas yang dianggap tidak wajar, seperti spam tombol, spam command, atau aktivitas anomali lainnya.\n\n**Biaya & Ketentuan Unban**\n- Pengajuan **Unban Global Ban** dikenakan biaya **Rp250.000**.\n- Jika terkena **Global Ban sebanyak 2 kali**, akun akan masuk **Blacklist Permanen** dan **tidak dapat di-unban** hingga ada kebijakan baru dari pihak FiniAC.\n\n**Alias Akun (License Terhubung)**\nBeberapa license dapat saling terhubung karena login menggunakan akun lain, akun digunakan pada perangkat lain, atau beberapa perangkat memainkan FiveM dalam jaringan yang sama. Jika salah satu license terkena ban, maka license lain yang terhubung juga berpotensi ikut terdampak.\n\n## Hal yang Harus Dihindari\n- Bermain di warnet.\n- Menggunakan akun sharing atau akun hasil beli.\n- Terlalu sering berganti akun atau perangkat.\n- Menjalankan game lain, game crack, mod menu, cheat, spoofing, atau aplikasi pihak ketiga saat FiveM sedang berjalan.\n- Menggunakan cheat atau spoofing dalam bentuk apa pun.\n\n**Sudah Terkena Ban FiniAC?**\nSeluruh proses **unban** dilakukan melalui Discord https://discord.gg/D6jmBmTqS8"
   },
-  "tes": {
-    "description": "wkwk",
-    "response": "apa lek"
+  "refund": {
+    "description": "Tidak ada deskripsi",
+    "response": "https://discord.gg/GB8kR4BnXd"
+  },
+  "luxury": {
+    "description": "Tidak ada deskripsi",
+    "response": "https://discord.gg/qgdzmErFsU"
+  },
+  "finiac": {
+    "description": "Tidak ada deskripsi",
+    "response": "https://discord.gg/D6jmBmTqS8"
+  },
+  "bubur": {
+    "description": "hai",
+    "response": "hai"
   }
 }
