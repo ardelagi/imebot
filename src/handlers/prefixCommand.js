@@ -12,9 +12,8 @@ const COMMANDS_PATH = path.join(__dirname, '../data/commands.json');
 const PREFIX        = process.env.PREFIX || '.';
 
 // ========================= GUILD-SPECIFIC COMMAND FILES =========================
-const GUILD_COMMAND_FILES = {
-  '1388632396605292640': path.join(__dirname, '../data/finiac.json'),
-};
+// Format: '<guildId>': path.join(__dirname, '../data/<file>.json'),
+const GUILD_COMMAND_FILES = {};
 
 // ========================= CACHE =========================
 
