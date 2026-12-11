@@ -35,6 +35,7 @@ client.aliases   = new Collection();
 client.cluster = new ClusterClient(client);
 
 require('./handlers/event')(client);
+require('./handlers/components')(client);
 require('./handlers/slash')(client).catch(console.error);
 
 client.login(config.env.token)
