@@ -10,7 +10,7 @@ const {
 } = require('discord.js');
 
 const colors = require('colors');
-const { collectStats, formatBytes } = require('../../utils/serverMonitor');
+const { collectStats, formatBytes } = require('../../features/serverMonitor/monitor');
 const { getModeratedCount, getHoneypotConfig } = require('../../features/honeypot/repo');
 const counter                       = require('../../utils/eventCounter');
 

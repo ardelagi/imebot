@@ -7,8 +7,8 @@ const {
 } = require('discord.js');
 
 const colors = require('colors');
-const { collectStats, formatBytes, bar } = require('./serverMonitor');
-const { getMessage, upsertMessage, deleteMessage } = require('../database/db');
+const { collectStats, formatBytes, bar } = require('./monitor');
+const { getMessage, upsertMessage, deleteMessage } = require('../../database/db');
 
 const MONITOR_KEY     = 'server-monitor';
 const UPDATE_INTERVAL = 20 * 1000;
