@@ -1,20 +1,20 @@
 // Tombol panel announcement: kirim pengumuman Maintenance / Restart manual.
 
 const { MessageFlags } = require('discord.js');
-const { getAnnouncementChannel, assetFiles, nowWibLabel } = require('../../utils/announcement');
+const { getAnnouncementChannel, assetFiles, nowWibLabel } = require('../../features/announcement/helpers');
 
 const VARIANTS = {
   panel_announce_maintenance: {
     name:     'Maintenance',
     estimasi: '1–2 Jam',
     gif:      'servermt.GIF',
-    build:    (s) => require('../../utils/maintenanceAnnouncer').buildMaintenanceMessage(s),
+    build:    (s) => require('../../features/announcement/announcer').buildMaintenanceMessage(s),
   },
   panel_announce_restart: {
     name:     'Restart',
     estimasi: '±10 Menit',
     gif:      null,
-    build:    (s) => require('../../utils/maintenanceAnnouncer').buildRestartMessage(s),
+    build:    (s) => require('../../features/announcement/announcer').buildRestartMessage(s),
   },
 };
 

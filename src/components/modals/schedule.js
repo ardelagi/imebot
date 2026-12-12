@@ -3,7 +3,7 @@
 const { MessageFlags } = require('discord.js');
 const {
   addSchedule, setScheduleActive, deleteSchedule, getSchedule,
-} = require('../../database/db');
+} = require('../../features/announcement/repo');
 
 const pad = (n) => String(n).padStart(2, '0');
 

@@ -3,7 +3,7 @@
 const { MessageFlags } = require('discord.js');
 const ui     = require('../../utils/ui');
 const config = require('../../config');
-const { getAnnouncementChannel, assetFiles } = require('../../utils/announcement');
+const { getAnnouncementChannel, assetFiles } = require('../../features/announcement/helpers');
 
 const SERVER_UP_TEXT = [
   '# SERVER UP',
@@ -30,7 +30,7 @@ module.exports = {
       await channel.send({ content: SERVER_UP_TEXT, files: assetFiles('serverup.GIF') });
       console.log(`[SERVER UP] Diumumkan oleh ${interaction.user.tag} (${interaction.user.id})`);
 
-      const { markServerUpControlDone } = require('../../utils/maintenanceAnnouncer');
+      const { markServerUpControlDone } = require('../../features/announcement/announcer');
       await markServerUpControlDone(client, config?.announcement?.staffThreadId);
 
       return ui.respond(interaction, `✅ Pengumuman **Server Up** berhasil dikirim ke <#${channel.id}>.`);

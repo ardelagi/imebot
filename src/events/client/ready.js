@@ -11,9 +11,9 @@ const {
   isMenuKey,
   getPendingMenuLinks,
 } = require('../../messages/genericBuilder');
-const { buildAnnouncementPanel }    = require('../../messages/announcement-panel');
+const { buildAnnouncementPanel }    = require('../../features/announcement/panel');
 const { startMonitorLoop }          = require('../../utils/serverMonitorLoop');
-const { startMaintenanceAnnouncer } = require('../../utils/maintenanceAnnouncer');
+const { startMaintenanceAnnouncer } = require('../../features/announcement/announcer');
 const { waitReady: waitRedis }      = require('../../utils/redisClient');
 const config = require('../../config/config.json');
 

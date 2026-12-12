@@ -1,12 +1,12 @@
-// src/utils/announcement.js
+// src/features/announcement/helpers.js
 // Helper bersama untuk tombol pengumuman (server up / maintenance / restart).
 
 const fs   = require('fs');
 const path = require('path');
 const { AttachmentBuilder } = require('discord.js');
-const config = require('../config');
+const config = require('../../config');
 
-const ASSETS_DIR = path.join(__dirname, '../../assets');
+const ASSETS_DIR = path.join(__dirname, '../../../assets');
 
 /** ID channel announcement dari config.json (atau null). */
 function getAnnouncementChannelId() {

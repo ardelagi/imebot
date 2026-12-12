@@ -1,4 +1,4 @@
-// src/slashCommands/admin/serverup.js
+// src/features/announcement/command.js
 
 const {
   SlashCommandBuilder,
@@ -97,7 +97,7 @@ module.exports = {
       console.log(colors.green(`[SERVER UP] Diumumkan oleh ${interaction.user.tag} (${interaction.user.id})`));
 
       // Update control panel di staff thread jika ada
-      const { markServerUpControlDone } = require('../../utils/maintenanceAnnouncer');
+      const { markServerUpControlDone } = require('./announcer');
       await markServerUpControlDone(client, staffThreadId);
 
       return interaction.editReply({

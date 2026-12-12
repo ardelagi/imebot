@@ -13,15 +13,15 @@ const {
   MessageFlags,
 } = require('discord.js');
 
+const { getMessage, upsertMessage } = require('../../database/db');
 const {
-  getMessage, upsertMessage,
   getSchedules,
   isAnnouncementSent,
   markAnnouncementSent,
   cleanOldAnnouncementSent,
-} = require('../database/db');
+} = require('./repo');
 
-const ASSETS_DIR = path.join(__dirname, '../../assets');
+const ASSETS_DIR = path.join(__dirname, '../../../assets');
 
 
 const EMOJI_WAKTU    = { id: '1488146979635859586', name: 'clock' };
