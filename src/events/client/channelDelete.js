@@ -1,7 +1,7 @@
 // src/events/client/channelDelete.js
 
 const { Events } = require('discord.js');
-const { unsetHoneypotChannel, unsetLogChannel } = require('../../database/db');
+const { unsetHoneypotChannel, unsetLogChannel } = require('../../features/honeypot/repo');
 
 module.exports = {
   name: Events.ChannelDelete,

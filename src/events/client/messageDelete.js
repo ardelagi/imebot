@@ -1,7 +1,7 @@
 // src/events/client/messageDelete.js
 
 const { Events } = require('discord.js');
-const { unsetHoneypotMsgId } = require('../../database/db');
+const { unsetHoneypotMsgId } = require('../../features/honeypot/repo');
 
 module.exports = {
   name: Events.MessageDelete,

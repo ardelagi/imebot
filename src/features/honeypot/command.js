@@ -14,11 +14,11 @@ const {
   getHoneypotMessages,
   updateHoneypotMsgId,
   deleteHoneypotConfig,
-} = require('../../database/db');
+} = require('./repo');
 
-const { buildHoneypotWarning } = require('../../messages/honeypot');
+const { buildHoneypotWarning } = require('./messages');
 
-const { invalidateHoneypotConfig } = require('../../utils/honeypotCache');
+const { invalidateHoneypotConfig } = require('./cache');
 
 module.exports = {
   data: new SlashCommandBuilder()

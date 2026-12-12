@@ -1,6 +1,6 @@
 const colors = require('colors');
-const { getRedis, isReady, KEYS, TTL } = require('./redisClient');
-const db = require('../database/db');
+const { getRedis, isReady, KEYS, TTL } = require('../../utils/redisClient');
+const db = require('./repo');
 
 const _localCache = new Map();
 const LOCAL_TTL_MS = 60 * 1000;

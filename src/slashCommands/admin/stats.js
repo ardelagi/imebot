@@ -11,8 +11,7 @@ const {
 
 const colors = require('colors');
 const { collectStats, formatBytes } = require('../../utils/serverMonitor');
-const { getModeratedCount }         = require('../../database/db');
-const { getHoneypotConfig }         = require('../../database/db');
+const { getModeratedCount, getHoneypotConfig } = require('../../features/honeypot/repo');
 const counter                       = require('../../utils/eventCounter');
 
 // ========================= CONSTANTS =========================

@@ -9,30 +9,39 @@ module.exports = async (client) => {
     let loadedCommands = [];
     let skippedCommands = [];
 
-    const slashDir = './src/slashCommands';
-    if (!fs.existsSync(slashDir)) {
-        console.log(colors.yellow('[SLASH] slashCommands folder not found. Skipping.'));
-        return;
+    const path = require('path');
+    const slashDir    = path.join(__dirname, '../slashCommands');
+    const featuresDir = path.join(__dirname, '../features');
+
+    function register(filePath, label) {
+        const commandModule = require(filePath);
+        if (commandModule.data && commandModule.data instanceof SlashCommandBuilder) {
+            slash.push(commandModule.data.toJSON());
+            client.slash.set(commandModule.data.name, commandModule);
+            loadedCommands.push(commandModule.data.name);
+        } else {
+            skippedCommands.push(label);
+        }
     }
 
-    fs.readdirSync(slashDir).forEach(dir => {
-        const dirPath = `${slashDir}/${dir}`;
-        if (!fs.statSync(dirPath).isDirectory()) return;
-
-        const commands = fs.readdirSync(dirPath).filter(file => file.endsWith('.js'));
-
-        for (let file of commands) {
-            const commandModule = require(`../slashCommands/${dir}/${file}`);
-
-            if (commandModule.data && commandModule.data instanceof SlashCommandBuilder) {
-                slash.push(commandModule.data.toJSON());
-                client.slash.set(commandModule.data.name, commandModule);
-                loadedCommands.push(commandModule.data.name);
-            } else {
-                skippedCommands.push(file);
+    // 1) Command umum: src/slashCommands/<kategori>/*.js
+    if (fs.existsSync(slashDir)) {
+        for (const dir of fs.readdirSync(slashDir)) {
+            const dirPath = path.join(slashDir, dir);
+            if (!fs.statSync(dirPath).isDirectory()) continue;
+            for (const file of fs.readdirSync(dirPath).filter(f => f.endsWith('.js'))) {
+                register(path.join(dirPath, file), file);
             }
         }
-    });
+    }
+
+    // 2) Command per fitur: src/features/<fitur>/command.js
+    if (fs.existsSync(featuresDir)) {
+        for (const dir of fs.readdirSync(featuresDir)) {
+            const file = path.join(featuresDir, dir, 'command.js');
+            if (fs.existsSync(file)) register(file, `${dir}/command.js`);
+        }
+    }
 
     const allCommands = [
         'LOADED SLASH COMMANDS:',
