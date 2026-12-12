@@ -1,126 +1,109 @@
-# Discord.js v14 – Auto-Spawn Messages with SQLite
+# IME Bot
 
-Bot Discord otomatis yang men-spawn atau mengedit pesan ke channel yang dikonfigurasi saat bot menyala. Tidak menggunakan slash command — konten pesan dikelola secara terpusat melalui `content.json` dan dirender sebagai _Discord Components V2_, disokong oleh database SQLite untuk pelacakan pesan.
+Bot Discord untuk komunitas **IME Roleplay** (FiveM). Dibuat dengan Discord.js v14, pesan memakai Components V2, data disimpan di SQLite (Redis opsional untuk cache).
 
----
+## Fitur
 
-## 📁 Struktur Project
+| Fitur | Isi |
+|---|---|
+| **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) dikelola dari `src/messages/content.json`, otomatis dikirim atau diedit saat bot menyala. `/reload` memperbarui tanpa restart. |
+| **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat `/prefix`. |
+| **Honeypot** | Channel jebakan untuk spam bot: DM, ban/softban, log, dan counter. Diatur lewat `/honeypot`. |
+| **Announcement** | Jadwal pengumuman maintenance/restart otomatis, tombol Server Up, panel manual untuk staff. |
+| **Server monitor** | Panel status server (CPU, RAM, disk, network) yang diperbarui berkala. `/serverup`, `/stats`. |
+| **Developer tools** | `/dev info` dan `/dev cache` untuk diagnostik runtime (khusus developer di `config.json`). |
+
+## Struktur
 
 ```
-📦 discord-bot
-┣ 📂 assets
-┃ ┗ 📸 [File Gambar Lokal]  # Gambar yang dipanggil di content.json
-┣ 📂 data
-┃ ┗ 📜 bot.db               # Database SQLite (auto-generated)
-┣ 📂 src
-┃ ┣ 📂 config
-┃ ┃ ┗ 📜 config.json        # Konfigurasi: channel ID untuk panel khusus
-┃ ┣ 📂 database
-┃ ┃ ┗ 📜 db.js              # SQLite setup + helper functions
-┃ ┣ 📂 events
-┃ ┃ ┗ 📂 client
-┃ ┃   ┣ 📜 interactionCreate.js  # Handler button
-┃ ┃   ┗ 📜 ready.js              # Auto-spawn saat bot ready
-┃ ┣ 📂 messages
-┃ ┃ ┣ 📜 content.json       # Pusat konfigurasi seluruh isi pesan teks/media
-┃ ┃ ┣ 📜 genericBuilder.js  # Parser otomatis content.json -> Components V2
-┃ ┃ ┗ 📜 announcement-panel.js # Builder mandiri (Panel interaktif)
-┃ ┣ 📂 utils
-┃ ┃ ┗ 📜 spawnManager.js    # Logic spawn/edit message
-┃ ┗ 📜 index.js
-┣ 📜 .env
-┗ 📜 package.json
+src/
+├─ index.js              entry point (client + handler)
+├─ zar.js                entry point sharding (ClusterManager)
+├─ config/               config.json + index.js (gabungan config.json & .env)
+├─ database/db.js        koneksi SQLite + tabel umum (spawned_messages, event_stats)
+├─ handlers/             loader: event, slash command, components
+├─ events/client/        event Discord (messageCreate, interactionCreate, ready, ...)
+├─ components/           handler tombol & modal, satu file per customId
+│  ├─ buttons/
+│  └─ modals/
+├─ features/             satu folder per fitur (lihat di bawah)
+│  ├─ honeypot/          command, handler, cache, messages, repo
+│  ├─ announcement/      command, announcer, panel, helpers, repo
+│  ├─ serverMonitor/     monitor, loop
+│  ├─ faq/               prefixCommand, autoReply, command, store, data/*.json
+│  └─ dev/               command, info, cache, helpers
+├─ slashCommands/admin/  command umum (say, reload, stats)
+├─ messages/             content.json + genericBuilder (auto-spawn pesan)
+└─ utils/                ui.js, spawnManager, redisClient, eventCounter
 ```
 
----
+Aturan sederhananya: kode yang hanya dipakai satu fitur ada di `features/<fitur>/`. Kode yang dipakai banyak fitur ada di `utils/`.
 
-## ⚙️ Konfigurasi
+## Setup
 
-### 1. File `.env`
-```env
-TOKEN=BOT_TOKEN_KAMU_DISINI
+```bash
+npm install
+cp .env.example .env     # isi TOKEN dan CLIENTID
+npm start                # atau: pm2 start src/zar.js --name imebot
 ```
 
-### 2. Konfigurasi Konten Pesan (`src/messages/content.json`)
-Sistem ini menggunakan satu file utama, `content.json`, untuk mengatur isi Markdown, gambar, garis batas, hingga ID Channel masing-masing pesan.
+Variabel `.env`:
+
+| Variabel | Wajib | Keterangan |
+|---|---|---|
+| `TOKEN` | ✅ | Token bot |
+| `CLIENTID` | ✅ | Application ID (untuk daftar slash command) |
+| `PREFIX` |  | Prefix command, default `.` |
+| `REDIS_URL` / `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD`, `REDIS_DB` |  | Cache Redis. Tanpa Redis bot memakai cache lokal. |
+| `MONITOR_PING` |  | Isi `true` untuk menampilkan ping di panel monitor |
+
+ID channel, role, dan developer ada di `src/config/config.json`.
+
+## Cara menambah sesuatu
+
+**Tombol atau modal baru.** Buat file di `src/components/buttons/` (atau `modals/`):
+
+```js
+module.exports = {
+  customId: 'nama_tombol',            // string, atau array untuk beberapa id
+  async execute(client, interaction) { /* ... */ },
+};
+```
+
+Handler dimuat otomatis, tidak perlu mengubah `interactionCreate.js`.
+
+**Slash command untuk sebuah fitur.** Buat `src/features/<fitur>/command.js` yang meng-export `{ data, execute }`. Command umum yang tidak terikat fitur taruh di `src/slashCommands/<kategori>/`.
+
+**Prefix command FAQ.** Pakai `/prefix add`, atau edit `src/features/faq/data/commands.json`. Perubahan file terbaca otomatis tanpa restart. Aturan auto-reply ada di `data/autoReplies.json`.
+
+**Fitur baru.** Buat folder `src/features/<fitur>/`. Kalau butuh tabel sendiri, buat `repo.js` yang memakai `db` dari `database/db.js` dan membuat tabelnya sendiri dengan `CREATE TABLE IF NOT EXISTS`.
+
+**Helper pesan V2.** Gunakan `utils/ui.js`: `ui.message(text)`, `ui.ephemeral(text)`, dan `ui.respond(interaction, text)`.
+
+## Pesan auto-spawn (`content.json`)
+
+Tiap key di `src/messages/content.json` adalah satu pesan. Saat bot menyala, pesan dikirim ke `channel`-nya. Kalau sudah pernah dikirim (tercatat di tabel `spawned_messages`), pesannya diedit.
+
 ```json
-{
-  "faq": {
-    "channel": "ID_CHANNEL_FAQ_DISINI",
-    "sections": [
-      {
-        "text": "## ❓ FREQUENTLY ASKED QUESTIONS"
-      }
-    ]
-  }
+"peraturan": {
+  "channel": "123456789012345678",
+  "sections": [
+    { "text": "## 📖 Peraturan Server\n1. Dilarang toxic" },
+    { "separator": { "divider": true, "spacing": "Small" } },
+    { "type": "media", "items": [{ "url": "assets/poster.png", "caption": "Poster" }] }
+  ]
 }
 ```
 
----
+| Atribut | Hasil |
+|---|---|
+| `text` | Teks Markdown (`TextDisplay`) |
+| `separator` | Garis pemisah |
+| `type: "media"` | Galeri gambar. URL `assets/...` dilampirkan dari folder lokal. |
+| `buttons` | Baris tombol. `customId` harus punya handler di `src/components/buttons/`. |
 
-## 🚀 Cara Pakai
+Kalau isi `content.json` diubah, jalankan `/reload message <key>` atau `/reload all`, tanpa restart.
 
-```bash
-# Install dependencies
-npm install
+## Lisensi
 
-# Jalankan bot
-npm start
-```
-
----
-
-## ⚡ Cara Kerja
-
-1. Bot menyala → event `clientReady` terpicu di `ready.js`.
-2. Bot membaca array `MESSAGE_REGISTRY`.
-3. Menggunakan fungsi `buildFromContent("key")`, bot membaca `content.json` untuk mendapat susunan teks/gambar aslinya beserta ID Channel-nya.
-4. Bot mengecek database SQLite:
-   - **Message sudah ada?** → **EDIT** message yang sudah ada sebelumnya.
-   - **Message belum ada / sudah dihapus / beda channel?** → **SPAWN** message baru dan simpan ID ke DB.
-5. Semua message ID disimpan permanen di `data/bot.db` agar bisa diedit otomatis ketika ada pembaruan teks.
-
----
-
-## ➕ Cara Cepat Menambah Pesan Baru
-
-Dibandingkan versi lama yang mewajibkan pembuatan file Javascript custom, versi terbaru ini memanfaatkan sistem JSON Builder.
-
-1. Buka `src/messages/content.json` dan tambahkan Objek baru.
-   ```json
-   "peraturan": {
-     "channel": "123456789012345678",
-     "sections": [
-       { "text": "## 📖 Peraturan Server\n1. Dilarang Toxicity" }
-     ]
-   }
-   ```
-2. Daftarkan di `src/events/client/ready.js`:
-   ```js
-   const { buildFromContent, getChannelId } = require('../../messages/genericBuilder');
-
-   const MESSAGE_REGISTRY = [
-     { key: 'peraturan', channelId: getChannelId('peraturan'), builder: () => buildFromContent('peraturan') }
-   ];
-   ```
-3. **Restart bot**. Pesan akan otomatis ter-spawn. 
-   Baca detail konfigurasi JSON-nya di `DOCUMENTATION.md`.
-
----
-
-## 🗄️ Database SQLite
-
-Tabel `spawned_messages`:
-
-| Kolom        | Tipe | Keterangan                     |
-|-------------|------|--------------------------------|
-| `key`        | TEXT | Identifier pesan (primary key) |
-| `channel_id` | TEXT | ID channel Discord             |
-| `message_id` | TEXT | ID message Discord             |
-| `updated_at` | TEXT | Waktu terakhir diupdate        |
-
----
-
-## ⚖️ License
-
-ISC License – bebas digunakan dan dimodifikasi.
+ISC
