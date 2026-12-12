@@ -1,5 +1,4 @@
 const path   = require('path');
-const fs     = require('fs');
 const colors = require('colors');
 
 const {
@@ -8,44 +7,20 @@ const {
   ContainerBuilder,
 } = require('discord.js');
 
-const { loadCommands, PREFIX } = require('../handlers/prefixCommand');
+const { loadCommands, PREFIX } = require('./prefixCommand');
+const { createJsonStore }      = require('./store');
 
-const CONFIG_PATH = path.join(__dirname, '../data/autoReplies.json');
-
-
-let _configCache = null;
-let _configWatcher = null;
-
-function _startConfigWatcher() {
-  if (_configWatcher) return;
-  try {
-    _configWatcher = fs.watch(CONFIG_PATH, { persistent: false }, (eventType) => {
-      if (eventType === 'change') {
-        _configCache = null;
-        console.log('[autoFaqReply] autoReplies.json changed, cache invalidated.');
-      }
-    });
-    if (_configWatcher.unref) _configWatcher.unref();
-  } catch {
-    _configWatcher = 'unsupported';
-  }
-}
+const autoReplyStore = createJsonStore(path.join(__dirname, 'data/autoReplies.json'), {
+  label: 'autoReplies.json',
+  fallback: [],
+  transform: (parsed) => (Array.isArray(parsed.autoReplies) ? parsed.autoReplies : []),
+});
 
 /**
  * @returns {Array<object>} daftar rule auto reply
  */
 function loadAutoReplyConfig() {
-  if (_configCache !== null) return _configCache;
-  try {
-    const raw    = fs.readFileSync(CONFIG_PATH, 'utf-8');
-    const parsed = JSON.parse(raw);
-    _configCache = Array.isArray(parsed.autoReplies) ? parsed.autoReplies : [];
-    _startConfigWatcher();
-    return _configCache;
-  } catch (err) {
-    console.log(colors.red(`[autoFaqReply] Failed to load autoReplies.json: ${err.message}`));
-    return [];
-  }
+  return autoReplyStore.load();
 }
 
 /**

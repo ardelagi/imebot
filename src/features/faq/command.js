@@ -10,7 +10,7 @@ const {
 
 const fs      = require('fs');
 const colors  = require('colors');
-const { loadCommands, invalidateCommandsCache, COMMANDS_PATH, PREFIX } = require('../../handlers/prefixCommand');
+const { loadCommands, invalidateCommandsCache, COMMANDS_PATH, PREFIX } = require('./prefixCommand');
 
 module.exports = {
   data: new SlashCommandBuilder()

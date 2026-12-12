@@ -1,86 +1,44 @@
 const path   = require('path');
-const fs     = require('fs');
 const colors = require('colors');
-const ui     = require('../utils/ui');
-const { env } = require('../config');
+const ui     = require('../../utils/ui');
+const { env } = require('../../config');
+const { createJsonStore } = require('./store');
 
-const COMMANDS_PATH = path.join(__dirname, '../data/commands.json');
-const PREFIX        = env.prefix;
+const PREFIX = env.prefix;
 
-// ========================= GUILD-SPECIFIC COMMAND FILES =========================
-// Format: '<guildId>': path.join(__dirname, '../data/<file>.json'),
+// ========================= DATA =========================
+
+const globalStore  = createJsonStore(path.join(__dirname, 'data/commands.json'), {
+  label: 'commands.json',
+  fallback: {},
+});
+const COMMANDS_PATH = globalStore.path;
+
+// Command khusus satu server.
+// Format: '<guildId>': path.join(__dirname, 'data/<file>.json'),
 const GUILD_COMMAND_FILES = {};
 
-// ========================= CACHE =========================
-
-let _commandsCache = null;
-let _cmdWatcher    = null;
-
-const _guildCommandsCache = new Map();
-const _guildWatchers      = new Map();
-
-function _startCmdWatcher() {
-  if (_cmdWatcher) return;
-  try {
-    _cmdWatcher = fs.watch(COMMANDS_PATH, { persistent: false }, (eventType) => {
-      if (eventType === 'change') {
-        _commandsCache = null;
-        console.log('[prefixCommand] commands.json changed, cache invalidated.');
-      }
-    });
-    if (_cmdWatcher.unref) _cmdWatcher.unref();
-  } catch {
-    _cmdWatcher = 'unsupported';
-  }
-}
-
-function _startGuildWatcher(guildId, filePath) {
-  if (_guildWatchers.has(guildId)) return;
-  try {
-    const w = fs.watch(filePath, { persistent: false }, (eventType) => {
-      if (eventType === 'change') {
-        _guildCommandsCache.delete(guildId);
-        console.log(`[prefixCommand] ${path.basename(filePath)} changed, cache invalidated.`);
-      }
-    });
-    if (w.unref) w.unref();
-    _guildWatchers.set(guildId, w);
-  } catch {
-    _guildWatchers.set(guildId, null);
-  }
-}
+const _guildStores = new Map();
 
 function loadCommands() {
-  if (_commandsCache !== null) return _commandsCache;
-  try {
-    const raw = fs.readFileSync(COMMANDS_PATH, 'utf-8');
-    _commandsCache = JSON.parse(raw);
-    _startCmdWatcher();
-    return _commandsCache;
-  } catch (err) {
-    console.log(colors.red(`[PREFIX] Failed to load commands.json: ${err.message}`));
-    return {};
-  }
+  return globalStore.load();
 }
 
 function loadGuildCommands(guildId) {
-  if (_guildCommandsCache.has(guildId)) return _guildCommandsCache.get(guildId);
   const filePath = GUILD_COMMAND_FILES[guildId];
   if (!filePath) return null;
-  try {
-    const raw  = fs.readFileSync(filePath, 'utf-8');
-    const data = JSON.parse(raw);
-    _guildCommandsCache.set(guildId, data);
-    _startGuildWatcher(guildId, filePath);
-    return data;
-  } catch (err) {
-    console.log(colors.red(`[PREFIX] Failed to load guild commands (${guildId}): ${err.message}`));
-    return null;
+
+  if (!_guildStores.has(guildId)) {
+    _guildStores.set(guildId, createJsonStore(filePath, {
+      label: path.basename(filePath),
+      fallback: null,
+    }));
   }
+  return _guildStores.get(guildId).load();
 }
 
 function invalidateCommandsCache() {
-  _commandsCache = null;
+  globalStore.invalidate();
 }
 
 // ========================= EXECUTOR =========================

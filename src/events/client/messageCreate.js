@@ -3,8 +3,8 @@
 const { Events } = require('discord.js');
 const colors = require('colors');
 
-const { handlePrefixCommand } = require('../../handlers/prefixCommand');
-const { handleAutoFaqReply } = require('../../utils/autoFaqReply');
+const { handlePrefixCommand } = require('../../features/faq/prefixCommand');
+const { handleAutoFaqReply } = require('../../features/faq/autoReply');
 const counter = require('../../utils/eventCounter');
 
 const { handleHoneypot } = require('../../features/honeypot/handler');
