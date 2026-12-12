@@ -1,95 +1,16 @@
-// src/slashCommands/admin/dev.js
-// Developer-only command — /dev info | cache
+// src/features/dev/info.js — /dev info
 
 const {
-  SlashCommandBuilder,
   MessageFlags,
   ContainerBuilder,
   TextDisplayBuilder,
-  SeparatorBuilder,
-  SeparatorSpacingSize,
 } = require('discord.js');
 
 const os     = require('os');
 const fs     = require('fs');
 const path   = require('path');
 const colors = require('colors');
-const config = require('../../config/config.json');
-
-// ========================= HELPERS =========================
-
-function formatBytes(bytes) {
-  if (bytes >= 1_073_741_824) return `${(bytes / 1_073_741_824).toFixed(2)} GB`;
-  if (bytes >= 1_048_576)     return `${(bytes / 1_048_576).toFixed(2)} MB`;
-  if (bytes >= 1_024)         return `${(bytes / 1_024).toFixed(2)} KB`;
-  return `${bytes} B`;
-}
-
-function formatUptime(seconds) {
-  const d = Math.floor(seconds / 86400);
-  const h = Math.floor((seconds % 86400) / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = Math.floor(seconds % 60);
-  const parts = [];
-  if (d) parts.push(`${d}d`);
-  if (h) parts.push(`${h}h`);
-  if (m) parts.push(`${m}m`);
-  parts.push(`${s}s`);
-  return parts.join(' ');
-}
-
-function padStart(str, len) {
-  return String(str).padStart(len);
-}
-
-function sep(divider = false) {
-  return new SeparatorBuilder()
-    .setDivider(divider)
-    .setSpacing(SeparatorSpacingSize.Small);
-}
-
-async function devCheck(interaction) {
-  const devList = config.developers ?? [];
-  if (devList.includes(interaction.user.id)) return true;
-
-  await interaction.editReply({
-    flags: MessageFlags.IsComponentsV2,
-    components: [
-      new ContainerBuilder().addTextDisplayComponents(
-        new TextDisplayBuilder().setContent(
-          '🚫 **Access denied.** This command is restricted to developers only.'
-        )
-      ),
-    ],
-  });
-  return false;
-}
-
-// ========================= COMMAND =========================
-
-module.exports = {
-  data: new SlashCommandBuilder()
-    .setName('dev')
-    .setDescription('Developer only — bot diagnostics & runtime information')
-
-    .addSubcommand(sub =>
-      sub.setName('info')
-        .setDescription('Runtime info lengkap: memory, network, database, process, dll.')
-    )
-
-    .addSubcommand(sub =>
-      sub.setName('cache')
-        .setDescription('Discord.js cache stats: guilds, members, channels, roles, dll.')
-    ),
-
-  async execute(client, interaction) {
-    const sub = interaction.options.getSubcommand();
-    if (sub === 'info')  return handleInfo(client, interaction);
-    if (sub === 'cache') return handleCache(client, interaction);
-  },
-};
-
-// ========================= /dev info =========================
+const { formatBytes, formatUptime, padStart, sep, devCheck } = require('./helpers');
 
 async function handleInfo(client, interaction) {
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
@@ -382,97 +303,4 @@ async function handleInfo(client, interaction) {
   });
 }
 
-// ========================= /dev cache =========================
-
-async function handleCache(client, interaction) {
-  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-  if (!await devCheck(interaction)) return;
-
-  console.log(colors.magenta(`[DEV] /dev cache — ${interaction.user.tag} (${interaction.user.id})`));
-
-  const { ChannelType } = require('discord.js');
-
-  const guilds   = client.guilds.cache.size;
-  const users    = client.users.cache.size;
-  const channels = client.channels.cache.size;
-  const emojis   = client.emojis.cache.size;
-
-  let members  = 0;
-  let roles    = 0;
-  let messages = 0;
-  let vcActive = 0;
-
-  for (const guild of client.guilds.cache.values()) {
-    members  += guild.members.cache.size;
-    roles    += guild.roles.cache.size;
-    vcActive += guild.channels.cache.filter(
-      ch => ch.isVoiceBased?.() && ch.members?.size > 0
-    ).size;
-  }
-
-  for (const channel of client.channels.cache.values()) {
-    if (channel.isTextBased?.() && channel.messages) {
-      messages += channel.messages.cache.size;
-    }
-  }
-
-  const chText  = client.channels.cache.filter(c => c.type === ChannelType.GuildText).size;
-  const chVoice = client.channels.cache.filter(c => c.type === ChannelType.GuildVoice).size;
-  const chForum = client.channels.cache.filter(c => c.type === ChannelType.GuildForum).size;
-  const chCat   = client.channels.cache.filter(c => c.type === ChannelType.GuildCategory).size;
-
-  const mem = process.memoryUsage();
-  const W   = 7;
-  const timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
-
-  const container = new ContainerBuilder()
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        `## 📦 Cache Stats\n` +
-        `-# Snapshot at ${timestamp} WIB`
-      )
-    )
-    .addSeparatorComponents(sep(true))
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        `**Discord objects**\n` +
-        '```\n' +
-        `Guilds    : ${padStart(guilds,   W)}\n` +
-        `Users     : ${padStart(users,    W)}\n` +
-        `Members   : ${padStart(members,  W)}\n` +
-        `Roles     : ${padStart(roles,    W)}\n` +
-        `Emojis    : ${padStart(emojis,   W)}\n` +
-        `Messages  : ${padStart(messages, W)}\n` +
-        '```'
-      )
-    )
-    .addSeparatorComponents(sep())
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        `**Channels — total ${channels}**\n` +
-        '```\n' +
-        `Text      : ${padStart(chText,   W)}\n` +
-        `Voice     : ${padStart(chVoice,  W)}  (${vcActive} aktif)\n` +
-        `Forum     : ${padStart(chForum,  W)}\n` +
-        `Category  : ${padStart(chCat,    W)}\n` +
-        '```'
-      )
-    )
-    .addSeparatorComponents(sep())
-    .addTextDisplayComponents(
-      new TextDisplayBuilder().setContent(
-        `**Memory saat ini**\n` +
-        '```\n' +
-        `Heap Used  : ${formatBytes(mem.heapUsed)}\n` +
-        `Heap Total : ${formatBytes(mem.heapTotal)}\n` +
-        `RSS        : ${formatBytes(mem.rss)}\n` +
-        '```' +
-        `\n-# Untuk breakdown lengkap gunakan \`/dev info\``
-      )
-    );
-
-  return interaction.editReply({
-    flags: MessageFlags.IsComponentsV2,
-    components: [container],
-  });
-}
+module.exports = { handleInfo };
