@@ -7,7 +7,7 @@ Bot Discord untuk komunitas **IME Roleplay** (FiveM). Dibuat dengan Discord.js v
 | Fitur | Isi |
 |---|---|
 | **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) dikelola dari `src/messages/content.json`, otomatis dikirim atau diedit saat bot menyala. `/reload` memperbarui tanpa restart. |
-| **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat `/prefix`. |
+| **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat `/prefix` atau panel web. |
 | **Honeypot** | Channel jebakan untuk spam bot: DM, ban/softban, log, dan counter. Diatur lewat `/honeypot`. |
 | **Announcement** | Jadwal pengumuman maintenance/restart otomatis, tombol Server Up, panel manual untuk staff. |
 | **Server monitor** | Panel status server (CPU, RAM, disk, network) yang diperbarui berkala. `/serverup`, `/stats`. |
@@ -30,11 +30,12 @@ src/
 │  ├─ honeypot/          command, handler, cache, messages, repo
 │  ├─ announcement/      command, announcer, panel, helpers, repo
 │  ├─ serverMonitor/     monitor, loop
-│  ├─ faq/               prefixCommand, autoReply, command, store, data/*.json
+│  ├─ faq/               prefixCommand, autoReply, command, repo, store, data/*.json
 │  └─ dev/               command, info, cache, helpers
 ├─ slashCommands/admin/  command umum (say, reload, stats)
 ├─ messages/             content.json + genericBuilder (auto-spawn pesan)
 └─ utils/                ui.js, spawnManager, redisClient, eventCounter
+web/                     panel web prefix command (proses terpisah dari bot)
 ```
 
 Aturan sederhananya: kode yang hanya dipakai satu fitur ada di `features/<fitur>/`. Kode yang dipakai banyak fitur ada di `utils/`.
@@ -74,11 +75,43 @@ Handler dimuat otomatis, tidak perlu mengubah `interactionCreate.js`.
 
 **Slash command untuk sebuah fitur.** Buat `src/features/<fitur>/command.js` yang meng-export `{ data, execute }`. Command umum yang tidak terikat fitur taruh di `src/slashCommands/<kategori>/`.
 
-**Prefix command FAQ.** Pakai `/prefix add`, atau edit `src/features/faq/data/commands.json`. Perubahan file terbaca otomatis tanpa restart. Aturan auto-reply ada di `data/autoReplies.json`.
+**Prefix command FAQ.** Pakai `/prefix add` atau panel web. Data disimpan di SQLite (`data/bot.db`) dan langsung berlaku tanpa restart. `data/commands.json` hanya diimpor sekali saat pertama jalan, jadi mengeditnya setelah itu tidak berpengaruh. Aturan auto-reply tetap di `data/autoReplies.json`.
 
 **Fitur baru.** Buat folder `src/features/<fitur>/`. Kalau butuh tabel sendiri, buat `repo.js` yang memakai `db` dari `database/db.js` dan membuat tabelnya sendiri dengan `CREATE TABLE IF NOT EXISTS`.
 
 **Helper pesan V2.** Gunakan `utils/ui.js`: `ui.message(text)`, `ui.ephemeral(text)`, dan `ui.respond(interaction, text)`.
+
+## Panel web
+
+CRUD prefix command lewat browser. Login memakai Discord, hanya untuk role di `web.adminRoleIds` (`config.json`) pada server `guildId`.
+
+1. Discord Developer Portal → aplikasi bot → **OAuth2**: salin Client Secret, tambahkan redirect `https://imebot.masardee.com/callback`.
+2. Isi `DISCORD_CLIENT_SECRET` dan `WEB_BASE_URL` di `.env`.
+3. Jalankan:
+
+```bash
+npm install
+pm2 restart imebot
+pm2 start web/server.js --name imebot-web
+```
+
+4. Arahkan DNS `imebot.masardee.com` ke VPS, lalu pasang reverse proxy Nginx:
+
+```nginx
+server {
+    listen 80;
+    server_name imebot.masardee.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3080;
+        proxy_set_header Host $host;
+    }
+}
+```
+
+5. Aktifkan HTTPS: `certbot --nginx -d imebot.masardee.com`.
+
+Sesi login disimpan di memori, jadi setelah web di-restart admin perlu login lagi.
 
 ## Pesan auto-spawn (`content.json`)
 

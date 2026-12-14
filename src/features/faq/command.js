@@ -8,9 +8,9 @@ const {
   SeparatorSpacingSize,
 } = require('discord.js');
 
-const fs      = require('fs');
 const colors  = require('colors');
-const { loadCommands, invalidateCommandsCache, COMMANDS_PATH, PREFIX } = require('./prefixCommand');
+const { loadCommands, PREFIX } = require('./prefixCommand');
+const repo = require('./repo');
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -69,7 +69,7 @@ module.exports = {
       const filtered = Object.keys(commands)
         .filter(k => k.toLowerCase().includes(focused))
         .slice(0, 25)
-        .map(k => ({ name: `${PREFIX}${k} — ${commands[k].description || ''}`, value: k }));
+        .map(k => ({ name: `${PREFIX}${k} — ${commands[k].description || ''}`.slice(0, 100), value: k }));
       await interaction.respond(filtered);
     } catch {
       await interaction.respond([]);
@@ -86,11 +86,18 @@ module.exports = {
   },
 };
 
-// ========================= SAVE HELPER =========================
+// ========================= HELPERS =========================
 
-function saveCommands(data) {
-  fs.writeFileSync(COMMANDS_PATH, JSON.stringify(data, null, 2), 'utf-8');
-  invalidateCommandsCache();
+/** Jalankan operasi repo; kalau input ditolak, balas pesannya dan kembalikan false. */
+async function attempt(interaction, operation) {
+  try {
+    operation();
+    return true;
+  } catch (err) {
+    if (!(err instanceof repo.CommandError)) throw err;
+    await reply(interaction, `❌ ${err.message}`);
+    return false;
+  }
 }
 
 function reply(interaction, text) {
@@ -136,18 +143,10 @@ async function handleAdd(interaction) {
   const rawResp = interaction.options.getString('response');
   const desc    = interaction.options.getString('description') || 'Tidak ada deskripsi';
 
-  if (!/^[a-z0-9\-_]+$/.test(name)) {
-    return reply(interaction, `❌ Nama command **${name}** tidak valid.\nGunakan hanya huruf kecil, angka, \`-\`, atau \`_\`.`);
-  }
-
-  const commands = loadCommands();
-  if (commands[name]) {
-    return reply(interaction, `❌ Command \`${PREFIX}${name}\` sudah ada.\nGunakan \`/prefix edit\` untuk mengubahnya.`);
-  }
-
   const response = rawResp.replaceAll('\\n', '\n');
-  commands[name] = { description: desc, response };
-  saveCommands(commands);
+  const ok = await attempt(interaction, () =>
+    repo.create(name, { description: desc, response }, interaction.user.tag));
+  if (!ok) return;
 
   console.log(colors.green(`[PREFIX] Command "${name}" added by ${interaction.user.tag}`));
   return reply(interaction,
@@ -172,14 +171,16 @@ async function handleEdit(interaction) {
     return reply(interaction, `⚠️ Tidak ada perubahan yang diberikan.`);
   }
 
-  if (rawResp) commands[name].response = rawResp.replaceAll('\\n', '\n');
-  if (desc)    commands[name].description = desc;
-
-  saveCommands(commands);
+  const next = {
+    description: desc || commands[name].description,
+    response:    rawResp ? rawResp.replaceAll('\\n', '\n') : commands[name].response,
+  };
+  const ok = await attempt(interaction, () => repo.update(name, next, interaction.user.tag));
+  if (!ok) return;
 
   console.log(colors.green(`[PREFIX] Command "${name}" edited by ${interaction.user.tag}`));
   const lines = [`✅ Command \`${PREFIX}${name}\` berhasil diupdate!`];
-  if (rawResp) lines.push(`\n**Response baru:**\n${commands[name].response}`);
+  if (rawResp) lines.push(`\n**Response baru:**\n${next.response}`);
   if (desc)    lines.push(`**Deskripsi baru:** ${desc}`);
   return reply(interaction, lines.join('\n'));
 }
@@ -197,8 +198,7 @@ async function handleDelete(interaction) {
   }
 
   const deleted = commands[name];
-  delete commands[name];
-  saveCommands(commands);
+  if (!await attempt(interaction, () => repo.remove(name))) return;
 
   console.log(colors.yellow(`[PREFIX] Command "${name}" deleted by ${interaction.user.tag}`));
   return reply(interaction,

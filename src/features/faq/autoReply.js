@@ -109,7 +109,7 @@ async function handleAutoFaqReply(message) {
 
     if (!cmd || !cmd.response) {
       console.log(colors.yellow(
-        `[autoFaqReply] Command "${rule.command}" tidak ditemukan / tidak punya response di commands.json.`
+        `[autoFaqReply] Command "${rule.command}" tidak ditemukan / tidak punya response di daftar prefix command.`
       ));
       return false;
     }

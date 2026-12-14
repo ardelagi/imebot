@@ -3,16 +3,11 @@ const colors = require('colors');
 const ui     = require('../../utils/ui');
 const { env } = require('../../config');
 const { createJsonStore } = require('./store');
+const repo = require('./repo');
 
 const PREFIX = env.prefix;
 
 // ========================= DATA =========================
-
-const globalStore  = createJsonStore(path.join(__dirname, 'data/commands.json'), {
-  label: 'commands.json',
-  fallback: {},
-});
-const COMMANDS_PATH = globalStore.path;
 
 // Command khusus satu server.
 // Format: '<guildId>': path.join(__dirname, 'data/<file>.json'),
@@ -21,7 +16,7 @@ const GUILD_COMMAND_FILES = {};
 const _guildStores = new Map();
 
 function loadCommands() {
-  return globalStore.load();
+  return repo.getAll();
 }
 
 function loadGuildCommands(guildId) {
@@ -35,10 +30,6 @@ function loadGuildCommands(guildId) {
     }));
   }
   return _guildStores.get(guildId).load();
-}
-
-function invalidateCommandsCache() {
-  globalStore.invalidate();
 }
 
 // ========================= EXECUTOR =========================
@@ -129,4 +120,4 @@ function buildHelpText(globalCmds, guildCmds) {
   return lines.join('\n');
 }
 
-module.exports = { handlePrefixCommand, loadCommands, invalidateCommandsCache, COMMANDS_PATH, PREFIX };
+module.exports = { handlePrefixCommand, loadCommands, PREFIX };

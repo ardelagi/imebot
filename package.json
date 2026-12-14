@@ -6,6 +6,7 @@
   "main": "src/zar.js",
   "scripts": {
     "start": "node src/zar.js",
+    "web": "node web/server.js",
     "reload": "pm2 restart imebot && pm2 logs imebot",
     "logs": "pm2 logs imebot"
   },
@@ -17,6 +18,7 @@
     "discord-hybrid-sharding": "^3.0.1",
     "discord.js": "^14.26.3",
     "dotenv": "^17.4.2",
+    "express": "^5.3.0",
     "ioredis": "^5.10.1"
   }
 }
