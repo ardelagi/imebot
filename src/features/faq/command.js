@@ -11,6 +11,7 @@ const {
 const colors  = require('colors');
 const { loadCommands, PREFIX } = require('./prefixCommand');
 const repo = require('./repo');
+const { buildHelpPage } = require('./help');
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -100,11 +101,14 @@ async function attempt(interaction, operation) {
   }
 }
 
+// Batas Discord: 4000 karakter untuk seluruh teks dalam satu pesan.
+const clip = (text, max = 4000) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+
 function reply(interaction, text) {
   return interaction.editReply({
     flags: MessageFlags.IsComponentsV2,
     components: [
-      new ContainerBuilder().addTextDisplayComponents(new TextDisplayBuilder().setContent(text)),
+      new ContainerBuilder().addTextDisplayComponents(new TextDisplayBuilder().setContent(clip(text))),
     ],
   });
 }
@@ -113,25 +117,7 @@ function reply(interaction, text) {
 
 async function handleList(interaction) {
   await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-  const commands = loadCommands();
-  const keys     = Object.keys(commands);
-
-  if (keys.length === 0) {
-    return reply(interaction, '📭 Belum ada prefix command yang terdaftar.\nGunakan `/prefix add` untuk menambahkan.');
-  }
-
-  const lines = [
-    `📖 **Daftar Prefix Command** (prefix: \`${PREFIX}\`)\n`,
-    ...keys.map(name => {
-      const cmd  = commands[name];
-      const desc = cmd.description || '*tidak ada deskripsi*';
-      const tag  = cmd.response === null ? ' *(built-in)*' : '';
-      return `\`${PREFIX}${name}\`${tag} — ${desc}`;
-    }),
-    `\n-# Total: **${keys.length}** command | Edit: \`/prefix add/edit/delete\``,
-  ];
-
-  return reply(interaction, lines.join('\n'));
+  return interaction.editReply(buildHelpPage(loadCommands(), PREFIX));
 }
 
 // ========================= /prefix add =========================
@@ -198,7 +184,7 @@ async function handleDelete(interaction) {
   }
 
   const deleted = commands[name];
-  if (!await attempt(interaction, () => repo.remove(name))) return;
+  if (!await attempt(interaction, () => repo.remove(name, interaction.user.tag))) return;
 
   console.log(colors.yellow(`[PREFIX] Command "${name}" deleted by ${interaction.user.tag}`));
   return reply(interaction,
@@ -230,7 +216,7 @@ async function handleView(interaction) {
     )
     .addTextDisplayComponents(
       new TextDisplayBuilder().setContent(
-        `**Response:**\n${cmd.response === null ? '*(built-in)*' : cmd.response}`
+        clip(`**Response:**\n${cmd.response === null ? '*(built-in)*' : cmd.response}`, 3700)
       )
     );
 

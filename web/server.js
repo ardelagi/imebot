@@ -13,6 +13,7 @@ const host = process.env.WEB_HOST || '127.0.0.1'; // akses publik lewat reverse 
 
 createApp({
   repo:         require('../src/features/faq/repo'),
+  rules:        require('../src/features/faq/ruleRepo'),
   baseUrl:      process.env.WEB_BASE_URL.replace(/\/+$/, ''),
   clientId:     config.env.clientId,
   clientSecret: process.env.DISCORD_CLIENT_SECRET,

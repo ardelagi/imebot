@@ -4,6 +4,7 @@ const ui     = require('../../utils/ui');
 const { env } = require('../../config');
 const { createJsonStore } = require('./store');
 const repo = require('./repo');
+const { buildHelpPage } = require('./help');
 
 const PREFIX = env.prefix;
 
@@ -50,8 +51,7 @@ async function handlePrefixCommand(message) {
   const isGuildCmd = guildCmds && Object.prototype.hasOwnProperty.call(guildCmds, cmdName);
 
   if (cmdName === 'help') {
-    const helpText = buildHelpText(globalCmds, guildCmds);
-    await message.channel.send(ui.message(helpText));
+    await message.channel.send(buildHelpPage({ ...globalCmds, ...guildCmds }, PREFIX));
     message.delete().catch(() => null);
     return true;
   }
@@ -95,29 +95,6 @@ async function handlePrefixCommand(message) {
   }
 
   return true;
-}
-
-// ========================= HELPERS =========================
-
-function buildHelpText(globalCmds, guildCmds) {
-  const prefix = PREFIX;
-  const lines  = [`**Daftar Prefix Command** (prefix: \`${prefix}\`)\n`];
-
-  for (const [name, data] of Object.entries(globalCmds)) {
-    const desc = data.description || 'Tidak ada deskripsi';
-    lines.push(`\`${prefix}${name}\` — ${desc}`);
-  }
-
-  if (guildCmds && Object.keys(guildCmds).length > 0) {
-    lines.push('\n**Command Server Ini**');
-    for (const [name, data] of Object.entries(guildCmds)) {
-      const desc = data.description || 'Tidak ada deskripsi';
-      lines.push(`\`${prefix}${name}\` — ${desc}`);
-    }
-  }
-
-  lines.push('-# Ada saran command baru? DM atau tag <@729602261508161636>');
-  return lines.join('\n');
 }
 
 module.exports = { handlePrefixCommand, loadCommands, PREFIX };

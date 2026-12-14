@@ -25,7 +25,10 @@ module.exports = {
       if (interaction.isButton()) {
         counter.increment('buttons');
         // customId tanpa handler (mis. tombol display honeypot_count) diabaikan.
-        return await client.buttons?.get(interaction.customId)?.execute(client, interaction);
+        // "nama:argumen" diarahkan ke handler "nama".
+        const button = client.buttons?.get(interaction.customId)
+          ?? client.buttons?.get(interaction.customId.split(':')[0]);
+        return await button?.execute(client, interaction);
       }
 
       if (interaction.isModalSubmit()) {

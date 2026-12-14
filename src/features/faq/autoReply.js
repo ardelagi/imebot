@@ -1,64 +1,9 @@
-const path   = require('path');
 const colors = require('colors');
-
-const {
-  MessageFlags,
-  TextDisplayBuilder,
-  ContainerBuilder,
-} = require('discord.js');
+const ui     = require('../../utils/ui');
 
 const { loadCommands, PREFIX } = require('./prefixCommand');
-const { createJsonStore }      = require('./store');
-
-const autoReplyStore = createJsonStore(path.join(__dirname, 'data/autoReplies.json'), {
-  label: 'autoReplies.json',
-  fallback: [],
-  transform: (parsed) => (Array.isArray(parsed.autoReplies) ? parsed.autoReplies : []),
-});
-
-/**
- * @returns {Array<object>} daftar rule auto reply
- */
-function loadAutoReplyConfig() {
-  return autoReplyStore.load();
-}
-
-/**
- * @param {string} text
- * @returns {string}
- */
-function normalizeText(text) {
-  return text
-    .toLowerCase()
-    .normalize('NFKC')
-    .replace(/[’‘`]/g, "'")
-    .replace(/[^a-z0-9'\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-/**
- * @param {string} content
- * @param {string} token
- * @returns {boolean}
- */
-function containsWord(content, token) {
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const regex   = new RegExp(`(?:^|\\s)${escaped}(?:\\s|$)`);
-  return regex.test(content);
-}
-
-/**
- * @param {string} normalizedContent
- * @param {string} keyword
- * @returns {boolean}
- */
-function matchesKeyword(normalizedContent, keyword) {
-  const tokens = normalizeText(keyword).split(' ').filter(Boolean);
-  if (tokens.length === 0) return false;
-  return tokens.every((token) => containsWord(normalizedContent, token));
-}
-
+const rules                    = require('./ruleRepo');
+const { findRule }             = require('./match');
 
 const _lastReplyAt = new Map();
 
@@ -87,62 +32,32 @@ async function handleAutoFaqReply(message) {
   if (!trimmed) return false;
 
   const channelId = message.channel.id;
-  const rules      = loadAutoReplyConfig();
-  if (rules.length === 0) return false;
+  const found     = findRule(rules.getAll(), trimmed, channelId);
+  if (!found) return false;
 
-  const normalizedContent = normalizeText(trimmed);
+  const { rule } = found;
+  if (isOnCooldown(channelId, rule.cooldown)) return false;
 
-  for (const rule of rules) {
-    if (!Array.isArray(rule.channels) || !rule.channels.includes(channelId)) continue;
-    if (!Array.isArray(rule.keywords) || rule.keywords.length === 0) continue;
-
-    const matched = rule.keywords.some((kw) => matchesKeyword(normalizedContent, kw));
-    if (!matched) continue;
-
-    const cooldownMs = Number.isFinite(rule.cooldown) ? rule.cooldown : 30000;
-    if (isOnCooldown(channelId, cooldownMs)) {
-      return false;
-    }
-
-    const commands = loadCommands();
-    const cmd       = commands[rule.command];
-
-    if (!cmd || !cmd.response) {
-      console.log(colors.yellow(
-        `[autoFaqReply] Command "${rule.command}" tidak ditemukan / tidak punya response di daftar prefix command.`
-      ));
-      return false;
-    }
-
-    try {
-      await message.reply({
-        flags: MessageFlags.IsComponentsV2,
-        components: [
-          new ContainerBuilder().addTextDisplayComponents(
-            new TextDisplayBuilder().setContent(cmd.response)
-          ),
-        ],
-        allowedMentions: { repliedUser: false },
-      });
-
-      markReplied(channelId);
-
-      console.log(colors.cyan(
-        `[AUTO-FAQ] Auto-replied ".${rule.command}" to ${message.author.tag} in #${message.channel.name}`
-      ));
-    } catch (err) {
-      console.log(colors.red(`[autoFaqReply] Failed to send auto reply: ${err.message}`));
-      return false;
-    }
-
-    return true;
+  const cmd = loadCommands()[rule.command];
+  if (!cmd || !cmd.response) {
+    console.log(colors.yellow(
+      `[autoFaqReply] Command "${rule.command}" tidak ditemukan / tidak punya response.`
+    ));
+    return false;
   }
 
-  return false;
+  try {
+    await message.reply(ui.message(cmd.response, { allowedMentions: { repliedUser: false } }));
+    markReplied(channelId);
+    console.log(colors.cyan(
+      `[AUTO-FAQ] Auto-replied ".${rule.command}" to ${message.author.tag} in #${message.channel.name}`
+    ));
+  } catch (err) {
+    console.log(colors.red(`[autoFaqReply] Failed to send auto reply: ${err.message}`));
+    return false;
+  }
+
+  return true;
 }
 
-module.exports = {
-  handleAutoFaqReply,
-  loadAutoReplyConfig,
-  normalizeText,
-};
+module.exports = { handleAutoFaqReply };

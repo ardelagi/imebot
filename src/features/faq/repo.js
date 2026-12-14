@@ -2,39 +2,12 @@
 // Penyimpanan prefix command (SQLite). Dipakai bot (/prefix, .help, auto reply) dan panel web.
 // Semua aturan validasi ada di sini supaya Discord dan web selalu sama.
 
-const fs   = require('fs');
-const path = require('path');
-const { db } = require('../../database/db');
+const { db } = require('./schema');
 
-const SEED_FILE       = path.join(__dirname, 'data/commands.json');
-const AUTOREPLY_FILE  = path.join(__dirname, 'data/autoReplies.json');
 const NAME_PATTERN    = /^[a-z0-9_-]{1,32}$/;
 const MAX_DESCRIPTION = 100;
 const MAX_RESPONSE    = 4000; // batas teks Components V2
 const RESERVED        = new Set(['help']);
-
-db.exec(`
-  CREATE TABLE IF NOT EXISTS prefix_commands (
-    name        TEXT PRIMARY KEY,
-    description TEXT NOT NULL,
-    response    TEXT,
-    updated_by  TEXT,
-    updated_at  TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
-  );
-  CREATE TABLE IF NOT EXISTS prefix_meta (key TEXT PRIMARY KEY);
-`);
-
-// Impor commands.json sekali saja. Penanda di prefix_meta mencegah
-// command yang sudah dihapus muncul lagi saat restart.
-db.transaction(() => {
-  if (db.prepare("SELECT 1 FROM prefix_meta WHERE key = 'seeded'").get()) return;
-  const seed   = JSON.parse(fs.readFileSync(SEED_FILE, 'utf-8'));
-  const insert = db.prepare('INSERT OR IGNORE INTO prefix_commands (name, description, response) VALUES (?, ?, ?)');
-  for (const [name, cmd] of Object.entries(seed)) {
-    insert.run(name, cmd.description || 'Tidak ada deskripsi', cmd.response ?? null);
-  }
-  db.prepare("INSERT INTO prefix_meta (key) VALUES ('seeded')").run();
-}).immediate();
 
 /** Error yang pesannya aman ditampilkan ke admin. */
 class CommandError extends Error {}
@@ -72,7 +45,12 @@ function assertEditable(name) {
   if (!get(name)) throw new CommandError(`Command "${name}" tidak ditemukan.`);
 }
 
-function create(name, { description, response }, actor) {
+function record(name, action, actor, before = null) {
+  db.prepare('INSERT INTO prefix_history (name, action, description, response, actor) VALUES (?, ?, ?, ?, ?)')
+    .run(name, action, before?.description ?? null, before?.response ?? null, actor);
+}
+
+const create = db.transaction((name, { description, response }, actor) => {
   const key = String(name ?? '').trim().toLowerCase();
   if (!NAME_PATTERN.test(key)) {
     throw new CommandError('Nama hanya boleh huruf kecil, angka, "-" atau "_" (maksimal 32 karakter).');
@@ -81,38 +59,63 @@ function create(name, { description, response }, actor) {
   const { desc, resp } = clean(description, response);
   db.prepare('INSERT INTO prefix_commands (name, description, response, updated_by) VALUES (?, ?, ?, ?)')
     .run(key, desc, resp, actor);
+  record(key, 'tambah', actor);
   return key;
+});
+
+function write(name, desc, resp, actor) {
+  db.prepare(`
+    INSERT INTO prefix_commands (name, description, response, updated_by) VALUES (?, ?, ?, ?)
+    ON CONFLICT(name) DO UPDATE SET
+      description = excluded.description,
+      response    = excluded.response,
+      updated_by  = excluded.updated_by,
+      updated_at  = datetime('now', 'localtime')
+  `).run(name, desc, resp, actor);
 }
 
-function update(name, { description, response }, actor) {
+const update = db.transaction((name, { description, response }, actor) => {
   assertEditable(name);
+  const before = get(name);
   const { desc, resp } = clean(description, response);
-  db.prepare(`
-    UPDATE prefix_commands
-    SET description = ?, response = ?, updated_by = ?, updated_at = datetime('now', 'localtime')
-    WHERE name = ?
-  `).run(desc, resp, actor, name);
-}
+  if (desc === before.description && resp === before.response) return;
+  write(name, desc, resp, actor);
+  record(name, 'ubah', actor, before);
+});
 
 /** Jumlah aturan auto reply yang memanggil command ini. */
 function autoReplyUsage(name) {
-  try {
-    const { autoReplies = [] } = JSON.parse(fs.readFileSync(AUTOREPLY_FILE, 'utf-8'));
-    return autoReplies.filter((rule) => rule.command === name).length;
-  } catch {
-    return 0;
-  }
+  return db.prepare('SELECT COUNT(*) AS n FROM autoreply_rules WHERE command = ?').get(name).n;
 }
 
-function remove(name) {
+const remove = db.transaction((name, actor) => {
   assertEditable(name);
   if (autoReplyUsage(name)) {
-    throw new CommandError(`Command "${name}" masih dipakai auto reply. Hapus dulu aturannya di autoReplies.json.`);
+    throw new CommandError(`Command "${name}" masih dipakai auto reply. Hapus atau ubah dulu aturannya.`);
   }
+  const before = get(name);
   db.prepare('DELETE FROM prefix_commands WHERE name = ?').run(name);
+  record(name, 'hapus', actor, before);
+});
+
+/** Riwayat terbaru lebih dulu; bisa disaring per command. */
+function history(name, limit = 100) {
+  const where = name ? 'WHERE name = ?' : '';
+  return db.prepare(`SELECT * FROM prefix_history ${where} ORDER BY id DESC LIMIT ?`)
+    .all(...(name ? [name, limit] : [limit]));
 }
 
+/** Kembalikan command ke isi sebelum perubahan pada entri riwayat tersebut. */
+const restore = db.transaction((id, actor) => {
+  const entry = db.prepare('SELECT * FROM prefix_history WHERE id = ?').get(id);
+  if (!entry || entry.response === null) throw new CommandError('Versi ini tidak bisa dipulihkan.');
+  const before = get(entry.name);
+  write(entry.name, entry.description, entry.response, actor);
+  record(entry.name, 'pulihkan', actor, before);
+  return entry.name;
+});
+
 module.exports = {
-  getAll, get, create, update, remove, autoReplyUsage,
+  getAll, get, create, update, remove, history, restore, autoReplyUsage,
   CommandError, RESERVED, MAX_DESCRIPTION, MAX_RESPONSE,
 };

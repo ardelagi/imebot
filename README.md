@@ -30,7 +30,7 @@ src/
 │  ├─ honeypot/          command, handler, cache, messages, repo
 │  ├─ announcement/      command, announcer, panel, helpers, repo
 │  ├─ serverMonitor/     monitor, loop
-│  ├─ faq/               prefixCommand, autoReply, command, repo, store, data/*.json
+│  ├─ faq/               prefixCommand, autoReply, command, help, schema, repo, ruleRepo, match, store, data/*.json
 │  └─ dev/               command, info, cache, helpers
 ├─ slashCommands/admin/  command umum (say, reload, stats)
 ├─ messages/             content.json + genericBuilder (auto-spawn pesan)
@@ -62,7 +62,7 @@ ID channel, role, dan developer ada di `src/config/config.json`.
 
 ## Cara menambah sesuatu
 
-**Tombol atau modal baru.** Buat file di `src/components/buttons/` (atau `modals/`):
+**Tombol atau modal baru.** customId berbentuk `nama:argumen` diarahkan ke handler `nama`. Buat file di `src/components/buttons/` (atau `modals/`):
 
 ```js
 module.exports = {
@@ -75,7 +75,7 @@ Handler dimuat otomatis, tidak perlu mengubah `interactionCreate.js`.
 
 **Slash command untuk sebuah fitur.** Buat `src/features/<fitur>/command.js` yang meng-export `{ data, execute }`. Command umum yang tidak terikat fitur taruh di `src/slashCommands/<kategori>/`.
 
-**Prefix command FAQ.** Pakai `/prefix add` atau panel web. Data disimpan di SQLite (`data/bot.db`) dan langsung berlaku tanpa restart. `data/commands.json` hanya diimpor sekali saat pertama jalan, jadi mengeditnya setelah itu tidak berpengaruh. Aturan auto-reply tetap di `data/autoReplies.json`.
+**Prefix command FAQ.** Pakai `/prefix add` atau panel web. Data disimpan di SQLite (`data/bot.db`) dan langsung berlaku tanpa restart. `data/commands.json` hanya diimpor sekali saat pertama jalan, jadi mengeditnya setelah itu tidak berpengaruh. Aturan auto reply juga diatur di panel; `data/autoReplies.json` hanya diimpor sekali.
 
 **Fitur baru.** Buat folder `src/features/<fitur>/`. Kalau butuh tabel sendiri, buat `repo.js` yang memakai `db` dari `database/db.js` dan membuat tabelnya sendiri dengan `CREATE TABLE IF NOT EXISTS`.
 
@@ -83,7 +83,7 @@ Handler dimuat otomatis, tidak perlu mengubah `interactionCreate.js`.
 
 ## Panel web
 
-CRUD prefix command lewat browser. Login memakai Discord, hanya untuk role di `web.adminRoleIds` (`config.json`) pada server `guildId`.
+Kelola prefix command dan aturan auto reply (dengan tes kalimat) lewat browser, plus riwayat perubahan yang bisa dipulihkan. Login memakai Discord, hanya untuk role di `web.adminRoleIds` (`config.json`) pada server `guildId`.
 
 1. Discord Developer Portal → aplikasi bot → **OAuth2**: salin Client Secret, tambahkan redirect `https://imebot.masardee.com/callback`.
 2. Isi `DISCORD_CLIENT_SECRET` dan `WEB_BASE_URL` di `.env`.

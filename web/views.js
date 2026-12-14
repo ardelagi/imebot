@@ -26,7 +26,11 @@ function layout(body, { user, csrf } = {}) {
   <script src="/panel.js" defer></script>
 </head>
 <body>
-  <header><a href="/" class="brand">IME Bot Panel</a>${account}</header>
+  <header>
+    <a href="/" class="brand">IME Bot Panel</a>
+    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/history">Riwayat</a></nav>' : ''}
+    ${account}
+  </header>
   <main>${body}</main>
 </body>
 </html>`;
@@ -52,6 +56,7 @@ function list({ commands, prefix, user, csrf, error, notice }) {
     const builtIn = cmd.response === null;
     const actions = builtIn ? '<span class="muted">bawaan</span>' : `
       <a class="button ghost" href="/edit/${encodeURIComponent(name)}">Edit</a>
+      <a class="button ghost" href="/history?name=${encodeURIComponent(name)}">Riwayat</a>
       <form method="post" action="/delete/${encodeURIComponent(name)}" data-confirm="Hapus ${esc(prefix + name)}?">
         <input type="hidden" name="_csrf" value="${esc(csrf)}">
         <button class="danger">Hapus</button>
@@ -111,4 +116,102 @@ ${esc(command.response)}</textarea>
     </form>`, { user, csrf });
 }
 
-module.exports = { login, list, form };
+function history({ entries, filter, prefix, user, csrf, error, notice }) {
+  const rows = entries.map((entry) => {
+    const before = entry.response === null ? '' : `
+      <details>
+        <summary>Isi sebelum perubahan ini</summary>
+        <p class="muted">${esc(entry.description)}</p>
+        <pre>${esc(entry.response)}</pre>
+      </details>
+      <form method="post" action="/restore/${entry.id}" data-confirm="Pulihkan ${esc(prefix + entry.name)} ke versi ini?">
+        <input type="hidden" name="_csrf" value="${esc(csrf)}">
+        <button class="ghost">Pulihkan versi ini</button>
+      </form>`;
+    return `
+      <li class="block">
+        <div><code>${esc(prefix + entry.name)}</code> ${esc(entry.action)}
+          <span class="muted">oleh ${esc(entry.actor)}, ${esc(entry.created_at)}</span></div>
+        ${before}
+      </li>`;
+  }).join('');
+
+  return layout(`
+    <h1>Riwayat ${filter ? `<code>${esc(prefix + filter)}</code> <a href="/history"><small>semua</small></a>` : ''}</h1>
+    ${alert(error, notice)}
+    ${rows ? `<ul class="commands">${rows}</ul>` : '<p class="muted">Belum ada perubahan.</p>'}`, { user, csrf });
+}
+
+function rules({ rules, names, text, channel, test, prefix, user, csrf, notice }) {
+  const label = (id) => (names[id] ? `#${names[id]}` : id);
+  const channelIds = [...new Set(rules.flatMap((r) => r.channels))];
+
+  let result = '';
+  if (test) {
+    result = test.found
+      ? `<p class="alert ok" role="status">Terpicu: <code>${esc(prefix + test.found.rule.command)}</code> karena keyword "${esc(test.found.keyword)}".</p>`
+      : '<p class="alert warn" role="status">Tidak ada aturan yang terpicu di channel ini.</p>';
+  }
+
+  const rows = rules.map((rule) => `
+    <li>
+      <div>
+        <code>${esc(prefix + rule.command)}</code>
+        <span>${esc(rule.channels.map(label).join(', '))}</span>
+        <small class="muted">${rule.keywords.length} keyword, cooldown ${Math.round(rule.cooldown / 1000)} detik:
+          ${esc(rule.keywords.slice(0, 6).join(', '))}${rule.keywords.length > 6 ? ', …' : ''}</small>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/autoreply/edit/${rule.id}">Edit</a>
+        <form method="post" action="/autoreply/delete/${rule.id}" data-confirm="Hapus aturan ${esc(prefix + rule.command)}?">
+          <input type="hidden" name="_csrf" value="${esc(csrf)}">
+          <button class="danger">Hapus</button>
+        </form>
+      </div>
+    </li>`).join('');
+
+  const options = channelIds.map((id) =>
+    `<option value="${esc(id)}"${id === channel ? ' selected' : ''}>${esc(label(id))}</option>`).join('');
+
+  return layout(`
+    <div class="toolbar">
+      <h1>Auto reply</h1>
+      <a class="button" href="/autoreply/new">Tambah aturan</a>
+    </div>
+    ${alert(null, notice)}
+    <form method="get" action="/autoreply" class="test">
+      <input name="q" value="${esc(text)}" required placeholder="Tes kalimat, misal: servernya offline ya?" aria-label="Kalimat tes">
+      <select name="channel" aria-label="Channel">${options}</select>
+      <button>Tes</button>
+    </form>
+    ${result}
+    ${rows ? `<ul class="commands">${rows}</ul>` : '<p class="muted">Belum ada aturan.</p>'}
+    <p class="muted">Kalau beberapa aturan cocok, yang paling atas dipakai. Cooldown berlaku per channel.</p>`, { user, csrf });
+}
+
+function ruleForm({ rule, commands, action, prefix, user, csrf, error }) {
+  const options = commands.map((name) =>
+    `<option value="${esc(name)}"${name === rule.command ? ' selected' : ''}>${esc(prefix + name)}</option>`).join('');
+
+  return layout(`
+    <h1>${action.endsWith('/new') ? 'Tambah' : 'Edit'} aturan auto reply</h1>
+    ${alert(error)}
+    <form method="post" action="${esc(action)}">
+      <input type="hidden" name="_csrf" value="${esc(csrf)}">
+      <label>Command yang dikirim <select name="command" required>${options}</select></label>
+      <label>ID channel (satu per baris)
+        <textarea name="channels" rows="4" required>
+${esc(rule.channels)}</textarea></label>
+      <label>Keyword (satu per baris)
+        <textarea name="keywords" rows="14" required>
+${esc(rule.keywords)}</textarea>
+        <small class="muted">Semua kata dalam satu baris harus ada di pesan, urutannya bebas.</small></label>
+      <label>Cooldown (detik) <input type="number" name="cooldown" min="0" max="86400" value="${esc(rule.cooldown)}" required></label>
+      <div class="actions">
+        <button>Simpan</button>
+        <a class="button ghost" href="/autoreply">Batal</a>
+      </div>
+    </form>`, { user, csrf });
+}
+
+module.exports = { login, list, form, history, rules, ruleForm };

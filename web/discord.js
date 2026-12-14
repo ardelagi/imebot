@@ -13,7 +13,23 @@ function createDiscord({ clientId, clientSecret, botToken, guildId, adminRoleIds
     return res.json();
   }
 
+  let channels = { names: {}, expires: 0 };
+
   return {
+    /** Nama channel untuk tampilan. Kalau gagal, panel cukup menampilkan ID. */
+    async channelNames() {
+      if (channels.expires > Date.now()) return channels.names;
+      try {
+        const list = await request(`${API}/guilds/${guildId}/channels`, {
+          headers: { Authorization: `Bot ${botToken}` },
+        });
+        channels = { names: Object.fromEntries(list.map((c) => [c.id, c.name])), expires: Date.now() + 5 * 60_000 };
+      } catch (err) {
+        console.error('[WEB] Gagal mengambil daftar channel:', err.message);
+      }
+      return channels.names;
+    },
+
     authorizeUrl(state) {
       const query = new URLSearchParams({
         client_id: clientId,

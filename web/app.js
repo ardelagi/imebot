@@ -3,7 +3,16 @@ const path    = require('path');
 const crypto  = require('crypto');
 const express = require('express');
 const views   = require('./views');
+const { findRule } = require('../src/features/faq/match');
 const { createDiscord } = require('./discord');
+
+const NOTICES = {
+  saved: 'Command disimpan.',
+  deleted: 'Command dihapus. Bisa dipulihkan lewat Riwayat.',
+  restored: 'Versi lama dipulihkan.',
+  rule: 'Aturan auto reply disimpan.',
+  ruledeleted: 'Aturan auto reply dihapus.',
+};
 
 const SESSION_MS    = 8 * 60 * 60 * 1000;
 const ROLE_CACHE_MS = 30 * 1000; // hanya untuk halaman baca; simpan/hapus selalu cek ulang
@@ -18,7 +27,7 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, baseUrl, prefix, fetch, ...discordOptions }) {
+function createApp({ repo, rules, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -117,7 +126,7 @@ function createApp({ repo, baseUrl, prefix, fetch, ...discordOptions }) {
   const page = (req, extra) => ({ user: req.session.username, csrf: req.session.csrf, prefix, ...extra });
 
   app.get('/', (req, res) => {
-    const notice = { saved: 'Command disimpan.', deleted: 'Command dihapus.' }[req.query.ok];
+    const notice = NOTICES[req.query.ok];
     res.send(views.list(page(req, { commands: repo.getAll(), notice })));
   });
 
@@ -157,13 +166,93 @@ function createApp({ repo, baseUrl, prefix, fetch, ...discordOptions }) {
 
   app.post('/delete/:name', (req, res) => {
     try {
-      repo.remove(req.params.name);
+      repo.remove(req.params.name, req.session.username);
     } catch (err) {
       if (!(err instanceof repo.CommandError)) throw err;
       return res.status(400).send(views.list(page(req, { commands: repo.getAll(), error: err.message })));
     }
     console.log(`[WEB] ${req.session.username} menghapus command "${req.params.name}"`);
     res.redirect('/?ok=deleted');
+  });
+
+  // ========================= RIWAYAT =========================
+
+  const historyPage = (req, extra) => {
+    const filter = typeof req.query.name === 'string' ? req.query.name : '';
+    return views.history(page(req, { entries: repo.history(filter), filter, ...extra }));
+  };
+
+  app.get('/history', (req, res) => res.send(historyPage(req, { notice: NOTICES[req.query.ok] })));
+
+  app.post('/restore/:id', (req, res) => {
+    let name;
+    try {
+      name = repo.restore(Number(req.params.id), req.session.username);
+    } catch (err) {
+      if (!(err instanceof repo.CommandError)) throw err;
+      return res.status(400).send(historyPage(req, { error: err.message }));
+    }
+    console.log(`[WEB] ${req.session.username} memulihkan command "${name}"`);
+    res.redirect('/history?ok=restored');
+  });
+
+  // ========================= AUTO REPLY =========================
+
+  app.get('/autoreply', async (req, res) => {
+    const text    = typeof req.query.q === 'string' ? req.query.q.slice(0, 2000) : '';
+    const channel = typeof req.query.channel === 'string' ? req.query.channel : '';
+    const all     = rules.getAll();
+    const test    = text ? { found: findRule(all, text, channel) } : null;
+    res.send(views.rules(page(req, {
+      rules: all, names: await discord.channelNames(), text, channel, test,
+      notice: NOTICES[req.query.ok],
+    })));
+  });
+
+  const usableCommands = () => Object.entries(repo.getAll())
+    .filter(([, cmd]) => cmd.response)
+    .map(([name]) => name);
+
+  const ruleForm = (req, extra) => views.ruleForm(page(req, { commands: usableCommands(), ...extra }));
+
+  app.get('/autoreply/new', (req, res) => {
+    res.send(ruleForm(req, { rule: { command: '', channels: '', keywords: '', cooldown: 30 }, action: '/autoreply/new' }));
+  });
+
+  app.get('/autoreply/edit/:id', (req, res) => {
+    const rule = rules.get(Number(req.params.id));
+    if (!rule) return res.redirect('/autoreply');
+    res.send(ruleForm(req, {
+      action: `/autoreply/edit/${rule.id}`,
+      rule: {
+        command: rule.command,
+        channels: rule.channels.join('\n'),
+        keywords: rule.keywords.join('\n'),
+        cooldown: Math.round(rule.cooldown / 1000),
+      },
+    }));
+  });
+
+  function saveRule(req, res, write) {
+    const { command = '', channels = '', keywords = '', cooldown = '' } = req.body;
+    const rule = { command, channels, keywords, cooldown };
+    try {
+      write(rule);
+    } catch (err) {
+      if (!(err instanceof repo.CommandError)) throw err;
+      return res.status(400).send(ruleForm(req, { rule, action: req.path, error: err.message }));
+    }
+    console.log(`[WEB] ${req.session.username} menyimpan auto reply "${command}"`);
+    res.redirect('/autoreply?ok=rule');
+  }
+
+  app.post('/autoreply/new', (req, res) => saveRule(req, res, (rule) => rules.create(rule)));
+  app.post('/autoreply/edit/:id', (req, res) => saveRule(req, res, (rule) => rules.update(Number(req.params.id), rule)));
+
+  app.post('/autoreply/delete/:id', (req, res) => {
+    rules.remove(Number(req.params.id));
+    console.log(`[WEB] ${req.session.username} menghapus aturan auto reply #${Number(req.params.id)}`);
+    res.redirect('/autoreply?ok=ruledeleted');
   });
 
   app.use((err, req, res, next) => {
