@@ -21,54 +21,10 @@ const {
   cleanOldAnnouncementSent,
 } = require('./repo');
 
+const { buildMaintenanceMessage, buildRestartMessage } = require('./messages');
+const { dueKey } = require('./schedule');
+
 const ASSETS_DIR = path.join(__dirname, '../../../assets');
-
-
-const EMOJI_WAKTU    = { id: '1488146979635859586', name: 'clock' };
-const EMOJI_ESTIMASI = { id: '1488146985113354430', name: 'timer' };
-
-const E_WAKTU    = `<:${EMOJI_WAKTU.name}:${EMOJI_WAKTU.id}>`;
-const E_ESTIMASI = `<:${EMOJI_ESTIMASI.name}:${EMOJI_ESTIMASI.id}>`;
-
-
-function buildMaintenanceMessage(schedule) {
-  return [
-    `# ANNOUNCEMENT MAINTENANCE`,
-    ``,
-    `Halo Warga IME Roleplay,`,
-    ``,
-    `Kami informasikan bahwa **server akan melakukan maintenance** / perbaikan sistem pada:`,
-    ``,
-    `${E_WAKTU} **Waktu:** \`${schedule.label}\``,
-    `${E_ESTIMASI} **Estimasi:** \`${schedule.estimasi}\``,
-    ``,
-    `Selama proses maintenance berlangsung, server tidak dapat diakses sementara.`,
-    ``,
-    `Terima kasih atas pengertian dan kesabarannya.`,
-    `Kami akan segera kembali dengan performa yang lebih baik!`,
-    ``,
-    `|| @everyone ||`,
-  ].join('\n');
-}
-
-function buildRestartMessage(schedule) {
-  return [
-    `# ANNOUNCEMENT RESTART`,
-    ``,
-    `Halo Warga IME Roleplay,`,
-    ``,
-    `Kami informasikan bahwa **server akan melakukan restart** rutin pada:`,
-    ``,
-    `${E_WAKTU} **Waktu:** \`${schedule.label}\``,
-    `${E_ESTIMASI} **Estimasi:** \`${schedule.estimasi}\``,
-    ``,
-    `Server akan kembali online dalam waktu singkat.`,
-    ``,
-    `Terima kasih atas pengertian dan kesabarannya!`,
-    ``,
-    `|| @everyone ||`,
-  ].join('\n');
-}
 
 
 const SERVER_UP_CONTROL_KEY = 'server-up-control';
@@ -156,78 +112,52 @@ async function markServerUpControlDone(client, staffThreadId) {
 }
 
 
-function getWIBNow() {
-  const now = new Date();
-  const wib = new Date(now.getTime() + 7 * 60 * 60 * 1000);
-  return {
-    hour   : wib.getUTCHours(),
-    minute : wib.getUTCMinutes(),
-    dateStr: wib.toISOString().slice(0, 10),
-  };
-}
-
-function getAnnounceTime(hour, minute) {
-  let h = hour;
-  let m = minute - 15;
-  if (m < 0) { m += 60; h -= 1; }
-  if (h < 0) h += 24;
-  return { hour: h, minute: m };
-}
-
+let _checking = false;
 
 async function checkAndAnnounce(client, channelId, staffThreadId, guildId) {
-  const { hour, minute, dateStr } = getWIBNow();
+  if (_checking) return; // kiriman sebelumnya belum selesai
+  _checking = true;
 
-  const schedules       = getSchedules(guildId);
-  const activeSchedules = schedules.filter(s => s.active === 1);
+  try {
+    for (const schedule of getSchedules(guildId)) {
+      if (schedule.active !== 1) continue;
 
-  for (const schedule of activeSchedules) {
-    const announce = getAnnounceTime(schedule.hour, schedule.minute);
-    if (hour !== announce.hour || minute !== announce.minute) continue;
+      const key = dueKey(schedule);
+      if (!key || isAnnouncementSent(key)) continue;
 
-    const dupKey = `${dateStr}_${schedule.id}`;
-    if (isAnnouncementSent(dupKey)) {
-      console.log(colors.yellow(`[MAINTENANCE] Schedule #${schedule.id} sudah dikirim hari ini, skip.`));
-      continue;
-    }
+      try {
+        const channel = await client.channels.fetch(channelId);
+        if (!channel?.isTextBased()) throw new Error(`Channel ${channelId} tidak valid.`);
 
-    markAnnouncementSent(dupKey);
-
-    try {
-      const channel = await client.channels.fetch(channelId).catch(() => null);
-      if (!channel?.isTextBased()) {
-        console.log(colors.red(`[MAINTENANCE] Channel ${channelId} tidak valid.`));
-        continue;
-      }
-
-      const sendOptions = {};
-
-      if (schedule.type === 'maintenance') {
-        sendOptions.content = buildMaintenanceMessage(schedule);
-        const gifPath = path.join(ASSETS_DIR, 'servermt.GIF');
-        if (fs.existsSync(gifPath)) {
-          sendOptions.files = [new AttachmentBuilder(gifPath, { name: 'servermt.GIF' })];
+        const sendOptions = {};
+        if (schedule.type === 'maintenance') {
+          sendOptions.content = buildMaintenanceMessage(schedule);
+          const gifPath = path.join(ASSETS_DIR, 'servermt.GIF');
+          if (fs.existsSync(gifPath)) {
+            sendOptions.files = [new AttachmentBuilder(gifPath, { name: 'servermt.GIF' })];
+          } else {
+            console.log(colors.yellow('[MAINTENANCE] assets/servermt.GIF tidak ditemukan, mengirim tanpa gambar.'));
+          }
         } else {
-          console.log(colors.yellow('[MAINTENANCE] assets/servermt.GIF tidak ditemukan, mengirim tanpa gambar.'));
+          sendOptions.content = buildRestartMessage(schedule);
         }
-      } else {
-        sendOptions.content = buildRestartMessage(schedule);
+
+        await channel.send(sendOptions);
+        // Ditandai SETELAH berhasil; kalau gagal, dicoba lagi di putaran berikutnya.
+        markAnnouncementSent(key);
+        console.log(colors.yellow(`[MAINTENANCE] ✅ Pengumuman terkirim: ${schedule.type} ${schedule.label}`));
+
+        if (schedule.type === 'maintenance') {
+          await postOrUpdateServerUpControl(client, staffThreadId);
+        }
+      } catch (err) {
+        console.log(colors.red(`[MAINTENANCE] ❌ Gagal kirim pengumuman #${schedule.id}, akan dicoba lagi: ${err.message}`));
       }
-
-      await channel.send(sendOptions);
-      console.log(colors.yellow(`[MAINTENANCE] ✅ Pengumuman terkirim: ${schedule.type} ${schedule.label} (T-15min)`));
-
-      if (schedule.type === 'maintenance') {
-        await postOrUpdateServerUpControl(client, staffThreadId);
-      }
-
-    } catch (err) {
-      console.log(colors.red(`[MAINTENANCE] ❌ Gagal kirim pengumuman: ${err.message}`));
     }
-  }
 
-  if (hour === 0 && minute === 0) {
     cleanOldAnnouncementSent();
+  } finally {
+    _checking = false;
   }
 }
 
@@ -255,8 +185,10 @@ function startMaintenanceAnnouncer(client, channelId, staffThreadId = null, guil
   console.log(colors.cyan(`[MAINTENANCE] Announcer aktif → channel ${channelId}, guildId ${guildId}`));
   if (staffThreadId) console.log(colors.cyan(`[MAINTENANCE] Staff panel → thread ${staffThreadId}`));
 
-  checkAndAnnounce(client, channelId, staffThreadId, guildId);
-  _timer = setInterval(() => checkAndAnnounce(client, channelId, staffThreadId, guildId), 60 * 1000);
+  const tick = () => checkAndAnnounce(client, channelId, staffThreadId, guildId)
+    .catch((err) => console.log(colors.red(`[MAINTENANCE] ${err.message}`)));
+  tick();
+  _timer = setInterval(tick, 30 * 1000);
   if (_timer.unref) _timer.unref();
 }
 

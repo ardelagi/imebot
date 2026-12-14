@@ -12,6 +12,9 @@ const NOTICES = {
   restored: 'Versi lama dipulihkan.',
   rule: 'Aturan auto reply disimpan.',
   ruledeleted: 'Aturan auto reply dihapus.',
+  schedule: 'Jadwal disimpan.',
+  scheduledeleted: 'Jadwal dihapus.',
+  automod: 'Pengaturan automod disimpan.',
 };
 
 const SESSION_MS    = 8 * 60 * 60 * 1000;
@@ -27,7 +30,7 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, rules, baseUrl, prefix, fetch, ...discordOptions }) {
+function createApp({ repo, rules, schedules, announcements, automod, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -253,6 +256,83 @@ function createApp({ repo, rules, baseUrl, prefix, fetch, ...discordOptions }) {
     rules.remove(Number(req.params.id));
     console.log(`[WEB] ${req.session.username} menghapus aturan auto reply #${Number(req.params.id)}`);
     res.redirect('/autoreply?ok=ruledeleted');
+  });
+
+  // ========================= JADWAL PENGUMUMAN =========================
+
+  const guildId = discordOptions.guildId;
+  const ownSchedule = (id) => {
+    const schedule = schedules.getSchedule(Number(id));
+    return schedule?.guild_id === guildId ? schedule : null;
+  };
+
+  const schedulePage = (req, extra) => views.schedules(page(req, {
+    schedules: schedules.getSchedules(guildId).map((s) => ({
+      ...s,
+      preview: (s.type === 'maintenance' ? announcements.buildMaintenanceMessage : announcements.buildRestartMessage)(s)
+        .replace(/<:\w+:\d+>/g, '•'),
+    })),
+    form: { type: 'maintenance', hour: '', minute: '0', label: '', estimasi: '' },
+    ...extra,
+  }));
+
+  app.get('/schedules', (req, res) => res.send(schedulePage(req, { notice: NOTICES[req.query.ok] })));
+
+  app.post('/schedules', (req, res) => {
+    try {
+      const created = schedules.createSchedule(guildId, req.body);
+      console.log(`[WEB] ${req.session.username} menambah jadwal #${created.id}`);
+    } catch (err) {
+      if (!(err instanceof schedules.ScheduleError)) throw err;
+      return res.status(400).send(schedulePage(req, { form: req.body, error: err.message }));
+    }
+    res.redirect('/schedules?ok=schedule');
+  });
+
+  app.post('/schedules/:id/toggle', (req, res) => {
+    const schedule = ownSchedule(req.params.id);
+    if (schedule) {
+      schedules.setScheduleActive(schedule.id, schedule.active !== 1);
+      console.log(`[WEB] ${req.session.username} ${schedule.active !== 1 ? 'mengaktifkan' : 'menonaktifkan'} jadwal #${schedule.id}`);
+    }
+    res.redirect('/schedules?ok=schedule');
+  });
+
+  app.post('/schedules/:id/delete', (req, res) => {
+    const schedule = ownSchedule(req.params.id);
+    if (schedule) {
+      schedules.deleteSchedule(schedule.id);
+      console.log(`[WEB] ${req.session.username} menghapus jadwal #${schedule.id}`);
+    }
+    res.redirect('/schedules?ok=scheduledeleted');
+  });
+
+  // ========================= AUTOMOD =========================
+
+  const automodPage = async (req, extra) => {
+    const [channelNames, roleNames] = await Promise.all([discord.channelNames(), discord.roleNames()]);
+    return views.automod(page(req, { channelNames, roleNames, ...extra }));
+  };
+
+  const formValues = (config) => ({
+    ...config,
+    channels: config.channels.join('\n'),
+    excludedRoles: config.excludedRoles.join('\n'),
+  });
+
+  app.get('/automod', async (req, res) => {
+    res.send(await automodPage(req, { config: formValues(automod.get()), notice: NOTICES[req.query.ok] }));
+  });
+
+  app.post('/automod', async (req, res) => {
+    try {
+      automod.save(req.body);
+    } catch (err) {
+      if (!(err instanceof automod.AutomodError)) throw err;
+      return res.status(400).send(await automodPage(req, { config: req.body, error: err.message }));
+    }
+    console.log(`[WEB] ${req.session.username} mengubah pengaturan automod`);
+    res.redirect('/automod?ok=automod');
   });
 
   app.use((err, req, res, next) => {

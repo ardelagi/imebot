@@ -28,7 +28,7 @@ function layout(body, { user, csrf } = {}) {
 <body>
   <header>
     <a href="/" class="brand">IME Bot Panel</a>
-    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/history">Riwayat</a></nav>' : ''}
+    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
     ${account}
   </header>
   <main>${body}</main>
@@ -214,4 +214,73 @@ ${esc(rule.keywords)}</textarea>
     </form>`, { user, csrf });
 }
 
-module.exports = { login, list, form, history, rules, ruleForm };
+function schedules({ schedules, form, user, csrf, error, notice }) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const token = `<input type="hidden" name="_csrf" value="${esc(csrf)}">`;
+
+  const rows = schedules.map((s) => `
+    <li class="block">
+      <div>
+        <code>${pad(s.hour)}:${pad(s.minute)} WIB</code> ${esc(s.type)}
+        <span class="muted">${esc(s.label)}, estimasi ${esc(s.estimasi)}, ${s.active === 1 ? 'aktif' : 'nonaktif'}</span>
+      </div>
+      <details><summary>Preview pesan</summary><pre>${esc(s.preview)}</pre></details>
+      <div class="actions">
+        <form method="post" action="/schedules/${s.id}/toggle">${token}<button class="ghost">${s.active === 1 ? 'Nonaktifkan' : 'Aktifkan'}</button></form>
+        <form method="post" action="/schedules/${s.id}/delete" data-confirm="Hapus jadwal ${pad(s.hour)}:${pad(s.minute)}?">${token}<button class="danger">Hapus</button></form>
+      </div>
+    </li>`).join('');
+
+  const type = (value) => `<option value="${value}"${form.type === value ? ' selected' : ''}>${value}</option>`;
+
+  return layout(`
+    <h1>Jadwal pengumuman</h1>
+    <p class="muted">Dikirim tiap hari, 15 menit sebelum jamnya, dengan @everyone. Jadwal yang ditambah atau
+      diaktifkan di dalam rentang 15 menit itu langsung terkirim.</p>
+    ${alert(error, notice)}
+    ${rows ? `<ul class="commands">${rows}</ul>` : '<p class="muted">Belum ada jadwal.</p>'}
+    <h2>Tambah jadwal</h2>
+    <form method="post" action="/schedules">
+      ${token}
+      <label>Type <select name="type">${type('maintenance')}${type('restart')}</select></label>
+      <label>Jam (0–23, WIB) <input type="number" name="hour" min="0" max="23" value="${esc(form.hour)}" required></label>
+      <label>Menit <input type="number" name="minute" min="0" max="59" value="${esc(form.minute)}" required></label>
+      <label>Label di pengumuman <input name="label" maxlength="30" value="${esc(form.label)}" placeholder="18.00 WIB" required></label>
+      <label>Estimasi durasi <input name="estimasi" maxlength="20" value="${esc(form.estimasi)}" placeholder="1–2 Jam" required></label>
+      <button>Tambah jadwal</button>
+    </form>`, { user, csrf });
+}
+
+function automod({ config, channelNames, roleNames, user, csrf, error, notice }) {
+  const known = (value, names, mark) => {
+    const found = String(value ?? '').split(/[\s,]+/).filter((id) => names[id]).map((id) => mark + names[id]);
+    return found.length ? `<small class="muted">${esc(found.join(', '))}</small>` : '';
+  };
+  const check = (name, label) =>
+    `<label class="check"><input type="checkbox" name="${name}" value="1"${config[name] ? ' checked' : ''}> ${label}</label>`;
+
+  return layout(`
+    <h1>Automod</h1>
+    ${alert(error, notice)}
+    <form method="post" action="/automod">
+      <input type="hidden" name="_csrf" value="${esc(csrf)}">
+      ${check('enabled', 'Automod aktif')}
+      <label>ID channel yang dijaga (satu per baris)
+        <textarea name="channels" rows="3">
+${esc(config.channels)}</textarea>${known(config.channels, channelNames, '#')}</label>
+      <label>ID role yang dikecualikan (satu per baris)
+        <textarea name="excludedRoles" rows="6">
+${esc(config.excludedRoles)}</textarea>${known(config.excludedRoles, roleNames, '@')}</label>
+      ${check('blockHeading', 'Hapus pesan yang diawali tanda #')}
+      <label>Hapus pesan dengan huruf kapital berurutan sebanyak (0 = mati)
+        <input type="number" name="capsLimit" min="0" max="100" value="${esc(config.capsLimit)}" required></label>
+      <label>Peringatan ke member (kosongkan untuk mematikan)
+        <input name="warning" maxlength="300" value="${esc(config.warning)}">
+        <small class="muted"><code>{user}</code> dan <code>{reason}</code> diganti otomatis. Terhapus setelah 10 detik.</small></label>
+      <label>ID channel log staff (opsional)
+        <input name="logChannelId" value="${esc(config.logChannelId)}">${known(config.logChannelId, channelNames, '#')}</label>
+      <button>Simpan</button>
+    </form>`, { user, csrf });
+}
+
+module.exports = { login, list, form, history, rules, ruleForm, schedules, automod };

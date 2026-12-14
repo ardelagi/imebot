@@ -13,22 +13,28 @@ function createDiscord({ clientId, clientSecret, botToken, guildId, adminRoleIds
     return res.json();
   }
 
-  let channels = { names: {}, expires: 0 };
+  const cache = new Map();
+
+  /** { id: nama } untuk tampilan. Kalau gagal, panel cukup menampilkan ID. */
+  async function names(resource) {
+    const hit = cache.get(resource);
+    if (hit?.expires > Date.now()) return hit.names;
+    try {
+      const list = await request(`${API}/guilds/${guildId}/${resource}`, {
+        headers: { Authorization: `Bot ${botToken}` },
+      });
+      const result = Object.fromEntries(list.map((item) => [item.id, item.name]));
+      cache.set(resource, { names: result, expires: Date.now() + 5 * 60_000 });
+      return result;
+    } catch (err) {
+      console.error(`[WEB] Gagal mengambil daftar ${resource}:`, err.message);
+      return hit?.names ?? {};
+    }
+  }
 
   return {
-    /** Nama channel untuk tampilan. Kalau gagal, panel cukup menampilkan ID. */
-    async channelNames() {
-      if (channels.expires > Date.now()) return channels.names;
-      try {
-        const list = await request(`${API}/guilds/${guildId}/channels`, {
-          headers: { Authorization: `Bot ${botToken}` },
-        });
-        channels = { names: Object.fromEntries(list.map((c) => [c.id, c.name])), expires: Date.now() + 5 * 60_000 };
-      } catch (err) {
-        console.error('[WEB] Gagal mengambil daftar channel:', err.message);
-      }
-      return channels.names;
-    },
+    channelNames: () => names('channels'),
+    roleNames:    () => names('roles'),
 
     authorizeUrl(state) {
       const query = new URLSearchParams({

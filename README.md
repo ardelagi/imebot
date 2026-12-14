@@ -28,7 +28,8 @@ src/
 │  └─ modals/
 ├─ features/             satu folder per fitur (lihat di bawah)
 │  ├─ honeypot/          command, handler, cache, messages, repo
-│  ├─ announcement/      command, announcer, panel, helpers, repo
+│  ├─ announcement/      command, announcer, schedule, messages, panel, helpers, repo
+│  ├─ automod/           handler, repo
 │  ├─ serverMonitor/     monitor, loop
 │  ├─ faq/               prefixCommand, autoReply, command, help, schema, repo, ruleRepo, match, store, data/*.json
 │  └─ dev/               command, info, cache, helpers
@@ -83,7 +84,7 @@ Handler dimuat otomatis, tidak perlu mengubah `interactionCreate.js`.
 
 ## Panel web
 
-Kelola prefix command dan aturan auto reply (dengan tes kalimat) lewat browser, plus riwayat perubahan yang bisa dipulihkan. Login memakai Discord, hanya untuk role di `web.adminRoleIds` (`config.json`) pada server `guildId`.
+Kelola prefix command dan aturan auto reply (dengan tes kalimat) lewat browser, plus riwayat perubahan yang bisa dipulihkan. Panel juga mengelola jadwal pengumuman dan pengaturan automod. Login memakai Discord, hanya untuk role di `web.adminRoleIds` (`config.json`) pada server `guildId`.
 
 1. Discord Developer Portal → aplikasi bot → **OAuth2**: salin Client Secret, tambahkan redirect `https://imebot.masardee.com/callback`.
 2. Isi `DISCORD_CLIENT_SECRET` dan `WEB_BASE_URL` di `.env`.

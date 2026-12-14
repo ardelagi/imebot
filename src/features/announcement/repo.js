@@ -51,6 +51,29 @@ function deleteSchedule(id) {
   db.prepare('DELETE FROM announcement_schedules WHERE id = ?').run(id);
 }
 
+/** Error yang pesannya aman ditampilkan ke user. */
+class ScheduleError extends Error {}
+
+/** Validasi bersama untuk modal Discord dan form web. */
+function createSchedule(guildId, input) {
+  const text     = (value) => String(value ?? '').trim();
+  const type     = text(input.type).toLowerCase();
+  const hour     = text(input.hour);
+  const minute   = text(input.minute);
+  const label    = text(input.label);
+  const estimasi = text(input.estimasi);
+  const within   = (value, max) => /^\d{1,2}$/.test(value) && Number(value) <= max;
+
+  if (!['maintenance', 'restart'].includes(type)) throw new ScheduleError('Type harus maintenance atau restart.');
+  if (!within(hour, 23)) throw new ScheduleError('Jam harus angka 0–23.');
+  if (!within(minute, 59)) throw new ScheduleError('Menit harus angka 0–59.');
+  if (!label || label.length > 30) throw new ScheduleError('Label wajib diisi, maksimal 30 karakter.');
+  if (!estimasi || estimasi.length > 20) throw new ScheduleError('Estimasi wajib diisi, maksimal 20 karakter.');
+
+  const id = addSchedule(guildId, type, Number(hour), Number(minute), label, estimasi);
+  return getSchedule(id);
+}
+
 // ========================= ANTI-DUPLICATE ANNOUNCEMENT =========================
 
 /**
@@ -77,5 +100,5 @@ function cleanOldAnnouncementSent() {
 }
 
 module.exports = {
-  getSchedules, getSchedule, addSchedule, setScheduleActive, deleteSchedule, isAnnouncementSent, markAnnouncementSent, cleanOldAnnouncementSent,
+  ScheduleError, createSchedule, getSchedules, getSchedule, addSchedule, setScheduleActive, deleteSchedule, isAnnouncementSent, markAnnouncementSent, cleanOldAnnouncementSent,
 };

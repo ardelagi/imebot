@@ -2,7 +2,7 @@
 
 const { MessageFlags } = require('discord.js');
 const {
-  addSchedule, setScheduleActive, deleteSchedule, getSchedule,
+  createSchedule, ScheduleError, setScheduleActive, deleteSchedule, getSchedule,
 } = require('../../features/announcement/repo');
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -24,24 +24,23 @@ async function findSchedule(interaction) {
 
 const HANDLERS = {
   async modal_schedule_add(interaction) {
-    const field    = (id) => interaction.fields.getTextInputValue(id).trim();
-    const type     = field('schedule_type').toLowerCase();
-    const hour     = parseInt(field('schedule_hour'));
-    const minute   = parseInt(field('schedule_minute'));
-    const label    = field('schedule_label');
-    const estimasi = field('schedule_estimasi');
+    const field = (id) => interaction.fields.getTextInputValue(id);
 
-    if (!['maintenance', 'restart'].includes(type)) {
-      return interaction.editReply({ content: '❌ Type harus `maintenance` atau `restart`.' });
+    let schedule;
+    try {
+      schedule = createSchedule(interaction.guildId, {
+        type:     field('schedule_type'),
+        hour:     field('schedule_hour'),
+        minute:   field('schedule_minute'),
+        label:    field('schedule_label'),
+        estimasi: field('schedule_estimasi'),
+      });
+    } catch (err) {
+      if (!(err instanceof ScheduleError)) throw err;
+      return interaction.editReply({ content: `❌ ${err.message}` });
     }
-    if (isNaN(hour) || hour < 0 || hour > 23) {
-      return interaction.editReply({ content: '❌ Jam harus angka 0–23.' });
-    }
-    if (isNaN(minute) || minute < 0 || minute > 59) {
-      return interaction.editReply({ content: '❌ Menit harus angka 0–59.' });
-    }
+    const { id: newId, type, hour, minute, label, estimasi } = schedule;
 
-    const newId = addSchedule(interaction.guildId, type, hour, minute, label, estimasi);
     console.log(`[PANEL] Jadwal #${newId} ditambahkan oleh ${interaction.user.tag}: ${type} ${hour}:${minute}`);
 
     return interaction.editReply({
