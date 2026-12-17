@@ -15,6 +15,7 @@ const NOTICES = {
   schedule: 'Jadwal disimpan.',
   scheduledeleted: 'Jadwal dihapus.',
   automod: 'Pengaturan automod disimpan.',
+  sent: 'Pengumuman terkirim ke channel pengumuman.',
 };
 
 const SESSION_MS    = 8 * 60 * 60 * 1000;
@@ -30,7 +31,7 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, rules, schedules, announcements, automod, baseUrl, prefix, fetch, ...discordOptions }) {
+function createApp({ repo, rules, schedules, announcements, automod, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -333,6 +334,62 @@ function createApp({ repo, rules, schedules, announcements, automod, baseUrl, pr
     }
     console.log(`[WEB] ${req.session.username} mengubah pengaturan automod`);
     res.redirect('/automod?ok=automod');
+  });
+
+  // ========================= KIRIM PENGUMUMAN =========================
+
+  const SEND_COOLDOWN_MS = 10 * 1000; // cegah klik ganda: pesannya memakai @everyone
+  const lastSent = new Map();
+
+  const wibClock = () => {
+    const now = new Date(Date.now() + 7 * 60 * 60 * 1000);
+    return `${String(now.getUTCHours()).padStart(2, '0')}.${String(now.getUTCMinutes()).padStart(2, '0')} WIB`;
+  };
+
+  const announcePage = (req, input, extra) => {
+    const type = Object.hasOwn(announcements.KINDS, input.type) ? input.type : 'maintenance';
+    const defaults = { label: wibClock(), estimasi: announcements.KINDS[type].estimasi ?? '' };
+    const form = { type, label: input.label ?? defaults.label, estimasi: input.estimasi ?? defaults.estimasi };
+
+    let preview = null;
+    try { preview = announcements.compose(type, form).content.replace(/<:\w+:\d+>/g, '•'); } catch { /* error tampil di form */ }
+    return views.announce(page(req, { form, kinds: announcements.KINDS, preview, ...extra }));
+  };
+
+  app.get('/announce', (req, res) => {
+    const { type, label, estimasi } = req.query;
+    res.send(announcePage(req, { type, label, estimasi }, { notice: NOTICES[req.query.ok] }));
+  });
+
+  app.post('/announce', async (req, res) => {
+    const input = { type: req.body.type, label: req.body.label, estimasi: req.body.estimasi };
+    const fail = (status, error) => res.status(status).send(announcePage(req, input, { error }));
+
+    if (!announceChannelId) return fail(500, 'Channel pengumuman belum diatur di config.json (announcement.maintenanceChannelId).');
+
+    let message;
+    try {
+      message = announcements.compose(input.type, input);
+    } catch (err) {
+      if (!(err instanceof announcements.AnnouncementError)) throw err;
+      return fail(400, err.message);
+    }
+
+    if (Date.now() - (lastSent.get(input.type) ?? 0) < SEND_COOLDOWN_MS) {
+      return fail(429, 'Pengumuman jenis ini baru saja dikirim. Tunggu beberapa detik.');
+    }
+    lastSent.set(input.type, Date.now());
+
+    try {
+      await discord.sendMessage(announceChannelId, message);
+    } catch (err) {
+      lastSent.delete(input.type);
+      console.error(`[WEB] Gagal kirim pengumuman: ${err.message}`);
+      return fail(502, `Gagal mengirim ke Discord (${err.status ?? 'tanpa respons'}). Cek izin bot di channel pengumuman.`);
+    }
+
+    console.log(`[WEB] ${req.session.username} mengirim pengumuman ${message.name}`);
+    res.redirect('/announce?ok=sent');
   });
 
   app.use((err, req, res, next) => {

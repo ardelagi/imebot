@@ -3,6 +3,15 @@ for (const form of document.querySelectorAll('form[data-confirm]')) {
   form.addEventListener('submit', (e) => { if (!confirm(form.dataset.confirm)) e.preventDefault(); });
 }
 
+for (const button of document.querySelectorAll('button[data-confirm]')) {
+  button.addEventListener('click', (e) => { if (!confirm(button.dataset.confirm)) e.preventDefault(); });
+}
+
+// Preview memakai GET: token CSRF tidak perlu ikut ke URL.
+for (const button of document.querySelectorAll('button[formmethod="get"]')) {
+  button.addEventListener('click', () => button.form.querySelector('[name=_csrf]')?.setAttribute('disabled', ''));
+}
+
 document.getElementById('search')?.addEventListener('input', (e) => {
   const term = e.target.value.toLowerCase();
   for (const row of document.querySelectorAll('[data-search]')) row.hidden = !row.dataset.search.includes(term);

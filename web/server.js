@@ -22,6 +22,7 @@ createApp({
   clientSecret: process.env.DISCORD_CLIENT_SECRET,
   botToken:     config.env.token,
   guildId:      config.guildId,
+  announceChannelId: config.announcement?.maintenanceChannelId,
   adminRoleIds: config.web.adminRoleIds,
   prefix:       config.env.prefix,
 }).listen(port, host, (err) => {

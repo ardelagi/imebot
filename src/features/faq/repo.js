@@ -1,5 +1,5 @@
 // src/features/faq/repo.js
-// Penyimpanan prefix command (SQLite). Dipakai bot (/prefix, .help, auto reply) dan panel web.
+// Penyimpanan prefix command (SQLite). Dipakai bot (.help, auto reply) dan panel web.
 // Semua aturan validasi ada di sini supaya Discord dan web selalu sama.
 
 const { db } = require('./schema');

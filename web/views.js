@@ -28,7 +28,7 @@ function layout(body, { user, csrf } = {}) {
 <body>
   <header>
     <a href="/" class="brand">IME Bot Panel</a>
-    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
+    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
     ${account}
   </header>
   <main>${body}</main>
@@ -283,4 +283,27 @@ ${esc(config.excludedRoles)}</textarea>${known(config.excludedRoles, roleNames, 
     </form>`, { user, csrf });
 }
 
-module.exports = { login, list, form, history, rules, ruleForm, schedules, automod };
+function announce({ form, kinds, preview, user, csrf, error, notice }) {
+  const options = Object.entries(kinds).map(([value, kind]) =>
+    `<option value="${esc(value)}"${form.type === value ? ' selected' : ''}>${esc(kind.name)}</option>`).join('');
+  const timed = kinds[form.type].timed;
+
+  return layout(`
+    <h1>Kirim pengumuman</h1>
+    <p class="muted">Dikirim sekarang ke channel pengumuman dengan @everyone. Pengumuman terjadwal ada di halaman Jadwal.</p>
+    ${alert(error, notice)}
+    <form method="post" action="/announce">
+      <input type="hidden" name="_csrf" value="${esc(csrf)}">
+      <label>Jenis <select name="type">${options}</select></label>
+      ${timed ? `
+      <label>Waktu yang tampil di pengumuman <input name="label" maxlength="30" value="${esc(form.label)}" required></label>
+      <label>Estimasi <input name="estimasi" maxlength="20" value="${esc(form.estimasi)}" required></label>` : ''}
+      <div class="actions">
+        <button formmethod="get" formaction="/announce" class="ghost">Preview</button>
+        <button data-confirm="Kirim pengumuman ${esc(kinds[form.type].name)} ke semua member sekarang?">Kirim sekarang</button>
+      </div>
+    </form>
+    ${preview ? `<h2>Preview</h2><pre>${esc(preview)}</pre>` : ''}`, { user, csrf });
+}
+
+module.exports = { login, list, form, history, rules, ruleForm, schedules, automod, announce };

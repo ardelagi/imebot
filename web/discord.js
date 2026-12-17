@@ -2,9 +2,14 @@
 // Panggilan ke Discord API: login OAuth2 dan cek role admin.
 const API = 'https://discord.com/api/v10';
 
+const fs   = require('fs');
+const path = require('path');
+
+const ASSETS_DIR = path.join(__dirname, '../assets');
+
 function createDiscord({ clientId, clientSecret, botToken, guildId, adminRoleIds, redirectUri, fetch = globalThis.fetch }) {
-  async function request(url, options) {
-    const res = await fetch(url, { ...options, signal: AbortSignal.timeout(10_000) });
+  async function request(url, options, timeout = 10_000) {
+    const res = await fetch(url, { ...options, signal: AbortSignal.timeout(timeout) });
     if (!res.ok) {
       const err = new Error(`Discord API ${res.status}`);
       err.status = res.status;
@@ -34,6 +39,25 @@ function createDiscord({ clientId, clientSecret, botToken, guildId, adminRoleIds
 
   return {
     channelNames: () => names('channels'),
+
+    /** Kirim pesan (opsional dengan GIF dari folder assets) sebagai bot. */
+    async sendMessage(channelId, { content, gif }) {
+      const form = new FormData();
+      form.append('payload_json', JSON.stringify({ content, allowed_mentions: { parse: ['everyone'] } }));
+
+      const file = gif && path.join(ASSETS_DIR, gif);
+      if (file && fs.existsSync(file)) {
+        form.append('files[0]', new Blob([fs.readFileSync(file)]), gif);
+      } else if (gif) {
+        console.warn(`[WEB] assets/${gif} tidak ditemukan, kirim tanpa gambar.`);
+      }
+
+      return request(`${API}/channels/${channelId}/messages`, {
+        method: 'POST',
+        headers: { Authorization: `Bot ${botToken}` },
+        body: form,
+      }, 60_000);
+    },
     roleNames:    () => names('roles'),
 
     authorizeUrl(state) {

@@ -1,4 +1,4 @@
-// Tombol halaman .help / "/prefix list". customId: help:<halaman>
+// Tombol halaman .help. customId: help:<halaman>
 const { loadCommands, PREFIX } = require('../../features/faq/prefixCommand');
 const { buildHelpPage } = require('../../features/faq/help');
 

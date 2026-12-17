@@ -1,16 +1,11 @@
 {
   "color": "000000",
   "guildId": "1357345255728480356",
-  "developers": [
-    "729602261508161636"
-  ],
   "monitor": {
     "channelId": "1484844151345512518"
   },
   "announcement": {
-    "maintenanceChannelId": "1419589149480058970",
-    "staffThreadId": "1486419364281450536",
-    "panelChannelId": "1486419364281450536"
+    "maintenanceChannelId": "1419589149480058970"
   },
   "web": {
     "adminRoleIds": ["1381094853626171472"]

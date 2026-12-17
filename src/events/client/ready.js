@@ -11,19 +11,11 @@ const {
   isMenuKey,
   getPendingMenuLinks,
 } = require('../../messages/genericBuilder');
-const { buildAnnouncementPanel }    = require('../../features/announcement/panel');
 const { startMonitorLoop }          = require('../../features/serverMonitor/loop');
 const { startMaintenanceAnnouncer } = require('../../features/announcement/announcer');
+const { removeLegacyMessages }      = require('../../features/announcement/cleanup');
 const { waitReady: waitRedis }      = require('../../utils/redisClient');
 const config = require('../../config/config.json');
-
-const MESSAGE_REGISTRY = [
-  {
-    key      : 'announcement-panel',
-    channelId: config?.announcement?.panelChannelId,
-    builder  : buildAnnouncementPanel,
-  },
-];
 
 module.exports = {
   name: 'clientReady',
@@ -86,23 +78,7 @@ module.exports = {
 
     console.log(colors.cyan(`\n[AUTO-SPAWN] Selesai. (${totalSpawned} berhasil, ${totalSkipped} gagal)`));
 
-    console.log(colors.cyan('\n[REGISTRY] Starting registry spawn/edit process...'));
-
-    for (const entry of MESSAGE_REGISTRY) {
-      const { key, channelId, builder } = entry;
-      try {
-        if (!channelId || channelId === 'STAFF_THREAD_ID_DISINI') {
-          console.log(colors.yellow(`[REGISTRY] Channel ID untuk "${key}" belum diset. Skipping.`));
-          continue;
-        }
-        const payload = builder();
-        await spawnOrEdit(client, key, channelId, payload);
-      } catch (err) {
-        console.log(colors.red(`[REGISTRY] Gagal "${key}": ${err.message}`));
-      }
-    }
-
-    console.log(colors.cyan(`[REGISTRY] Done. (${MESSAGE_REGISTRY.length} messages processed)\n`));
+    await removeLegacyMessages(client);
 
     const monitorChannelId = config?.monitor?.channelId;
     if (monitorChannelId && monitorChannelId !== 'CHANNEL_ID_DISINI') {
@@ -112,7 +88,6 @@ module.exports = {
     }
 
     const maintenanceChannelId = config?.announcement?.maintenanceChannelId;
-    const staffThreadId        = config?.announcement?.staffThreadId ?? null;
 
     if (maintenanceChannelId && maintenanceChannelId !== 'CHANNEL_ID_DISINI') {
       let guildId = config?.guildId ?? null;
@@ -121,7 +96,7 @@ module.exports = {
       if (!guildId) {
         console.log(colors.yellow('[MAINTENANCE] Tidak bisa tentukan guildId → announcer tidak aktif.'));
       } else {
-        startMaintenanceAnnouncer(client, maintenanceChannelId, staffThreadId, guildId);
+        startMaintenanceAnnouncer(client, maintenanceChannelId, guildId);
       }
     } else {
       console.log(colors.yellow('[MAINTENANCE] maintenanceChannelId belum diset → announcer tidak aktif.'));
