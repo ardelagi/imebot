@@ -48,3 +48,15 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); 
 .check { display: flex; align-items: center; gap: .5rem; }
 .check input { width: auto; margin: 0; }
 h2 { font-size: 1.1rem; margin-top: 2rem; }
+.badge { font-size: .75rem; padding: .05rem .5rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.badge.terkirim { border-color: #30a46c; color: #30a46c; }
+.badge.menunggu, .badge.dihapus { border-color: #f5a524; color: #f5a524; }
+.badge.gagal { border-color: var(--danger); color: var(--danger); }
+.error-text { color: var(--danger); }
+.section { margin: 0 0 1rem; padding: .75rem; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.section-tools { margin-bottom: .5rem; }
+.section-tools small { margin-left: auto; }
+.preview a { color: #8ea1ff; }
+.commands li > div:first-child small { overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; }
+.editor p { overflow-wrap: anywhere; }

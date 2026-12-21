@@ -2,15 +2,7 @@
 
 const { ActivityType } = require('discord.js');
 const colors = require('colors');
-const { spawnOrEdit } = require('../../utils/spawnManager');
-const {
-  buildFromContent,
-  getKeysByFolder,
-  getFolders,
-  getChannelId,
-  isMenuKey,
-  getPendingMenuLinks,
-} = require('../../messages/genericBuilder');
+const { startSpawnSync }  = require('../../features/spawn/sync');
 const { startMonitorLoop }          = require('../../features/serverMonitor/loop');
 const { startMaintenanceAnnouncer } = require('../../features/announcement/announcer');
 const { removeLegacyMessages }      = require('../../features/announcement/cleanup');
@@ -39,44 +31,7 @@ module.exports = {
 
     await waitRedis(5000);
 
-    const folders = getFolders();
-    console.log(colors.cyan(`\n[AUTO-SPAWN] Ditemukan ${folders.length} folder: ${folders.join(', ')}`));
-
-    let totalSpawned = 0;
-    let totalSkipped = 0;
-
-    for (const folder of folders) {
-      const allFolderKeys = getKeysByFolder(folder);
-      const contentKeys   = allFolderKeys.filter(k => !isMenuKey(k));
-      const menuKeys      = allFolderKeys.filter(k =>  isMenuKey(k));
-      const orderedKeys   = [...contentKeys, ...menuKeys];
-
-      console.log(colors.cyan(
-        `\n[AUTO-SPAWN] Folder "${folder}" — ${contentKeys.length} konten, ${menuKeys.length} menu`
-      ));
-
-      for (const key of orderedKeys) {
-        try {
-          const channelId = getChannelId(key);
-          const payload   = buildFromContent(key);
-          await spawnOrEdit(client, key, channelId, payload);
-          totalSpawned++;
-        } catch (err) {
-          console.log(colors.red(`[AUTO-SPAWN] Gagal "${key}": ${err.message}`));
-          totalSkipped++;
-        }
-      }
-
-      const pending = getPendingMenuLinks(folder);
-      if (pending.length > 0) {
-        console.log(colors.yellow(
-          `[AUTO-SPAWN] ⚠️  Folder "${folder}": placeholder belum terganti → ${pending.join(', ')}\n` +
-          `            Normal jika pertama kali jalan. Restart sekali lagi untuk mengisi.`
-        ));
-      }
-    }
-
-    console.log(colors.cyan(`\n[AUTO-SPAWN] Selesai. (${totalSpawned} berhasil, ${totalSkipped} gagal)`));
+    await startSpawnSync(client);
 
     await removeLegacyMessages(client);
 

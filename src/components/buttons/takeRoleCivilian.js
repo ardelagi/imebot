@@ -1,4 +1,4 @@
-// Tombol self-assign role Civilian (dipasang lewat content.json).
+// Tombol self-assign role Civilian (dipasang lewat pesan auto-spawn).
 
 const ui     = require('../../utils/ui');
 const config = require('../../config');

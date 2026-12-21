@@ -28,7 +28,7 @@ function layout(body, { user, csrf } = {}) {
 <body>
   <header>
     <a href="/" class="brand">IME Bot Panel</a>
-    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
+    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/messages">Pesan</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
     ${account}
   </header>
   <main>${body}</main>
@@ -306,4 +306,134 @@ function announce({ form, kinds, preview, user, csrf, error, notice }) {
     ${preview ? `<h2>Preview</h2><pre>${esc(preview)}</pre>` : ''}`, { user, csrf });
 }
 
-module.exports = { login, list, form, history, rules, ruleForm, schedules, automod, announce };
+// ========================= PESAN AUTO-SPAWN =========================
+
+const STATUS_LABEL = { terkirim: 'Terkirim', menunggu: 'Menunggu bot', dihapus: 'Menghapus…', gagal: 'Gagal' };
+const SEP_OPTIONS = [
+  ['none', 'Tanpa pemisah'], ['line-small', 'Garis (kecil)'], ['line-large', 'Garis (besar)'],
+  ['space-small', 'Spasi (kecil)'], ['space-large', 'Spasi (besar)'],
+];
+
+function messages({ entries, guildId, channelNames, user, csrf, error, notice }) {
+  const byGroup = new Map();
+  for (const e of entries) {
+    if (!byGroup.has(e.group)) byGroup.set(e.group, []);
+    byGroup.get(e.group).push(e);
+  }
+
+  const post = (action, label, cls = 'ghost', confirmText) => `
+    <form method="post" action="${action}"${confirmText ? ` data-confirm="${esc(confirmText)}"` : ''}>
+      <input type="hidden" name="_csrf" value="${esc(csrf)}">
+      <button class="${cls}">${label}</button>
+    </form>`;
+
+  const groups = [...byGroup].map(([group, items]) => `
+    <h2>${esc(group)}</h2>
+    <ul class="commands">${items.map((e) => {
+      const state = e.status;
+      const link = e.messageId ? `<a href="https://discord.com/channels/${esc(guildId)}/${esc(e.channel)}/${esc(e.messageId)}" target="_blank" rel="noopener">buka di Discord</a>` : '';
+      const chan = channelNames[e.channel] ? `#${channelNames[e.channel]}` : e.channel;
+      return `
+      <li data-search="${esc(`${e.key} ${group}`.toLowerCase())}">
+        <div>
+          <span><code>${esc(e.key)}</code> <span class="badge ${esc(state)}">${esc(STATUS_LABEL[state])}</span></span>
+          <small class="muted">${esc(chan)} · ${esc(e.preview)}</small>
+          ${e.applyError ? `<small class="error-text">${esc(e.applyError)}</small>` : ''}
+          ${e.pendingLinks.length ? `<small class="muted">Menunggu pesan: ${esc(e.pendingLinks.join(', '))}</small>` : ''}
+          ${link ? `<small>${link}</small>` : ''}
+        </div>
+        <div class="actions">
+          <a class="button ghost" href="/messages/edit/${encodeURIComponent(e.key)}">Edit</a>
+          ${post(`/messages/apply/${encodeURIComponent(e.key)}`, 'Terapkan ulang')}
+          <a class="button ghost" href="/messages/history?key=${encodeURIComponent(e.key)}">Riwayat</a>
+          ${post(`/messages/delete/${encodeURIComponent(e.key)}`, 'Hapus', 'danger', `Hapus pesan ${e.key}? Pesannya juga dihapus dari Discord.`)}
+        </div>
+      </li>`;
+    }).join('')}</ul>`).join('');
+
+  return layout(`
+    <div class="toolbar">
+      <h1>Pesan auto-spawn <small class="muted">${entries.length}</small></h1>
+      <div class="actions">
+        ${post('/messages/apply-all', 'Terapkan semua', 'ghost', 'Kirim ulang semua pesan ke Discord?')}
+        <a class="button ghost" href="/messages/history">Riwayat</a>
+        <a class="button" href="/messages/new">Tambah pesan</a>
+      </div>
+    </div>
+    <p class="muted">Perubahan otomatis diterapkan bot dalam beberapa detik. Tidak perlu restart.</p>
+    ${alert(error, notice)}
+    <input type="search" id="search" placeholder="Cari key atau grup" aria-label="Cari pesan">
+    ${groups}`, { user, csrf });
+}
+
+function messageForm({ entry, isNew, groups, hasMenuLinks, channelNames, user, csrf, error }) {
+  const sectionRow = (s) => `
+    <fieldset class="section">
+      <div class="actions section-tools">
+        <button type="button" class="ghost" data-move="-1" aria-label="Naikkan">↑</button>
+        <button type="button" class="ghost" data-move="1" aria-label="Turunkan">↓</button>
+        <button type="button" class="danger" data-remove>Hapus bagian</button>
+        <small class="muted"><span data-count>0</span> karakter</small>
+      </div>
+      <label>Teks (markdown)
+        <textarea name="text" rows="6" maxlength="4000">${esc(s.text)}</textarea>
+      </label>
+      <label>Gambar, satu per baris: <code>assets/nama.png</code> atau link https, opsional <code>| keterangan</code>
+        <textarea name="media" rows="2" maxlength="3000">${esc(s.media)}</textarea>
+      </label>
+      <label>Pemisah setelah bagian ini
+        <select name="sep">${SEP_OPTIONS.map(([v, t]) => `<option value="${v}"${s.sep === v ? ' selected' : ''}>${t}</option>`).join('')}</select>
+      </label>
+      <div class="preview" data-preview></div>
+    </fieldset>`;
+
+  const channelHint = channelNames[entry.channel] ? `<small class="muted">#${esc(channelNames[entry.channel])}</small>` : '';
+  const action = isNew ? '/messages/new' : `/messages/edit/${encodeURIComponent(entry.key)}`;
+
+  return layout(`
+    <h1>${isNew ? 'Tambah pesan' : `Edit <code>${esc(entry.key)}</code>`}</h1>
+    ${alert(error)}
+    <form method="post" action="${action}" class="editor" id="spawn-form">
+      <input type="hidden" name="_csrf" value="${esc(csrf)}">
+      ${isNew ? `<label>Key (huruf kecil, angka, "-")
+        <input name="key" value="${esc(entry.key)}" required maxlength="40" pattern="[a-z0-9][a-z0-9\\-]*"></label>` : ''}
+      <label>Grup
+        <input name="group" value="${esc(entry.group)}" required maxlength="30" list="groups" pattern="[a-z0-9][a-z0-9\\-]*">
+        <datalist id="groups">${groups.map((g) => `<option value="${esc(g)}">`).join('')}</datalist>
+      </label>
+      <label>ID channel tujuan
+        <input name="channel" value="${esc(entry.channel)}" required inputmode="numeric" pattern="\\d{17,20}">${channelHint}
+      </label>
+      <p class="muted">Link ke pesan lain: tulis <code>https://discord.com/channels/ID_SERVER/ID_CHANNEL/MSGID_key-pesan</code>. <code>MSGID_key</code> diisi otomatis setelah pesan itu terkirim${hasMenuLinks ? '' : ''}.</p>
+      <div id="sections">${entry.sections.map(sectionRow).join('')}</div>
+      <template id="section-template">${sectionRow({ text: '', media: '', sep: 'none' })}</template>
+      <p class="muted">Total teks <span id="total">0</span> / 4000.</p>
+      <div class="actions">
+        <button type="button" class="ghost" id="add-section">Tambah bagian</button>
+        <button>Simpan dan terapkan</button>
+        <a class="button ghost" href="/messages">Batal</a>
+      </div>
+    </form>
+    <script src="/spawn.js" defer></script>`, { user, csrf });
+}
+
+function messageHistory({ entries, key, user, csrf, error, notice }) {
+  const rows = entries.map((e) => {
+    const sections = e.data?.sections ?? [];
+    const text = sections.map((s) => s.text ?? '').filter(Boolean).join('\n\n---\n\n');
+    const before = e.data ? `
+      <details><summary>Isi sebelum perubahan ini</summary>
+        <p class="muted">Grup ${esc(e.grp)}, channel ${esc(e.channel)}</p><pre>${esc(text)}</pre></details>
+      <form method="post" action="/messages/restore/${e.id}" data-confirm="Pulihkan ${esc(e.key)} ke versi ini?">
+        <input type="hidden" name="_csrf" value="${esc(csrf)}"><button class="ghost">Pulihkan versi ini</button></form>` : '';
+    return `<li class="block"><div><code>${esc(e.key)}</code> ${esc(e.action)}
+      <span class="muted">oleh ${esc(e.actor)}, ${esc(e.created_at)}</span></div>${before}</li>`;
+  }).join('');
+  return layout(`
+    <h1>Riwayat pesan ${key ? `<code>${esc(key)}</code> <a href="/messages/history"><small>semua</small></a>` : ''}</h1>
+    ${alert(error, notice)}
+    <ul class="commands">${rows || '<li class="muted">Belum ada perubahan.</li>'}</ul>
+    <a class="button ghost" href="/messages">Kembali</a>`, { user, csrf });
+}
+
+module.exports = { messages, messageForm, messageHistory, login, list, form, history, rules, ruleForm, schedules, automod, announce };

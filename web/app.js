@@ -16,6 +16,10 @@ const NOTICES = {
   scheduledeleted: 'Jadwal dihapus.',
   automod: 'Pengaturan automod disimpan.',
   sent: 'Pengumuman terkirim ke channel pengumuman.',
+  msgsaved: 'Pesan disimpan. Bot menerapkannya dalam beberapa detik.',
+  msgdeleted: 'Pesan akan dihapus dari Discord dalam beberapa detik. Bisa dipulihkan lewat Riwayat.',
+  msgapplied: 'Permintaan terkirim. Bot menerapkannya dalam beberapa detik.',
+  msgrestored: 'Versi lama dipulihkan. Bot menerapkannya dalam beberapa detik.',
 };
 
 const SESSION_MS    = 8 * 60 * 60 * 1000;
@@ -31,7 +35,7 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, rules, schedules, announcements, automod, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
+function createApp({ repo, rules, schedules, announcements, automod, spawn, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -334,6 +338,98 @@ function createApp({ repo, rules, schedules, announcements, automod, announceCha
     }
     console.log(`[WEB] ${req.session.username} mengubah pengaturan automod`);
     res.redirect('/automod?ok=automod');
+  });
+
+  // ========================= PESAN AUTO-SPAWN =========================
+
+  const spawnRows = () => spawn.list().filter((e) => !e.deleted).map((e) => ({
+    ...e,
+    status: spawn.status(e),
+    messageId: spawn.messageId(e.key),
+    pendingLinks: spawn.pendingLinks(e),
+    preview: ((e.data.sections ?? []).map((s) => s.text ?? '').find(Boolean) ?? '(hanya gambar)').replace(/\s+/g, ' ').slice(0, 80),
+  }));
+
+  const messagesPage = async (req, extra) =>
+    views.messages(page(req, { entries: spawnRows(), guildId: discordOptions.guildId, channelNames: await discord.channelNames(), ...extra }));
+
+  app.get('/messages', async (req, res) => res.send(await messagesPage(req, { notice: NOTICES[req.query.ok] })));
+
+  const formPage = async (req, entry, isNew, extra) => views.messageForm(page(req, {
+    entry, isNew, groups: spawn.groups(), channelNames: await discord.channelNames(), ...extra,
+  }));
+
+  app.get('/messages/new', async (req, res) => {
+    const group = typeof req.query.group === 'string' ? req.query.group : '';
+    res.send(await formPage(req, { key: '', group, channel: '', sections: spawn.toForm([{ text: '' }]) }, true));
+  });
+
+  app.get('/messages/edit/:key', async (req, res) => {
+    const entry = spawn.get(req.params.key);
+    if (!entry || entry.deleted) return res.redirect('/messages');
+    res.send(await formPage(req, { key: entry.key, group: entry.group, channel: entry.channel, sections: spawn.toForm(entry.data.sections) }, false));
+  });
+
+  async function saveMessage(req, res, isNew) {
+    const key = isNew ? String(req.body.key ?? '').trim() : req.params.key;
+    const group = String(req.body.group ?? '').trim();
+    const channel = String(req.body.channel ?? '').trim();
+    const raw = spawn.rawSections(req.body);
+    try {
+      const sections = spawn.buildSections(raw);
+      if (isNew) spawn.create(key, { group, channel, sections }, req.session.username);
+      else spawn.update(key, { group, channel, sections }, req.session.username);
+    } catch (err) {
+      if (!(err instanceof spawn.SpawnError)) throw err;
+      return res.status(400).send(await formPage(req, { key, group, channel, sections: raw.length ? raw : spawn.toForm([{ text: '' }]) }, isNew, { error: err.message }));
+    }
+    console.log(`[WEB] ${req.session.username} ${isNew ? 'menambah' : 'mengubah'} pesan "${key}"`);
+    res.redirect('/messages?ok=msgsaved');
+  }
+
+  app.post('/messages/new', (req, res) => saveMessage(req, res, true));
+  app.post('/messages/edit/:key', (req, res) => saveMessage(req, res, false));
+
+  app.post('/messages/delete/:key', async (req, res) => {
+    try {
+      spawn.remove(req.params.key, req.session.username);
+    } catch (err) {
+      if (!(err instanceof spawn.SpawnError)) throw err;
+      return res.status(400).send(await messagesPage(req, { error: err.message }));
+    }
+    console.log(`[WEB] ${req.session.username} menghapus pesan "${req.params.key}"`);
+    res.redirect('/messages?ok=msgdeleted');
+  });
+
+  app.post('/messages/apply-all', (req, res) => {
+    spawn.requestApplyAll();
+    console.log(`[WEB] ${req.session.username} menerapkan ulang semua pesan`);
+    res.redirect('/messages?ok=msgapplied');
+  });
+
+  app.post('/messages/apply/:key', (req, res) => {
+    spawn.requestApply(req.params.key);
+    console.log(`[WEB] ${req.session.username} menerapkan ulang pesan "${req.params.key}"`);
+    res.redirect('/messages?ok=msgapplied');
+  });
+
+  const messageHistoryPage = (req, extra) => {
+    const key = typeof req.query.key === 'string' ? req.query.key : '';
+    return views.messageHistory(page(req, { entries: spawn.history(key), key, ...extra }));
+  };
+
+  app.get('/messages/history', (req, res) => res.send(messageHistoryPage(req)));
+
+  app.post('/messages/restore/:id', (req, res) => {
+    let key;
+    try {
+      key = spawn.restore(Number(req.params.id), req.session.username);
+    } catch (err) {
+      if (!(err instanceof spawn.SpawnError)) throw err;
+      return res.status(400).send(messageHistoryPage(req, { error: err.message }));
+    }
+    console.log(`[WEB] ${req.session.username} memulihkan pesan "${key}"`);
+    res.redirect('/messages?ok=msgrestored');
   });
 
   // ========================= KIRIM PENGUMUMAN =========================

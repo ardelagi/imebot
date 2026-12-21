@@ -6,7 +6,7 @@ Bot Discord untuk komunitas **IME Roleplay** (FiveM). Dibuat dengan Discord.js v
 
 | Fitur | Isi |
 |---|---|
-| **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) dikelola dari `src/messages/content.json`, otomatis dikirim atau diedit saat bot menyala. `/reload` memperbarui tanpa restart. |
+| **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) diedit dari panel web (menu **Pesan**) dan disimpan di SQLite. Perubahan otomatis diterapkan bot dalam beberapa detik, tanpa restart. |
 | **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat panel web. |
 | **Honeypot** | Channel jebakan untuk spam bot: DM, ban/softban, log, dan counter. Diatur lewat `/honeypot`. |
 | **Announcement** | Jadwal pengumuman maintenance/restart otomatis. Kirim manual (maintenance, restart, server up) dan atur jadwal lewat panel web. |
@@ -31,8 +31,8 @@ src/
 │  ├─ automod/           handler, repo
 │  ├─ serverMonitor/     monitor, loop
 │  └─ faq/               prefixCommand, autoReply, help, schema, repo, ruleRepo, match, store, data/*.json
-├─ slashCommands/admin/  command umum (say, reload)
-├─ messages/             content.json + genericBuilder (auto-spawn pesan)
+├─ slashCommands/admin/  command umum (say, honeypot)
+├─ messages/             isi awal auto-spawn (JSON per folder, hanya dibaca sekali)
 └─ utils/                ui.js, spawnManager, redisClient, eventCounter
 web/                     panel web (proses terpisah dari bot)
 ```
@@ -112,29 +112,16 @@ server {
 
 Sesi login disimpan di memori, jadi setelah web di-restart admin perlu login lagi.
 
-## Pesan auto-spawn (`content.json`)
+## Pesan auto-spawn
 
-Tiap key di `src/messages/content.json` adalah satu pesan. Saat bot menyala, pesan dikirim ke `channel`-nya. Kalau sudah pernah dikirim (tercatat di tabel `spawned_messages`), pesannya diedit.
+Pesan statis (rules, FAQ, kamus, keybind, dll.) dikelola dari panel web di menu **Pesan**: tambah, edit, hapus, geser urutan bagian, preview, riwayat, dan pulihkan. Bot memeriksa perubahan tiap ±5 detik lalu mengirim atau mengedit pesan di Discord. Tidak ada `/reload` dan tidak perlu restart.
 
-```json
-"peraturan": {
-  "channel": "123456789012345678",
-  "sections": [
-    { "text": "## 📖 Peraturan Server\n1. Dilarang toxic" },
-    { "separator": { "divider": true, "spacing": "Small" } },
-    { "type": "media", "items": [{ "url": "assets/poster.png", "caption": "Poster" }] }
-  ]
-}
-```
-
-| Atribut | Hasil |
-|---|---|
-| `text` | Teks Markdown (`TextDisplay`) |
-| `separator` | Garis pemisah |
-| `type: "media"` | Galeri gambar. URL `assets/...` dilampirkan dari folder lokal. |
-| `buttons` | Baris tombol. `customId` harus punya handler di `src/components/buttons/`. |
-
-Kalau isi `content.json` diubah, jalankan `/reload message <key>` atau `/reload all`, tanpa restart.
+- Satu pesan = satu `key`, satu channel, dan beberapa bagian: teks Markdown, galeri gambar (`assets/nama.png` atau link https), dan pemisah.
+- Status tiap pesan tampil di daftar: Terkirim, Menunggu bot, atau Gagal (beserta alasannya). Pesan yang gagal tidak dicoba ulang otomatis; pakai tombol **Terapkan ulang**.
+- Menghapus pesan di panel juga menghapusnya dari Discord.
+- Link ke pesan lain: tulis `MSGID_<key>` di bagian ID pesan. Diisi otomatis setelah pesan itu terkirim, dan pesan yang memuatnya ikut diperbarui.
+- Folder `src/messages/<folder>/*.json` hanya dipakai sebagai isi awal, diimpor **sekali** saat database pertama dibuat. Mengubah file itu setelahnya tidak berpengaruh.
+- Batas Discord: total teks 4000 karakter dan 40 komponen per pesan. Panel menolak kalau terlampaui.
 
 ## Lisensi
 

@@ -17,27 +17,29 @@ document.getElementById('search')?.addEventListener('input', (e) => {
   for (const row of document.querySelectorAll('[data-search]')) row.hidden = !row.dataset.search.includes(term);
 });
 
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+// Teks di-escape dulu, baru diberi tag, jadi input tidak bisa menyisipkan HTML.
+const inline = (s) => s.split(/(`[^`]+`)/).map((part) =>
+  part.length > 2 && part.startsWith('`') && part.endsWith('`')
+    ? `<code>${part.slice(1, -1)}</code>`
+    : part
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+).join('');
+
+const render = (text) => escapeHtml(text).split('\n').map((line) => {
+  let m;
+  if ((m = line.match(/^(#{1,3}) (.*)/))) return `<div class="h${m[1].length}">${inline(m[2])}</div>`;
+  if ((m = line.match(/^-# (.*)/)))       return `<div class="sub">${inline(m[1])}</div>`;
+  if ((m = line.match(/^\s*- (.*)/)))     return `<div class="li">${inline(m[1])}</div>`;
+  return `<div>${inline(line) || '<br>'}</div>`;
+}).join('');
+window.renderMarkdown = render;
+
 const response = document.getElementById('response');
 if (response) {
-  const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-  // Teks di-escape dulu, baru diberi tag, jadi input tidak bisa menyisipkan HTML.
-  const inline = (s) => s.split(/(`[^`]+`)/).map((part) =>
-    part.length > 2 && part.startsWith('`') && part.endsWith('`')
-      ? `<code>${part.slice(1, -1)}</code>`
-      : part
-          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*(.+?)\*/g, '<em>$1</em>')
-  ).join('');
-
-  const render = (text) => escapeHtml(text).split('\n').map((line) => {
-    let m;
-    if ((m = line.match(/^(#{1,3}) (.*)/))) return `<div class="h${m[1].length}">${inline(m[2])}</div>`;
-    if ((m = line.match(/^-# (.*)/)))       return `<div class="sub">${inline(m[1])}</div>`;
-    if ((m = line.match(/^\s*- (.*)/)))     return `<div class="li">${inline(m[1])}</div>`;
-    return `<div>${inline(line) || '<br>'}</div>`;
-  }).join('');
-
   const update = () => {
     document.getElementById('count').textContent = response.value.length;
     document.getElementById('preview').innerHTML = render(response.value);

@@ -17,6 +17,7 @@ createApp({
   schedules:     require('../src/features/announcement/repo'),
   announcements: require('../src/features/announcement/messages'),
   automod:       require('../src/features/automod/repo'),
+  spawn:         require('../src/features/spawn/repo'),
   baseUrl:      process.env.WEB_BASE_URL.replace(/\/+$/, ''),
   clientId:     config.env.clientId,
   clientSecret: process.env.DISCORD_CLIENT_SECRET,
