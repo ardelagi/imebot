@@ -4,8 +4,8 @@
     "response": null
   },
   "mt": {
-    "description": "Menampilkan jadwal maintenance server",
-    "response": "# Jadwal Maintenance Server\n\n- Maintenance berlangsung setiap **18.00 – 20.00 WIB**.\n- Server akan melakukan **restart rutin setiap hari pukul 06.00 WIB**.\n\n**Catatan:**\nJika saat mencoba masuk ke server muncul tulisan **\"Admin-only\"** atau **\"Whitelisted Mode\"** pada pukul **18.00 – 20.00 WIB**, berarti server sedang dalam proses maintenance.\n\nSilakan tunggu hingga maintenance selesai dan pantau pengumuman **Server Up** di <#1419589149480058970>."
+    "description": "Jadwal maintenance dan restart server",
+    "response": "## JADWAL MAINTENANCE\n- **Badai (Main Maintenance):** estimasi **2 jam**, mulai **18.00 WIB**\n- **Restart:** **06.00 WIB**\n\n---\n\n### Cara tau server sedang maintenance\nJika muncul pesan *\"KAMU BELUM MENGAMBIL ROLE CIVILIAN, SILAHKAN JOIN DISCORD...\"*, itu berarti server masih jam maintenance.\n\n> Selesai maintenance, layar hitam *\"starting resources\"* itu normal → `!layarhitam`"
   },
   "direct": {
     "description": "Menampilkan cara Direct Connect ke server",
@@ -31,8 +31,44 @@
     "description": "Tidak ada deskripsi",
     "response": "https://discord.gg/D6jmBmTqS8"
   },
+  "connect": {
+    "description": "Cara connect ke server iMe Roleplay",
+    "response": "## CARA CONNECT KE KOTA\nBuka **FiveM**, tekan **F8**, lalu ketik salah satu:\n\n`connect main.imeroleplay.com`\n`connect 210.247.249.182`\n\n---\n\n### Yang perlu diperhatikan\n- Gunakan **FiveM Legacy** (Steam / Epic Games).\n- **Discord wajib dibuka lewat aplikasi**, bukan browser, selama bermain.\n- Jika tombol connect tidak menyala atau muncul *Outdated server artifact*, gunakan cara F8 di atas.\n\nMasih gagal connect? Ketik `!solusi` untuk daftar error dan penanganannya."
+  },
+  "quickstart": {
+    "description": "Langkah awal untuk warga baru",
+    "response": "## QUICK START\nIkuti urutan berikut sebelum masuk kota:\n\n**1.** Install **Discord** → https://discord.com/download\n**2.** Join Discord **iMe Roleplay** dan lakukan **verify** untuk mendapat role **<@&1357363174361268284>** *(otomatis diberikan setelah verify berhasil)*.\n**3.** Install **Steam** → https://cdn.akamai.steamstatic.com/client/installer/SteamSetup.exe\n**4.** Install **GTA V Legacy** *(Epic Games / Rockstar / Steam)*.\n**5.** Install **FiveM** → https://runtime.fivem.net/client/FiveM.exe\n**6.** Buka FiveM, tekan **F8**, lalu ketik `connect main.imeroleplay.com`\n\n---\n\n### Setelah masuk kota\n- Baca rules dulu agar tidak kena sanksi sejak awal.\n- Download **server cache** lebih dulu supaya tidak lag atau texture hilang.\n- Naikkan **Extended Texture Budget** di setting grafik GTA V.\n\nInfo lain: `!connect` · `!solusi` · `!spec`"
+  },
+  "solusi": {
+    "description": "Daftar error umum dan cara mengatasinya",
+    "response": "## SOLUSI ERROR UMUM\nCari pesan error yang kamu alami di bawah ini.\n\n**Outdated server artifact / tombol connect tidak menyala**\n→ Tekan **F8**, ketik `connect main.imeroleplay.com`, lalu Enter.\n\n**Layar hitam \"starting resources\"**\n→ Normal, tunggu saja. Detail: `!layarhitam`\n\n**`An exception occurred ... ime_weapon/metas/weapons ... data file mounter`**\n→ Uninstall FiveM, *verify* GTA V di Steam/Epic Games, lalu install FiveM lagi.\n\n**`This server can not be connected as it is private` / `Failed handshake ... Empty response`**\n→ Jalur internetmu tidak bisa terhubung ke server, atau IP kamu masuk blacklist. Cek reputasi IP di https://www.abuseipdb.com/ dan coba jaringan lain atau VPN (`!vpn`).\n\n**`Could not validate game ownership`**\n→ Jangan jalankan FiveM sebagai administrator.\n\n**Crash saat `/cachepanel` atau `/downloadcache`**\n→ Hilangkan centang pada **ime_ped** dan **ime_carpacknew**.\n\n**Karakter berubah jadi Michael / boren**\n→ Tunggu data selesai di-download. Jika tetap, coba `/reloadskin`, atau `/report` ke admin.\n\n**Stuck downloading di dalam game**\n→ Tunggu sampai tersambung ke pusat download, prosesnya lanjut sendiri tanpa perlu *cumuk*.\n\n---\n\n**Masalah lain**\n- Texture jelek atau belum terender → `!bubur`\n- Ping / packet loss tinggi → `!ping`\n- Spesifikasi PC → `!spec`"
+  },
+  "layarhitam": {
+    "description": "Layar hitam \"starting resources\" saat masuk kota",
+    "response": "## LAYAR HITAM 100% \"STARTING RESOURCES\"\nIni **normal**. Game sedang mendownload data baru, jadi cukup ditunggu.\n\nBiasanya terjadi saat:\n- baru **clear cache**\n- baru pertama masuk kota\n- selesai **maintenance** (data baru perlu diunduh)\n\nEstimasi: **15–20 menit**, tergantung kecepatan internet dan SSD/HDD kamu.\n\n---\n\n### Cek progres download\nSettings (ikon gigi) → **Game** → **Streaming Progress** → centang *Display progress when downloading*.\n\n> Jika proses berhenti di tengah, jangan langsung keluar. Tunggu sampai tersambung ke pusat download, nanti berjalan lagi sendiri."
+  },
   "bubur": {
-    "description": "hai",
-    "response": "hai"
+    "description": "Texture jelek, hilang, atau belum terender (\"bubur\")",
+    "response": "## BUBUR (LOST TEXTURE)\n*Bubur* adalah tampilan grafis jelek karena texture belum terender.\n\n### Penyebab\n- CDN sedang kurang baik\n- **Extended Texture Budget** belum diatur\n- Ruang kosong SSD/HDD kurang (minimal **5–10 GB**)\n\n### Solusi\n**1.** Download **server cache** → <#1382295903066525807> *(Auto Installer 30 GB, bukan jaminan tidak download lagi di kota)*\n**2.** Naikkan **Extended Texture Budget** di setting grafik GTA V (sekitar *mid*).\n**3.** Ketik mantra `/kedip` untuk mengatasi texture loss.\n**4.** Pastikan ruang kosong penyimpanan cukup.\n\nPanduan tambahan: https://discord.com/channels/1357345255728480356/1370450287193620560/1524462723029532802\n\n---\n\n> `/cachepanel` yang menunjukkan data belum ter-download itu **normal**, karena jalur cache eksternal berbeda dan tidak menyimpan ingatan cache yang sudah didownload."
+  },
+  "ping": {
+    "description": "Ping tinggi, packet loss (PL), dan blink",
+    "response": "## PING / PACKET LOSS\n**Ideal:** PL sekitar **5–8%**.\n\nPing tinggi saat bermain dari **luar negeri** atau daerah di luar Jakarta itu **wajar** karena batasan geografis kabel laut.\n\n### Cara memperbaiki\n- Gunakan **kabel LAN**.\n- Jika WiFi, pakai **5 GHz** bila router mendukung. 2.4 GHz bisa, tapi rawan PL dan ping loncat-loncat, apalagi hotspot data seluler.\n- Coba **ISP lain**, hotspot, atau USB tethering.\n- Coba VPN → `!vpn`\n\n---\n\n### Lihat FPS / Ping / PL\n**F8** → **Overlays** → **Draw Performance** → pilih yang ingin ditampilkan.\n\n### Catatan\n- *Blink* terjadi karena fitur **OneSync** FiveM yang kurang optimal. Dev sudah memaksimalkan tiap script agar responsif.\n- CPU tinggi saat main FiveM itu normal (CPU bound).\n- Grafis disarankan **rata kiri (normal)** agar FPS lancar. Jika GPU kuat, boleh dinaikkan."
+  },
+  "spec": {
+    "description": "Spesifikasi minimum PC untuk main di iMe",
+    "response": "## SPESIFIKASI MINIMUM\n- **CPU:** 4 Core / 8 Thread atau lebih\n- **VGA:** 4 GB GDDR5/6 128-bit atau lebih\n- **RAM:** 8–16 GB DDR4 2666 MHz+\n- **Storage:** 500 GB / 1 TB (**SSD** SATA/NVMe)\n- **Internet:** yang penting **ping** stabil, bukan kecepatan *(streamer butuh upload yang baik)*\n\n---\n\n> Di bawah spesifikasi ini bisa muncul gejala seperti **stuttering**, patah-patah, atau *Client failed to connect*.\n\nMasalah performa lain: `!ping` · `!bubur`"
+  },
+  "vpn": {
+    "description": "Alternatif jaringan (VPN) jika sulit connect atau ping tinggi",
+    "response": "## VPN\nVPN bisa dipakai sebagai **alternatif jalur jaringan** jika sulit masuk ke server, ping / PL tinggi, atau muncul *Client failed to connect*, terutama bagi pemain di luar negeri.\n\n### VPN gratis yang bisa dicoba\n- Cloudflare Warp\n- TunnelBear\n- IPVanish\n- ExpressVPN\n- NordVPN\n- GearUp\n- ExitLag\n\n---\n\n> Hasilnya berbeda-beda tergantung ISP dan lokasi. Butuh opsi lain atau bantuan? Tanyakan ke **moderator** lewat tiket.\n\nMasalah koneksi lain: `!ping` · `!solusi`"
+  },
+  "mod": {
+    "description": "Mod yang diperbolehkan",
+    "response": "## MOD YANG DIPERBOLEHKAN\nHanya **mod grafis** yang diizinkan:\n\n- **Citizen**\n- **ReShade**\n- **QuantV**\n\n---\n\n> Mod lain, *mod menu*, dan program pihak ketiga **tidak diperbolehkan** dan bisa memicu banned."
+  },
+  "bug": {
+    "description": "Mantra untuk mengatasi bug umum (stuck, tidak ada suara, prop nempel)",
+    "response": "## ATASI BUG UMUM\n**Kursor / UI stuck**\n→ `/fixui`\n\n**Tidak bisa bicara atau mendengar**\n→ `/batuk`\nJika masih belum bisa, bisik orang terdekat dan tanyakan apakah dia bisa mendengarmu, atau coba *cuci muka* (relog). Bisa juga karena server sedang over capacity.\n\n**Tubuh atau skin aneh (botak, gender salah)**\n→ `/reloadskin`. Jika tetap rusak, kirim `/report`.\n\n**Prop menempel di punggung**\n→ `/clearstuckprops`\n\n**Texture hilang (\"bubur\")**\n→ `/kedip`, lalu lihat `!bubur`\n\n---\n\n### Terjebak\n- **Terjebak di dalam gedung apartment** → `/terjebak` *(hanya berfungsi di apartment)*\n- **Tidak bisa keluar mobil** → lepas **sabuk pengaman** dulu (**B**)\n\n### Visual dan performa\n- **Visual senjata di pundak mengganggu** → `/disablemele`\n- **FPS rendah** → `/fps` (mode Low / Very Low / Potato)\n- **Error renewed** → `/disablebw {1-3}`. Dampaknya, semua senjata di punggung tidak akan terlihat.\n\n---\n\n> Masalah tetap ada? Kirim `/report` atau buka tiket."
   }
 }
