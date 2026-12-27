@@ -116,13 +116,11 @@ const KEYS = {
   apiLastUpdate: 'api:last_update',
   apiSecurity  : 'api:security:total',
 
-  honeypotConfig: (guildId) => `honeypot:config:${guildId}`,
   counter       : (key)     => `counter:${key}`,
 };
 
 const TTL = {
   apiCache      : 5 * 60,
-  honeypotConfig: 10 * 60,
   apiSecurity   : 60,
 };
 
