@@ -19,7 +19,14 @@ module.exports = {
 
       if (interaction.isChatInputCommand()) {
         counter.increment('slashCommands');
-        return await client.slash.get(interaction.commandName)?.execute(client, interaction);
+        const command = client.slash.get(interaction.commandName);
+        if (!command) {
+          console.warn(`[INTERACTION] Command /${interaction.commandName} tidak dikenal.`);
+          return await interaction.reply(ui.ephemeral(
+            `❌ Command \`/${interaction.commandName}\` sudah tidak tersedia. Restart aplikasi Discord kamu (Ctrl+R) untuk memperbarui daftar command.`
+          ));
+        }
+        return await command.execute(client, interaction);
       }
 
       if (interaction.isButton()) {
