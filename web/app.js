@@ -15,6 +15,7 @@ const NOTICES = {
   schedule: 'Jadwal disimpan.',
   scheduledeleted: 'Jadwal dihapus.',
   automod: 'Pengaturan automod disimpan.',
+  antiscam: 'Pengaturan antiscam disimpan.',
   sent: 'Pengumuman terkirim ke channel pengumuman.',
   msgsaved: 'Pesan disimpan. Bot menerapkannya dalam beberapa detik.',
   msgdeleted: 'Pesan akan dihapus dari Discord dalam beberapa detik. Bisa dipulihkan lewat Riwayat.',
@@ -35,7 +36,7 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, rules, schedules, announcements, automod, spawn, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
+function createApp({ repo, rules, schedules, announcements, automod, spawn, antiscam, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -338,6 +339,34 @@ function createApp({ repo, rules, schedules, announcements, automod, spawn, anno
     }
     console.log(`[WEB] ${req.session.username} mengubah pengaturan automod`);
     res.redirect('/automod?ok=automod');
+  });
+
+  // ========================= ANTISCAM =========================
+
+  const antiscamPage = async (req, config, extra) => {
+    const [channelNames, roleNames] = await Promise.all([discord.channelNames(), discord.roleNames()]);
+    return views.antiscam(page(req, { config, channelNames, roleNames, ...extra }));
+  };
+
+  app.get('/antiscam', async (req, res) => {
+    const config = antiscam.get();
+    res.send(await antiscamPage(req, {
+      ...config,
+      excludedRoles: config.excludedRoles.join('\n'),
+      ignoredChannels: config.ignoredChannels.join('\n'),
+      allowedDomains: config.allowedDomains.join('\n'),
+    }, { notice: NOTICES[req.query.ok] }));
+  });
+
+  app.post('/antiscam', async (req, res) => {
+    try {
+      antiscam.save(req.body);
+    } catch (err) {
+      if (!(err instanceof antiscam.AntiscamError)) throw err;
+      return res.status(400).send(await antiscamPage(req, req.body, { error: err.message }));
+    }
+    console.log(`[WEB] ${req.session.username} mengubah pengaturan antiscam`);
+    res.redirect('/antiscam?ok=antiscam');
   });
 
   // ========================= PESAN AUTO-SPAWN =========================

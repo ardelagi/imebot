@@ -8,7 +8,7 @@ Bot Discord untuk komunitas **IME Roleplay** (FiveM). Dibuat dengan Discord.js v
 |---|---|
 | **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) diedit dari panel web (menu **Pesan**) dan disimpan di SQLite. Perubahan otomatis diterapkan bot dalam beberapa detik, tanpa restart. |
 | **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat panel web. |
-| **Honeypot** | Channel jebakan untuk spam bot: DM, ban/softban, log, dan counter. Diatur lewat `/honeypot`. |
+| **Antiscam** | Deteksi spam/scam lintas channel: hapus pesan, timeout/softban/ban, DM, dan log staff. Diatur lewat panel web (menu **Antiscam**). Bot butuh izin **Manage Messages**, **Moderate Members**, dan **Ban Members** (untuk softban/ban). |
 | **Announcement** | Jadwal pengumuman maintenance/restart otomatis. Kirim manual (maintenance, restart, server up) dan atur jadwal lewat panel web. |
 | **Server monitor** | Panel status server (CPU, RAM, disk, network) yang diperbarui berkala. |
 
@@ -26,12 +26,12 @@ src/
 │  ├─ buttons/
 │  └─ modals/
 ├─ features/             satu folder per fitur (lihat di bawah)
-│  ├─ honeypot/          command, handler, cache, messages, repo
+│  ├─ antiscam/          detector, handler, repo
 │  ├─ announcement/      announcer, schedule, messages, cleanup, repo
 │  ├─ automod/           handler, repo
 │  ├─ serverMonitor/     monitor, loop
 │  └─ faq/               prefixCommand, autoReply, help, schema, repo, ruleRepo, match, store, data/*.json
-├─ slashCommands/admin/  command umum (say, honeypot)
+├─ slashCommands/admin/  command umum (say)
 ├─ messages/             isi awal auto-spawn (JSON per folder, hanya dibaca sekali)
 └─ utils/                ui.js, spawnManager, redisClient, eventCounter
 web/                     panel web (proses terpisah dari bot)

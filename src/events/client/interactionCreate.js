@@ -24,7 +24,7 @@ module.exports = {
 
       if (interaction.isButton()) {
         counter.increment('buttons');
-        // customId tanpa handler (mis. tombol display honeypot_count) diabaikan.
+        // customId tanpa handler (mis. tombol display saja) diabaikan.
         // "nama:argumen" diarahkan ke handler "nama".
         const button = client.buttons?.get(interaction.customId)
           ?? client.buttons?.get(interaction.customId.split(':')[0]);

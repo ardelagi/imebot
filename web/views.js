@@ -28,7 +28,7 @@ function layout(body, { user, csrf } = {}) {
 <body>
   <header>
     <a href="/" class="brand">IME Bot Panel</a>
-    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/messages">Pesan</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
+    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/messages">Pesan</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/antiscam">Antiscam</a><a href="/history">Riwayat</a></nav>' : ''}
     ${account}
   </header>
   <main>${body}</main>
@@ -283,6 +283,44 @@ ${esc(config.excludedRoles)}</textarea>${known(config.excludedRoles, roleNames, 
     </form>`, { user, csrf });
 }
 
+function antiscam({ config, channelNames, roleNames, user, csrf, error, notice }) {
+  const known = (value, names, mark) => {
+    const found = String(value ?? '').split(/[\s,]+/).filter((id) => names[id]).map((id) => mark + names[id]);
+    return found.length ? `<small class="muted">${esc(found.join(', '))}</small>` : '';
+  };
+  const check = (name, label) =>
+    `<label class="check"><input type="checkbox" name="${name}" value="1"${config[name] ? ' checked' : ''}> ${label}</label>`;
+  const select = (name, label, options) => `<label>${label} <select name="${name}">${options.map(([value, text]) =>
+    `<option value="${value}"${config[name] === value ? ' selected' : ''}>${text}</option>`).join('')}</select></label>`;
+  const number = (name, label, min, max) =>
+    `<label>${label} <input type="number" name="${name}" min="${min}" max="${max}" value="${esc(config[name])}" required></label>`;
+  const area = (name, label, rows, hint = '') => `<label>${label}
+    <textarea name="${name}" rows="${rows}">
+${esc(config[name])}</textarea>${hint}</label>`;
+
+  return layout(`
+    <h1>Antiscam</h1>
+    <p class="muted">Menindak member yang mengirim pesan sama ke banyak channel, atau 4+ lampiran ke 2 channel dalam 10 detik.
+      Staff (izin Manage Messages) dan owner selalu dikecualikan.</p>
+    ${alert(error, notice)}
+    ${config.logChannelId ? '' : '<p class="alert warn">Channel log belum diisi, jadi staff tidak mendapat laporan di Discord.</p>'}
+    <form method="post" action="/antiscam">
+      <input type="hidden" name="_csrf" value="${esc(csrf)}">
+      ${check('enabled', 'Antiscam aktif')}
+      ${select('mode', 'Mode', [['active', 'Aktif: hapus dan tindak'], ['log', 'Log saja: hanya lapor']])}
+      ${select('action', 'Tindakan', [['timeout', 'Timeout'], ['softban', 'Softban (kick + hapus pesan)'], ['ban', 'Ban permanen']])}
+      ${number('timeoutHours', 'Lama timeout (jam)', 1, 672)}
+      ${number('minChannels', 'Tindak kalau pesan sama muncul di berapa channel', 2, 10)}
+      ${number('windowSeconds', 'Dalam rentang berapa detik', 10, 300)}
+      <label>ID channel log staff <input name="logChannelId" value="${esc(config.logChannelId)}">${known(config.logChannelId, channelNames, '#')}</label>
+      ${area('excludedRoles', 'ID role yang dikecualikan (satu per baris)', 5, known(config.excludedRoles, roleNames, '@'))}
+      ${area('ignoredChannels', 'ID channel yang diabaikan (satu per baris)', 3, known(config.ignoredChannels, channelNames, '#'))}
+      ${area('allowedDomains', 'Domain yang tidak dianggap link mencurigakan (satu per baris)', 4)}
+      ${check('sendDm', 'Kirim DM ke member yang ditindak')}
+      <button>Simpan</button>
+    </form>`, { user, csrf });
+}
+
 function announce({ form, kinds, preview, user, csrf, error, notice }) {
   const options = Object.entries(kinds).map(([value, kind]) =>
     `<option value="${esc(value)}"${form.type === value ? ' selected' : ''}>${esc(kind.name)}</option>`).join('');
@@ -436,4 +474,4 @@ function messageHistory({ entries, key, user, csrf, error, notice }) {
     <a class="button ghost" href="/messages">Kembali</a>`, { user, csrf });
 }
 
-module.exports = { messages, messageForm, messageHistory, login, list, form, history, rules, ruleForm, schedules, automod, announce };
+module.exports = { messages, messageForm, messageHistory, login, list, form, history, rules, ruleForm, schedules, automod, antiscam, announce };
