@@ -283,7 +283,7 @@ ${esc(config.excludedRoles)}</textarea>${known(config.excludedRoles, roleNames, 
     </form>`, { user, csrf });
 }
 
-function antiscam({ config, channelNames, roleNames, user, csrf, error, notice }) {
+function antiscam({ config, guilds, serverId, isCentral, channelNames, roleNames, logNames, user, csrf, error, notice }) {
   const known = (value, names, mark) => {
     const found = String(value ?? '').split(/[\s,]+/).filter((id) => names[id]).map((id) => mark + names[id]);
     return found.length ? `<small class="muted">${esc(found.join(', '))}</small>` : '';
@@ -303,8 +303,16 @@ ${esc(config[name])}</textarea>${hint}</label>`;
     <p class="muted">Menindak member yang mengirim pesan sama ke banyak channel, atau 4+ lampiran ke 2 channel dalam 10 detik.
       Staff (izin Manage Messages) dan owner selalu dikecualikan.</p>
     ${alert(error, notice)}
-    ${config.logChannelId ? '' : '<p class="alert warn">Channel log belum diisi, jadi staff tidak mendapat laporan di Discord.</p>'}
+    ${config.logChannelId || !isCentral ? '' : '<p class="alert warn">Channel log belum diisi, jadi staff tidak mendapat laporan di Discord.</p>'}
+    <form method="get" action="/antiscam" class="test">
+      <select name="server" aria-label="Server">${Object.entries(guilds).map(([id, name]) =>
+        `<option value="${esc(id)}"${id === serverId ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select>
+      <button class="ghost">Buka server</button>
+    </form>
+    <h2>${esc(guilds[serverId] ?? serverId)}${isCentral ? ' (pusat)' : ''}</h2>
+    ${isCentral ? '' : '<p class="muted">Laporan server ini dikirim ke channel log di server pusat.</p>'}
     <form method="post" action="/antiscam">
+      <input type="hidden" name="server" value="${esc(serverId)}">
       <input type="hidden" name="_csrf" value="${esc(csrf)}">
       ${check('enabled', 'Antiscam aktif')}
       ${select('mode', 'Mode', [['active', 'Aktif: hapus dan tindak'], ['log', 'Log saja: hanya lapor']])}
@@ -312,7 +320,7 @@ ${esc(config[name])}</textarea>${hint}</label>`;
       ${number('timeoutHours', 'Lama timeout (jam)', 1, 672)}
       ${number('minChannels', 'Tindak kalau pesan sama muncul di berapa channel', 2, 10)}
       ${number('windowSeconds', 'Dalam rentang berapa detik', 10, 300)}
-      <label>ID channel log staff <input name="logChannelId" value="${esc(config.logChannelId)}">${known(config.logChannelId, channelNames, '#')}</label>
+      ${isCentral ? `<label>ID channel log pusat (untuk semua server) <input name="logChannelId" value="${esc(config.logChannelId)}">${known(config.logChannelId, logNames, '#')}</label>` : ''}
       ${area('excludedRoles', 'ID role yang dikecualikan (satu per baris)', 5, known(config.excludedRoles, roleNames, '@'))}
       ${area('ignoredChannels', 'ID channel yang diabaikan (satu per baris)', 3, known(config.ignoredChannels, channelNames, '#'))}
       ${area('allowedDomains', 'Domain yang tidak dianggap link mencurigakan (satu per baris)', 4)}

@@ -6,10 +6,9 @@ const colors = require('colors');
 const ui     = require('../../utils/ui');
 const repo   = require('./repo');
 const { createDetector, describe } = require('./detector');
-const { guildId: HOME_GUILD } = require('../../config/config.json');
 
 const detector  = createDetector();
-const incidents = new Map(); // userId -> { level, fingerprints, until }
+const incidents = new Map(); // server:user -> { level, fingerprints, until }
 const INCIDENT_MS = 60 * 1000;
 
 setInterval(() => {
@@ -71,7 +70,8 @@ async function report(client, config, { member, verdict, result, sample }) {
   console.log(colors.red(`[ANTISCAM] ${member.id}: ${verdict.reason} → ${result}`));
   if (!config.logChannelId) return;
 
-  const channels = [...new Set(verdict.matches.map((e) => `<#${e.channelId}>`))].join(' ');
+  // Mention channel server lain tidak terbaca di server pusat, jadi pakai nama.
+  const channels = [...new Set(verdict.matches.map((e) => `#${e.message.channel?.name ?? e.channelId}`))].join(' ');
   const quote = sample.content
     ? escapeMarkdown(sample.content.slice(0, 1000)).replace(/^/gm, '> ')
     : '> *(tanpa teks)*';
@@ -80,9 +80,9 @@ async function report(client, config, { member, verdict, result, sample }) {
     : '';
 
   try {
-    const log = await client.channels.fetch(config.logChannelId);
+    const log = await client.channels.fetch(config.logChannelId, { allowUnknownGuild: true });
     await log.send(ui.message(
-      `**Antiscam: ${verdict.reason}**\n<@${member.id}> (\`${member.id}\`) di ${channels}\nHasil: ${result}\n${quote}${files}`,
+      `**Antiscam: ${verdict.reason}**\nServer: ${escapeMarkdown(member.guild.name)} (\`${member.guild.id}\`)\n<@${member.id}> (\`${member.id}\`) di ${channels}\nHasil: ${result}\n${quote}${files}`,
       { allowedMentions: { parse: [] } },
     ));
   } catch (err) {
@@ -91,10 +91,10 @@ async function report(client, config, { member, verdict, result, sample }) {
 }
 
 async function handleAntiscam(client, message) {
-  if (!message.guild || message.guild.id !== HOME_GUILD) return;
+  if (!message.guild) return;
   if (message.author.bot || message.webhookId || message.system) return;
 
-  const config = repo.get();
+  const config = repo.get(message.guild.id);
   if (!config.enabled || config.ignoredChannels.includes(message.channelId)) return;
 
   const member = message.member ?? await message.guild.members.fetch(message.author.id).catch(() => null);
@@ -109,7 +109,8 @@ async function handleAntiscam(client, message) {
   // Semua langkah sampai incidents.set harus sinkron, supaya pesan yang datang
   // hampir bersamaan tidak menghukum member dua kali.
   const now      = Date.now();
-  const incident = incidents.get(member.id);
+  const key      = `${message.guild.id}:${member.id}`; // riwayat tiap server terpisah
+  const incident = incidents.get(key);
   if (incident && incident.until > now && incident.level === 'action') {
     // Susulan dari ledakan yang sama: cukup dihapus.
     const followUp = incident.fingerprints.has(info.fingerprint) || info.files >= 4;
@@ -118,14 +119,14 @@ async function handleAntiscam(client, message) {
   }
 
   const verdict = detector.track(
-    member.id,
+    key,
     { channelId: message.channelId, at: now, message, ...info },
     { windowMs: config.windowSeconds * 1000, minChannels: config.minChannels },
   );
   if (!verdict) return;
   if (verdict.level === 'alert' && incident && incident.until > now) return;
 
-  incidents.set(member.id, {
+  incidents.set(key, {
     level: verdict.level,
     fingerprints: new Set(verdict.matches.map((e) => e.fingerprint).filter(Boolean)),
     until: now + INCIDENT_MS,
@@ -135,10 +136,10 @@ async function handleAntiscam(client, message) {
   if (verdict.level === 'alert') {
     result = 'belum ditindak, mohon dicek staff';
   } else if (config.mode === 'log') {
-    detector.forget(member.id);
+    detector.forget(key);
     result = `mode log: akan ${config.action}, tidak ada yang dihapus`;
   } else {
-    detector.forget(member.id);
+    detector.forget(key);
     if (config.sendDm) await notify(member, config);
     const removed = await remove(verdict.matches.map((e) => e.message));
     result = `${await punish(member, config, verdict.reason)}, ${removed} pesan dihapus oleh bot`;

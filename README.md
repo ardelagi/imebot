@@ -8,7 +8,7 @@ Bot Discord untuk komunitas **IME Roleplay** (FiveM). Dibuat dengan Discord.js v
 |---|---|
 | **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) diedit dari panel web (menu **Pesan**) dan disimpan di SQLite. Perubahan otomatis diterapkan bot dalam beberapa detik, tanpa restart. |
 | **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat panel web. |
-| **Antiscam** | Deteksi spam/scam lintas channel: hapus pesan, timeout/softban/ban, DM, dan log staff. Diatur lewat panel web (menu **Antiscam**). Bot butuh izin **Manage Messages**, **Moderate Members**, dan **Ban Members** (untuk softban/ban). |
+| **Antiscam** | Deteksi spam/scam lintas channel: hapus pesan, timeout/softban/ban, DM, dan log staff. Diatur per server lewat panel web (menu **Antiscam**); semua laporan masuk ke satu channel log di server pusat (`guildId`). Server baru mulai di mode log saja. Bot butuh izin **Manage Messages**, **Moderate Members**, dan **Ban Members** (untuk softban/ban). |
 | **Announcement** | Jadwal pengumuman maintenance/restart otomatis. Kirim manual (maintenance, restart, server up) dan atur jadwal lewat panel web. |
 | **Server monitor** | Panel status server (CPU, RAM, disk, network) yang diperbarui berkala. |
 
