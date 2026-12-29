@@ -35,7 +35,7 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, rules, schedules, announcements, automod, spawn, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
+function createApp({ repo, rules, schedules, announcements, automod, spawn, announceChannelId, feedback, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -202,6 +202,18 @@ function createApp({ repo, rules, schedules, announcements, automod, spawn, anno
     }
     console.log(`[WEB] ${req.session.username} memulihkan command "${name}"`);
     res.redirect('/history?ok=restored');
+  });
+
+  // ========================= FEEDBACK =========================
+
+  app.get('/feedback', async (req, res) => {
+    res.send(views.feedback(page(req, { ...feedbackRepo.summary(), names: await discord.channelNames() })));
+  });
+
+  // ========================= FEEDBACK =========================
+
+  app.get('/feedback', async (req, res) => {
+    res.send(views.feedback(page(req, { ...feedback.summary(), names: await discord.channelNames() })));
   });
 
   // ========================= AUTO REPLY =========================

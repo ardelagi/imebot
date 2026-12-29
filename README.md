@@ -8,6 +8,7 @@ Bot Discord untuk komunitas **IME Roleplay** (FiveM). Dibuat dengan Discord.js v
 |---|---|
 | **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) diedit dari panel web (menu **Pesan**) dan disimpan di SQLite. Perubahan otomatis diterapkan bot dalam beberapa detik, tanpa restart. |
 | **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat panel web. |
+| **Feedback FAQ** | Jawaban command dan auto reply diberi tombol *Membantu / Tidak membantu*; yang tidak terbantu diarahkan ke channel tiket (`ticket.channelId`). Statistik ada di panel web menu **Feedback**, log disimpan 90 hari. Hanya di server `guildId`. |
 | **Honeypot** | Channel jebakan untuk spam bot: DM, ban/softban, log, dan counter. Diatur per server lewat `/honeypot`; semua log masuk ke `log_channel` yang di-set di server pusat (`guildId`). Staff (Manage Messages) dan role pengecualian tidak ditindak. |
 | **Announcement** | Jadwal pengumuman maintenance/restart otomatis. Kirim manual (maintenance, restart, server up) dan atur jadwal lewat panel web. |
 | **Server monitor** | Panel status server (CPU, RAM, disk, network) yang diperbarui berkala. |

@@ -1,9 +1,9 @@
 const path   = require('path');
 const colors = require('colors');
-const ui     = require('../../utils/ui');
 const { env } = require('../../config');
 const { createJsonStore } = require('./store');
 const repo = require('./repo');
+const { sendAnswer } = require('./answer');
 const { buildHelpPage } = require('./help');
 
 const PREFIX = env.prefix;
@@ -64,7 +64,8 @@ async function handlePrefixCommand(message) {
     const responseText = cmd.response.replaceAll('{{args}}', argsText);
 
     try {
-      await message.channel.send(ui.message(responseText));
+      await sendAnswer(message, responseText, { source: 'command', command: cmdName },
+        (payload) => message.channel.send(payload));
 
       message.delete().catch(() => null);
 
@@ -86,7 +87,8 @@ async function handlePrefixCommand(message) {
   const responseText = cmd.response.replaceAll('{{args}}', argsText);
 
   try {
-    await message.reply(ui.message(responseText, { allowedMentions: { repliedUser: false } }));
+    await sendAnswer(message, responseText, { source: 'command', command: cmdName },
+      (payload) => message.reply(payload));
     console.log(colors.cyan(
       `[PREFIX] ${message.author.tag} used ${PREFIX}${cmdName} in #${message.channel.name} (${message.guild?.name})`
     ));

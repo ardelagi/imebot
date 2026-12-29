@@ -28,7 +28,7 @@ function layout(body, { user, csrf } = {}) {
 <body>
   <header>
     <a href="/" class="brand">IME Bot Panel</a>
-    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/messages">Pesan</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
+    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/feedback">Feedback</a><a href="/messages">Pesan</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
     ${account}
   </header>
   <main>${body}</main>
@@ -436,4 +436,20 @@ function messageHistory({ entries, key, user, csrf, error, notice }) {
     <a class="button ghost" href="/messages">Kembali</a>`, { user, csrf });
 }
 
-module.exports = { messages, messageForm, messageHistory, login, list, form, history, rules, ruleForm, schedules, automod, announce };
+function feedback({ days, commands, keywords, unhelpful, names, prefix, user, csrf }) {
+  const score = (r) => `${r.total} terkirim · ${r.yes} membantu · ${r.no} tidak`;
+  const list = (rows) => `<ul class="commands">${rows || '<li class="muted">Belum ada data.</li>'}</ul>`;
+  const item = (title, detail) => `<li><div><span>${title}</span><small class="muted">${detail}</small></div></li>`;
+
+  return layout(`
+    <h1>Feedback FAQ</h1>
+    <p class="muted">Data ${days} hari terakhir, diurutkan dari yang paling sering tidak membantu.</p>
+    <h2>Per command</h2>
+    ${list(commands.map((r) => item(`<code>${esc(prefix + r.command)}</code> ${r.source === 'auto' ? 'auto reply' : 'command'}`, score(r))).join(''))}
+    <h2>Per keyword auto reply</h2>
+    ${list(keywords.map((r) => item(`${esc(r.keyword)} → <code>${esc(prefix + r.command)}</code>`, score(r))).join(''))}
+    <h2>50 jawaban terakhir yang tidak membantu</h2>
+    ${list(unhelpful.map((r) => item(esc(r.content), `<code>${esc(prefix + r.command)}</code> · #${esc(names[r.channel_id] ?? r.channel_id)} · ${esc(r.created_at)}`)).join(''))}`, { user, csrf });
+}
+
+module.exports = { feedback, messages, messageForm, messageHistory, login, list, form, history, rules, ruleForm, schedules, automod, announce };

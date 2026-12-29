@@ -1,9 +1,9 @@
 const colors = require('colors');
-const ui     = require('../../utils/ui');
 
 const { loadCommands, PREFIX } = require('./prefixCommand');
 const rules                    = require('./ruleRepo');
 const { findRule }             = require('./match');
+const { sendAnswer }           = require('./answer');
 
 const _lastReplyAt = new Map();
 
@@ -35,7 +35,7 @@ async function handleAutoFaqReply(message) {
   const found     = findRule(rules.getAll(), trimmed, channelId);
   if (!found) return false;
 
-  const { rule } = found;
+  const { rule, keyword } = found;
   if (isOnCooldown(channelId, rule.cooldown)) return false;
 
   const cmd = loadCommands()[rule.command];
@@ -47,7 +47,8 @@ async function handleAutoFaqReply(message) {
   }
 
   try {
-    await message.reply(ui.message(cmd.response, { allowedMentions: { repliedUser: false } }));
+    await sendAnswer(message, cmd.response, { source: 'auto', command: rule.command, keyword },
+      (payload) => message.reply(payload));
     markReplied(channelId);
     console.log(colors.cyan(
       `[AUTO-FAQ] Auto-replied ".${rule.command}" to ${message.author.tag} in #${message.channel.name}`
