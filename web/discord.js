@@ -21,16 +21,15 @@ function createDiscord({ clientId, clientSecret, botToken, guildId, adminRoleIds
   const cache = new Map();
 
   /** { id: nama } untuk tampilan. Kalau gagal, panel cukup menampilkan ID. */
-  async function names(resource, id = guildId) {
-    const key = `${id}/${resource}`;
-    const hit = cache.get(key);
+  async function names(resource) {
+    const hit = cache.get(resource);
     if (hit?.expires > Date.now()) return hit.names;
     try {
-      const list = await request(`${API}/guilds/${id}/${resource}`, {
+      const list = await request(`${API}/guilds/${guildId}/${resource}`, {
         headers: { Authorization: `Bot ${botToken}` },
       });
       const result = Object.fromEntries(list.map((item) => [item.id, item.name]));
-      cache.set(key, { names: result, expires: Date.now() + 5 * 60_000 });
+      cache.set(resource, { names: result, expires: Date.now() + 5 * 60_000 });
       return result;
     } catch (err) {
       console.error(`[WEB] Gagal mengambil daftar ${resource}:`, err.message);
@@ -39,18 +38,7 @@ function createDiscord({ clientId, clientSecret, botToken, guildId, adminRoleIds
   }
 
   return {
-    channelNames: (id) => names('channels', id),
-
-    /** { id: nama } semua server yang dimasuki bot. */
-    async guildNames() {
-      try {
-        const list = await request(`${API}/users/@me/guilds`, { headers: { Authorization: `Bot ${botToken}` } });
-        return Object.fromEntries(list.map((g) => [g.id, g.name]));
-      } catch (err) {
-        console.error('[WEB] Gagal mengambil daftar server:', err.message);
-        return {};
-      }
-    },
+    channelNames: () => names('channels'),
 
     /** Kirim pesan (opsional dengan GIF dari folder assets) sebagai bot. */
     async sendMessage(channelId, { content, gif }) {
@@ -70,7 +58,7 @@ function createDiscord({ clientId, clientSecret, botToken, guildId, adminRoleIds
         body: form,
       }, 60_000);
     },
-    roleNames:    (id) => names('roles', id),
+    roleNames:    () => names('roles'),
 
     authorizeUrl(state) {
       const query = new URLSearchParams({

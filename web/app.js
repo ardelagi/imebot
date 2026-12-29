@@ -15,7 +15,6 @@ const NOTICES = {
   schedule: 'Jadwal disimpan.',
   scheduledeleted: 'Jadwal dihapus.',
   automod: 'Pengaturan automod disimpan.',
-  antiscam: 'Pengaturan antiscam disimpan.',
   sent: 'Pengumuman terkirim ke channel pengumuman.',
   msgsaved: 'Pesan disimpan. Bot menerapkannya dalam beberapa detik.',
   msgdeleted: 'Pesan akan dihapus dari Discord dalam beberapa detik. Bisa dipulihkan lewat Riwayat.',
@@ -36,7 +35,7 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, rules, schedules, announcements, automod, spawn, antiscam, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
+function createApp({ repo, rules, schedules, announcements, automod, spawn, announceChannelId, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -339,54 +338,6 @@ function createApp({ repo, rules, schedules, announcements, automod, spawn, anti
     }
     console.log(`[WEB] ${req.session.username} mengubah pengaturan automod`);
     res.redirect('/automod?ok=automod');
-  });
-
-  // ========================= ANTISCAM =========================
-
-  const homeGuild = discordOptions.guildId;
-
-  const antiscamPage = async (req, serverId, config, extra) => {
-    const [guilds, channelNames, roleNames, logNames] = await Promise.all([
-      discord.guildNames(), discord.channelNames(serverId), discord.roleNames(serverId), discord.channelNames(homeGuild),
-    ]);
-    return views.antiscam(page(req, {
-      config, guilds, serverId, isCentral: serverId === homeGuild, channelNames, roleNames, logNames, ...extra,
-    }));
-  };
-
-  // Hanya server yang benar-benar dimasuki bot; selain itu jatuh ke server pusat.
-  const pickServer = async (id) => (id !== homeGuild && Object.hasOwn(await discord.guildNames(), String(id)) ? String(id) : homeGuild);
-
-  app.get('/antiscam', async (req, res) => {
-    const serverId = await pickServer(req.query.server);
-    const config = antiscam.get(serverId);
-    res.send(await antiscamPage(req, serverId, {
-      ...config,
-      excludedRoles: config.excludedRoles.join('\n'),
-      ignoredChannels: config.ignoredChannels.join('\n'),
-      allowedDomains: config.allowedDomains.join('\n'),
-    }, { notice: NOTICES[req.query.ok] }));
-  });
-
-  app.post('/antiscam', async (req, res) => {
-    const serverId = await pickServer(req.body.server);
-    const fail = async (error) => res.status(400).send(await antiscamPage(req, serverId, req.body, { error }));
-
-    if (serverId !== req.body.server) return fail('Server tidak ditemukan. Pilih ulang dari daftar.');
-    const logChannelId = String(req.body.logChannelId ?? '').trim();
-    if (serverId === homeGuild && logChannelId) {
-      const channels = await discord.channelNames(homeGuild);
-      if (Object.keys(channels).length && !channels[logChannelId]) return fail('Channel log harus ada di server pusat.');
-    }
-
-    try {
-      antiscam.save(req.body, serverId);
-    } catch (err) {
-      if (!(err instanceof antiscam.AntiscamError)) throw err;
-      return fail(err.message);
-    }
-    console.log(`[WEB] ${req.session.username} mengubah pengaturan antiscam server ${serverId}`);
-    res.redirect(`/antiscam?server=${serverId}&ok=antiscam`);
   });
 
   // ========================= PESAN AUTO-SPAWN =========================
