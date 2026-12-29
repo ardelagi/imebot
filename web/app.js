@@ -232,12 +232,6 @@ function createApp({ repo, rules, schedules, announcements, automod, spawn, dire
   // ========================= FEEDBACK =========================
 
   app.get('/feedback', async (req, res) => {
-    res.send(views.feedback(page(req, { ...feedbackRepo.summary(), names: await discord.channelNames() })));
-  });
-
-  // ========================= FEEDBACK =========================
-
-  app.get('/feedback', async (req, res) => {
     res.send(views.feedback(page(req, { ...feedback.summary(), names: await discord.channelNames() })));
   });
 
