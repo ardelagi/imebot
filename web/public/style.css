@@ -60,3 +60,5 @@ h2 { font-size: 1.1rem; margin-top: 2rem; }
 .commands li > div:first-child small { overflow-wrap: anywhere; }
 code { overflow-wrap: anywhere; }
 .editor p { overflow-wrap: anywhere; }
+.logo { width: 40px; height: 40px; object-fit: contain; }
+h3 { font-size: 1rem; display: flex; align-items: center; gap: .75rem; }

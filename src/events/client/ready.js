@@ -3,6 +3,7 @@
 const { ActivityType } = require('discord.js');
 const colors = require('colors');
 const { startSpawnSync }  = require('../../features/spawn/sync');
+const { startDirectorySync } = require('../../features/directory/sync');
 const { startMonitorLoop }          = require('../../features/serverMonitor/loop');
 const { startMaintenanceAnnouncer } = require('../../features/announcement/announcer');
 const { removeLegacyMessages }      = require('../../features/announcement/cleanup');
@@ -32,6 +33,7 @@ module.exports = {
     await waitRedis(5000);
 
     await startSpawnSync(client);
+    await startDirectorySync(client);
 
     await removeLegacyMessages(client);
 

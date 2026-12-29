@@ -13,3 +13,6 @@ CHANGELOG.md
 *.db-wal
 *.db
 
+
+# Data runtime (database, logo unggahan)
+data/

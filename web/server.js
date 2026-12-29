@@ -18,6 +18,7 @@ createApp({
   announcements: require('../src/features/announcement/messages'),
   automod:       require('../src/features/automod/repo'),
   spawn:         require('../src/features/spawn/repo'),
+  directory:     require('../src/features/directory/repo'),
   feedback:      require('../src/features/faq/feedbackRepo'),
   baseUrl:      process.env.WEB_BASE_URL.replace(/\/+$/, ''),
   clientId:     config.env.clientId,

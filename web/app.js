@@ -20,6 +20,8 @@ const NOTICES = {
   msgdeleted: 'Pesan akan dihapus dari Discord dalam beberapa detik. Bisa dipulihkan lewat Riwayat.',
   msgapplied: 'Permintaan terkirim. Bot menerapkannya dalam beberapa detik.',
   msgrestored: 'Versi lama dipulihkan. Bot menerapkannya dalam beberapa detik.',
+  dirsaved: 'Direktori disimpan.',
+  dirapply: 'Permintaan terkirim. Bot menerapkannya dalam beberapa detik.',
 };
 
 const SESSION_MS    = 8 * 60 * 60 * 1000;
@@ -35,7 +37,21 @@ function readCookie(req, name) {
   return null;
 }
 
-function createApp({ repo, rules, schedules, announcements, automod, spawn, announceChannelId, feedback, baseUrl, prefix, fetch, ...discordOptions }) {
+const rawUpload = express.raw({ type: 'multipart/form-data', limit: '2mb' });
+
+/** multipart -> req.body (teks) dan req.upload (isi file logo), memakai parser bawaan Node. */
+async function parseUpload(req, res) {
+  await new Promise((resolve, reject) => rawUpload(req, res, (err) => (err ? reject(err) : resolve())));
+  const form = await new Response(req.body, { headers: { 'content-type': req.headers['content-type'] } }).formData();
+  const body = {};
+  for (const [key, value] of form) {
+    if (typeof value === 'string') body[key] = value;
+    else if (key === 'logo' && value.size) req.upload = Buffer.from(await value.arrayBuffer());
+  }
+  req.body = body;
+}
+
+function createApp({ repo, rules, schedules, announcements, automod, spawn, directory, announceChannelId, feedback, baseUrl, prefix, fetch, ...discordOptions }) {
   const app      = express();
   const sessions = new Map(); // hilang saat restart, admin cukup login ulang
   const discord  = createDiscord({ ...discordOptions, fetch, redirectUri: `${baseUrl}/callback` });
@@ -102,6 +118,15 @@ function createApp({ repo, rules, schedules, announcements, automod, spawn, anno
       sessions.delete(sid);
       if (req.method === 'GET') return res.send(views.login());
       return res.status(401).send(views.login('Sesi berakhir. Login lagi.'));
+    }
+
+    // Form dengan unggahan logo: diurai setelah login dicek, sebelum token formulir dicek.
+    if (req.method === 'POST' && req.path.startsWith('/directory') && req.is('multipart/form-data')) {
+      try {
+        await parseUpload(req, res);
+      } catch (err) {
+        return res.status(err.status === 413 ? 413 : 400).send(views.login('Unggahan gagal. Logo maksimal 1 MB.'));
+      }
     }
 
     const writing = req.method !== 'GET';
@@ -443,6 +468,64 @@ function createApp({ repo, rules, schedules, announcements, automod, spawn, anno
     console.log(`[WEB] ${req.session.username} memulihkan pesan "${key}"`);
     res.redirect('/messages?ok=msgrestored');
   });
+
+  // ========================= DIREKTORI =========================
+
+  const directoryPage = (req, extra) => views.directory(page(req, {
+    groups: Object.entries(directory.CATEGORIES).map(([id, category]) => ({
+      id, ...category,
+      state: directory.state(id),
+      entries: directory.list(id).map((e) => ({ ...e, hasLogo: Boolean(directory.logoFile(e)) })),
+    })),
+    ...extra,
+  }));
+
+  const directoryForm = (req, entry, extra) => views.directoryForm(page(req, {
+    entry, categories: directory.CATEGORIES, recruitment: directory.RECRUITMENT, ...extra,
+  }));
+
+  app.get('/directory', (req, res) => res.send(directoryPage(req, { notice: NOTICES[req.query.ok] })));
+  app.get('/directory/new', (req, res) => res.send(directoryForm(req, { target: String(req.query.target ?? '') })));
+
+  app.get('/directory/edit/:id', (req, res) => {
+    const entry = directory.get(req.params.id);
+    if (!entry) return res.redirect('/directory');
+    res.send(directoryForm(req, { ...entry, target: `${entry.category}:${entry.section}` }));
+  });
+
+  app.get('/directory/logo/:id', (req, res) => {
+    const entry = directory.get(req.params.id);
+    const file = entry && directory.logoFile(entry);
+    if (!file) return res.sendStatus(404);
+    res.sendFile(file);
+  });
+
+  function saveEntry(req, res, id) {
+    try {
+      const saved = directory.save(id, req.body, req.upload, req.session.username);
+      console.log(`[WEB] ${req.session.username} menyimpan entri direktori "${saved.name}"`);
+    } catch (err) {
+      if (!(err instanceof directory.DirectoryError)) throw err;
+      return res.status(400).send(directoryForm(req, { ...req.body, id }, { error: err.message }));
+    }
+    res.redirect('/directory?ok=dirsaved');
+  }
+
+  app.post('/directory/new', (req, res) => saveEntry(req, res, null));
+  app.post('/directory/edit/:id', (req, res) => saveEntry(req, res, Number(req.params.id)));
+
+  const directoryAction = (route, ok, run) => app.post(route, (req, res) => {
+    run(req);
+    console.log(`[WEB] ${req.session.username} ${req.path}`);
+    res.redirect(`/directory?ok=${ok}`);
+  });
+
+  directoryAction('/directory/toggle/:id', 'dirsaved', (req) => directory.toggle(req.params.id, req.session.username));
+  directoryAction('/directory/delete/:id', 'dirsaved', (req) => directory.remove(req.params.id));
+  directoryAction('/directory/up/:id', 'dirsaved', (req) => directory.move(req.params.id, -1));
+  directoryAction('/directory/down/:id', 'dirsaved', (req) => directory.move(req.params.id, 1));
+  directoryAction('/directory/publish/:category', 'dirapply', (req) => directory.publish(req.params.category));
+  directoryAction('/directory/repost/:category', 'dirapply', (req) => directory.publish(req.params.category, true));
 
   // ========================= KIRIM PENGUMUMAN =========================
 

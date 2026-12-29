@@ -9,6 +9,7 @@ Bot Discord untuk komunitas **IME Roleplay** (FiveM). Dibuat dengan Discord.js v
 | **Auto-spawn pesan** | Pesan statis (rules, FAQ, kamus, dll.) diedit dari panel web (menu **Pesan**) dan disimpan di SQLite. Perubahan otomatis diterapkan bot dalam beberapa detik, tanpa restart. |
 | **FAQ** | Prefix command (`.mt`, `.donate`, dll.) + auto-reply berbasis kata kunci. Dikelola lewat panel web. |
 | **Feedback FAQ** | Jawaban command dan auto reply diberi tombol *Membantu / Tidak membantu*; yang tidak terbantu diarahkan ke channel tiket (`ticket.channelId`). Statistik ada di panel web menu **Feedback**, log disimpan 90 hari. Hanya di server `guildId`. |
+| **Direktori** | Daftar instansi, bisnis, dan gang dengan logo. Dikelola dari panel web menu **Direktori**. |
 | **Honeypot** | Channel jebakan untuk spam bot: DM, ban/softban, log, dan counter. Diatur per server lewat `/honeypot`; semua log masuk ke `log_channel` yang di-set di server pusat (`guildId`). Staff (Manage Messages) dan role pengecualian tidak ditindak. |
 | **Announcement** | Jadwal pengumuman maintenance/restart otomatis. Kirim manual (maintenance, restart, server up) dan atur jadwal lewat panel web. |
 | **Server monitor** | Panel status server (CPU, RAM, disk, network) yang diperbarui berkala. |
@@ -105,6 +106,7 @@ server {
     location / {
         proxy_pass http://127.0.0.1:3080;
         proxy_set_header Host $host;
+        client_max_body_size 2m;
     }
 }
 ```
@@ -123,6 +125,14 @@ Pesan statis (rules, FAQ, kamus, keybind, dll.) dikelola dari panel web di menu 
 - Link ke pesan lain: tulis `MSGID_<key>` di bagian ID pesan. Diisi otomatis setelah pesan itu terkirim, dan pesan yang memuatnya ikut diperbarui.
 - Folder `src/messages/<folder>/*.json` hanya dipakai sebagai isi awal, diimpor **sekali** saat database pertama dibuat. Mengubah file itu setelahnya tidak berpengaruh.
 - Batas Discord: total teks 4000 karakter dan 40 komponen per pesan. Panel menolak kalau terlampaui.
+
+## Direktori
+
+- Channel tiap kategori diatur di `config.json` (`directory.channels`).
+- Tidak ada yang dikirim sebelum admin menekan **Terbitkan ke Discord**. Setelah itu perubahan diterapkan otomatis.
+- Logo: PNG persegi, maksimal 1 MB. Unggah lewat panel (disimpan di `data/logos/`, sertakan folder ini saat backup) atau taruh di `assets/<kategori>-<nama>.png`.
+- Bot membagi maksimal 7 entri per pesan. Kalau urutan tidak bisa dijaga dengan mengedit (misalnya perlu pesan baru di tengah), semua pesan di channel itu dihapus lalu dikirim ulang.
+- Command `.instansi`, `.bisnis`, `.gang` dibuat sekali dan bisa diubah di menu Command.
 
 ## Lisensi
 
