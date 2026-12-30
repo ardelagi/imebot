@@ -28,7 +28,8 @@ const row = (...items) => new ActionRowBuilder().addComponents(...items);
 const select = (id, placeholder, options) =>
   row(new StringSelectMenuBuilder().setCustomId(id).setPlaceholder(placeholder).addOptions(options));
 
-const view = (...components) => ({ components, files: [], attachments: [], allowedMentions: { parse: [] } });
+// Flag V2 wajib ikut di setiap balasan: editReply setelah deferReply ditolak Discord tanpanya.
+const view = (...components) => ({ flags: MessageFlags.IsComponentsV2, components, files: [], attachments: [], allowedMentions: { parse: [] } });
 
 const sectionLabel = (category, section) => repo.CATEGORIES[category].sections[section];
 

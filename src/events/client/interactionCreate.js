@@ -46,6 +46,8 @@ module.exports = {
     } catch (err) {
       counter.increment('errors');
       console.error('[INTERACTION ERROR]', err);
+      // Discord menyimpan alasan penolakan jauh di dalam objek, yang tidak ikut tercetak di atas.
+      if (err.rawError?.errors) console.error('[INTERACTION ERROR] Detail:', JSON.stringify(err.rawError.errors));
 
       if (interaction.isRepliable() && !interaction.replied && !interaction.deferred) {
         interaction.reply(ui.ephemeral('❌ An error occurred while processing this interaction.')).catch(console.error);
