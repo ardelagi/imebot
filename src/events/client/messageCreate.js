@@ -5,6 +5,7 @@ const colors = require('colors');
 
 const { handlePrefixCommand } = require('../../features/faq/prefixCommand');
 const { handleAutoFaqReply } = require('../../features/faq/autoReply');
+const { postPanel } = require('../../features/directory/panel');
 const counter = require('../../utils/eventCounter');
 
 module.exports = {
@@ -16,6 +17,8 @@ module.exports = {
       if (!message.guild) return;
 
       counter.increment('messages');
+
+      if (await postPanel(message)) return;
 
       // ====== PREFIX COMMANDS ======
       const handled = await handlePrefixCommand(message);

@@ -1,5 +1,5 @@
 // src/features/directory/repo.js
-// Direktori instansi, bisnis, dan gang. Panel web menulis ke sini; bot menerapkannya (sync.js).
+// Direktori instansi, bisnis, dan gang. Panel Discord (panel.js) menulis ke sini; sync.js menerapkannya.
 
 const fs     = require('fs');
 const path   = require('path');
@@ -136,13 +136,6 @@ function resolveLogo(input, upload, current) {
     fs.writeFileSync(path.join(LOGO_DIR, name), upload);
     return `logos/${name}`;
   }
-  const asset = String(input.asset ?? '').trim().replace(/^assets\//, '');
-  if (asset) {
-    if (!/^[\w-][\w.-]*$/.test(asset) || !fs.existsSync(path.join(ASSETS_DIR, asset))) {
-      throw new DirectoryError(`File assets/${asset.slice(0, 80)} tidak ditemukan.`);
-    }
-    return `assets/${asset}`;
-  }
   return current;
 }
 
@@ -181,8 +174,8 @@ const save = db.transaction((id, input, upload, actor) => {
   const duplicate = list(data.category).find((e) => e.id !== before?.id && e.name.toLowerCase() === data.name.toLowerCase());
   if (duplicate) throw new DirectoryError(`"${duplicate.name}" sudah ada${duplicate.active ? '' : ' (nonaktif, aktifkan lagi saja)'}.`);
 
-  data.logo = resolveLogo({ ...data, asset: input.asset }, upload, before?.logo ?? '');
-  if (!logoFile(data)) throw new DirectoryError('Logo wajib: unggah PNG atau isi nama file di assets/.');
+  data.logo = resolveLogo(data, upload, before?.logo ?? '');
+  if (!logoFile(data)) throw new DirectoryError('Logo wajib: unggah PNG persegi.');
 
   const moved = !before || before.category !== data.category || before.section !== data.section;
   const row = { ...data, actor, position: moved ? nextPosition() : before.position };

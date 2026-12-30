@@ -29,8 +29,8 @@ module.exports = {
         return await command.execute(client, interaction);
       }
 
-      if (interaction.isButton()) {
-        counter.increment('buttons');
+      if (interaction.isButton() || interaction.isAnySelectMenu()) {
+        if (interaction.isButton()) counter.increment('buttons');
         // customId tanpa handler (mis. tombol display saja) diabaikan.
         // "nama:argumen" diarahkan ke handler "nama".
         const button = client.buttons?.get(interaction.customId)
@@ -39,7 +39,9 @@ module.exports = {
       }
 
       if (interaction.isModalSubmit()) {
-        return await client.modals?.get(interaction.customId)?.execute(client, interaction);
+        const modal = client.modals?.get(interaction.customId)
+          ?? client.modals?.get(interaction.customId.split(':')[0]);
+        return await modal?.execute(client, interaction);
       }
     } catch (err) {
       counter.increment('errors');

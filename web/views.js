@@ -28,7 +28,7 @@ function layout(body, { user, csrf } = {}) {
 <body>
   <header>
     <a href="/" class="brand">IME Bot Panel</a>
-    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/feedback">Feedback</a><a href="/messages">Pesan</a><a href="/directory">Direktori</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
+    ${user ? '<nav><a href="/">Command</a><a href="/autoreply">Auto reply</a><a href="/feedback">Feedback</a><a href="/messages">Pesan</a><a href="/announce">Kirim pengumuman</a><a href="/schedules">Jadwal</a><a href="/automod">Automod</a><a href="/history">Riwayat</a></nav>' : ''}
     ${account}
   </header>
   <main>${body}</main>
@@ -452,95 +452,4 @@ function feedback({ days, commands, keywords, unhelpful, names, prefix, user, cs
     ${list(unhelpful.map((r) => item(esc(r.content), `<code>${esc(prefix + r.command)}</code> · #${esc(names[r.channel_id] ?? r.channel_id)} · ${esc(r.created_at)}`)).join(''))}`, { user, csrf });
 }
 
-function directory({ groups, user, csrf, error, notice }) {
-  const post = (action, label, style = 'ghost', confirm = '') => `
-    <form method="post" action="${action}"${confirm ? ` data-confirm="${esc(confirm)}"` : ''}>
-      <input type="hidden" name="_csrf" value="${esc(csrf)}">
-      <button class="${style}">${label}</button>
-    </form>`;
-
-  const row = (e) => `
-    <li>
-      <div>
-        <strong>${esc(e.name)}</strong>
-        ${e.active ? '' : '<span class="badge">nonaktif</span>'}
-        ${e.hasLogo ? `<img class="logo" src="/directory/logo/${e.id}" alt="">` : '<span class="badge gagal">belum ada logo</span>'}
-      </div>
-      <div class="actions">
-        <a class="button ghost" href="/directory/edit/${e.id}">Edit</a>
-        ${post(`/directory/up/${e.id}`, '↑')}
-        ${post(`/directory/down/${e.id}`, '↓')}
-        ${e.active
-          ? post(`/directory/toggle/${e.id}`, 'Nonaktifkan', 'danger', `Nonaktifkan ${e.name}?`)
-          : post(`/directory/toggle/${e.id}`, 'Aktifkan') + post(`/directory/delete/${e.id}`, 'Hapus permanen', 'danger', `Hapus permanen ${e.name}?`)}
-      </div>
-    </li>`;
-
-  const body = groups.map((group) => {
-    const { state } = group;
-    const status = !state.published ? '<span class="badge">belum diterbitkan</span>'
-      : state.apply_error ? '<span class="badge gagal">gagal</span>'
-      : state.version > state.applied_version ? '<span class="badge menunggu">menunggu bot</span>'
-      : '<span class="badge terkirim">terkirim</span>';
-
-    const sections = Object.entries(group.sections).map(([id, label]) => {
-      const rows = group.entries.filter((e) => e.section === id).map(row).join('');
-      return `
-        <h3>${esc(label)} <a class="button ghost" href="/directory/new?target=${group.id}:${id}">Tambah</a></h3>
-        <ul class="commands">${rows || '<li class="muted">Belum ada entri.</li>'}</ul>`;
-    }).join('');
-
-    return `
-      <h2>${esc(group.label)} ${status}</h2>
-      ${state.apply_error ? `<p class="error-text">${esc(state.apply_error)}</p>` : ''}
-      <div class="actions">
-        ${state.published
-          ? post(`/directory/publish/${group.id}`, 'Terapkan ulang')
-            + post(`/directory/repost/${group.id}`, 'Kirim ulang berurutan', 'ghost', 'Hapus semua pesan direktori ini lalu kirim ulang?')
-          : post(`/directory/publish/${group.id}`, 'Terbitkan ke Discord', '', `Kirim daftar ${group.label} ke channel Discord?`)}
-      </div>
-      ${sections}`;
-  }).join('');
-
-  return layout(`
-    <div class="toolbar">
-      <h1>Direktori</h1>
-      <a class="button" href="/directory/new">Tambah entri</a>
-    </div>
-    ${alert(error, notice)}
-    ${body}`, { user, csrf });
-}
-
-function directoryForm({ entry, categories, recruitment, user, csrf, error }) {
-  const action = entry.id ? `/directory/edit/${Number(entry.id)}` : '/directory/new';
-  const targets = Object.entries(categories).map(([category, { label, sections }]) => `
-    <optgroup label="${esc(label)}">${Object.entries(sections).map(([section, name]) => {
-      const value = `${category}:${section}`;
-      return `<option value="${value}"${entry.target === value ? ' selected' : ''}>${esc(name)}</option>`;
-    }).join('')}</optgroup>`).join('');
-  const field = (name, label, max, extra = '') =>
-    `<label>${label}<input name="${name}" value="${esc(entry[name])}" maxlength="${max}" ${extra}></label>`;
-
-  return layout(`
-    <h1>${entry.id ? 'Edit entri' : 'Tambah entri'}</h1>
-    ${alert(error)}
-    <form method="post" action="${action}" enctype="multipart/form-data" class="editor">
-      <input type="hidden" name="_csrf" value="${esc(csrf)}">
-      <label>Kategori / tingkatan<select name="target" required>${targets}</select></label>
-      ${field('name', 'Nama', 80, 'required')}
-      <label>Logo (PNG persegi, maksimal 1 MB)<input type="file" name="logo" accept="image/png"></label>
-      ${field('asset', 'Atau nama file di assets/ (contoh: gang-nama.png)', 100)}
-      <p class="muted">Kosongkan keduanya untuk memakai logo yang sekarang.</p>
-      ${field('description', 'Deskripsi (opsional)', 200)}
-      ${field('leader', 'Pemimpin (opsional)', 60)}
-      ${field('link', 'Link Discord (opsional)', 200, 'placeholder="https://discord.gg/..."')}
-      <label>Status rekrutmen<select name="recruitment">${Object.entries(recruitment).map(([value, label]) =>
-        `<option value="${value}"${(entry.recruitment ?? '') === value ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>
-      <div class="actions">
-        <button>Simpan</button>
-        <a class="button ghost" href="/directory">Batal</a>
-      </div>
-    </form>`, { user, csrf });
-}
-
-module.exports = { directory, directoryForm, feedback, messages, messageForm, messageHistory, login, list, form, history, rules, ruleForm, schedules, automod, announce };
+module.exports = { feedback, messages, messageForm, messageHistory, login, list, form, history, rules, ruleForm, schedules, automod, announce };
