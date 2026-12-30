@@ -130,7 +130,7 @@ Pesan statis (rules, FAQ, kamus, keybind, dll.) dikelola dari panel web di menu 
 - Ketik `.direktori` di channel admin untuk memasang panel. Hanya role di `web.adminRoleIds` yang bisa memakainya.
 - Channel tujuan tiap kategori diatur di `config.json` (`directory.channels`).
 - Tidak ada yang dikirim sebelum admin menekan **Terbitkan**. Setelah itu perubahan diterapkan otomatis.
-- Logo: PNG persegi, maksimal 1 MB, diunggah lewat form panel (disimpan di `data/logos/`, sertakan folder ini saat backup).
+- Logo: PNG persegi, maksimal 10 MB, dikecilkan otomatis ke 512×512. Diunggah lewat form panel (disimpan di `data/logos/`, sertakan folder ini saat backup).
 - Bot membagi maksimal 7 entri per pesan. Kalau urutan tidak bisa dijaga dengan mengedit, semua pesan di channel itu dihapus lalu dikirim ulang.
 - Command `.instansi`, `.bisnis`, `.gang` dibuat sekali dan bisa diubah di panel web menu Command.
 

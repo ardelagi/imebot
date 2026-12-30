@@ -34,7 +34,7 @@ const MAX_NAME = 80;
 const MAX_DESCRIPTION = 200;
 const MAX_LEADER = 60;
 const MAX_LINK = 200;
-const MAX_LOGO_BYTES = 1024 * 1024;
+const MAX_LOGO_BYTES = 10 * 1024 * 1024; // unggahan; disimpan setelah dikecilkan (logo.js)
 
 const SEED = {
   instansi: {
@@ -121,7 +121,7 @@ function logoFile(entry) {
 // ========================= LOGO =========================
 
 function checkPng(buffer) {
-  if (buffer.length > MAX_LOGO_BYTES) throw new DirectoryError('Logo maksimal 1 MB.');
+  if (buffer.length > MAX_LOGO_BYTES) throw new DirectoryError('Logo maksimal 10 MB.');
   if (buffer.length < 24 || buffer.toString('hex', 0, 8) !== '89504e470d0a1a0a') throw new DirectoryError('Logo harus file PNG.');
   if (buffer.readUInt32BE(16) !== buffer.readUInt32BE(20)) throw new DirectoryError('Logo harus persegi, misalnya 512×512.');
 }

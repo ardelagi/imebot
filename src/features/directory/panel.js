@@ -12,6 +12,7 @@ const colors = require('colors');
 const config = require('../../config');
 const repo   = require('./repo');
 const sync   = require('./sync');
+const { shrinkLogo } = require('./logo');
 const ui     = require('../../utils/ui');
 
 const PAGE = 25; // batas pilihan per menu
@@ -163,7 +164,7 @@ function form(entry, target) {
       input('name', 'Nama', repo.MAX_NAME, { required: true }),
       new LabelBuilder()
         .setLabel('Logo')
-        .setDescription(needLogo ? 'PNG persegi, maksimal 1 MB' : 'Kosongkan kalau tidak diganti. PNG persegi, maks. 1 MB')
+        .setDescription(needLogo ? 'PNG persegi, maksimal 10 MB' : 'Kosongkan kalau tidak diganti. PNG persegi, maks. 10 MB')
         .setFileUploadComponent(new FileUploadBuilder().setCustomId('logo').setRequired(needLogo).setMaxValues(1)),
       input('description', 'Deskripsi (opsional)', repo.MAX_DESCRIPTION, { long: true }),
       input('leader', 'Pemimpin (opsional)', repo.MAX_LEADER),
@@ -177,10 +178,10 @@ const asInput = (e, changes) => ({ ...e, target: `${e.category}:${e.section}`, .
 
 async function download(file) {
   if (!file) return undefined;
-  if (file.size > repo.MAX_LOGO_BYTES) throw new repo.DirectoryError('Logo maksimal 1 MB.');
-  const res = await fetch(file.url, { signal: AbortSignal.timeout(15_000) });
+  if (file.size > repo.MAX_LOGO_BYTES) throw new repo.DirectoryError('Logo maksimal 10 MB.');
+  const res = await fetch(file.url, { signal: AbortSignal.timeout(60_000) });
   if (!res.ok) throw new repo.DirectoryError('Gagal mengunduh logo. Coba lagi.');
-  return Buffer.from(await res.arrayBuffer());
+  return shrinkLogo(Buffer.from(await res.arrayBuffer()));
 }
 
 /** Balasan ephemeral baru (dari panel) atau mengganti balasan yang sedang dibuka. */
