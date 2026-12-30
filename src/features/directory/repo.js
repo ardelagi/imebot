@@ -34,6 +34,7 @@ const MAX_NAME = 80;
 const MAX_DESCRIPTION = 200;
 const MAX_LEADER = 60;
 const MAX_LINK = 200;
+const MAX_EXTRA_LOGOS = 3;
 const MAX_LOGO_BYTES = 10 * 1024 * 1024; // unggahan; disimpan setelah dikecilkan (logo.js)
 
 const SEED = {
@@ -73,6 +74,11 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS directory_pages (key TEXT PRIMARY KEY, hash TEXT NOT NULL);
 `);
 
+// Kolom menyusul untuk database yang sudah berjalan.
+if (!db.prepare('PRAGMA table_info(directory_entries)').all().some((c) => c.name === 'extra_logos')) {
+  db.exec("ALTER TABLE directory_entries ADD COLUMN extra_logos TEXT NOT NULL DEFAULT '[]'");
+}
+
 db.transaction(() => {
   // Baris state sekaligus penanda bahwa isi awal sudah pernah dimasukkan.
   if (db.prepare('SELECT 1 FROM directory_state').get()) return;
@@ -107,36 +113,32 @@ const state = (category) => db.prepare('SELECT * FROM directory_state WHERE cate
 
 const slug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'logo';
 
-/** File logo sebuah entri: pilihan admin, atau assets/<kategori>-<nama>.png kalau ada. */
-function logoFile(entry) {
-  const candidates = entry.logo ? [entry.logo] : [`assets/${entry.category}-${slug(entry.name)}.png`];
-  for (const value of candidates) {
-    const [folder, name] = value.split('/');
-    const file = path.join(folder === 'logos' ? LOGO_DIR : ASSETS_DIR, path.basename(name));
-    if (fs.existsSync(file)) return file;
-  }
-  return null;
+function findFile(value) {
+  const [folder, name] = value.split('/');
+  const file = path.join(folder === 'logos' ? LOGO_DIR : ASSETS_DIR, path.basename(name));
+  return fs.existsSync(file) ? file : null;
 }
+
+/** File logo utama: pilihan admin, atau assets/<kategori>-<nama>.png kalau ada. */
+const logoFile = (entry) => findFile(entry.logo || `assets/${entry.category}-${slug(entry.name)}.png`);
+
+const extraFiles = (entry) => JSON.parse(entry.extra_logos || '[]').map(findFile).filter(Boolean);
 
 // ========================= LOGO =========================
 
 function checkPng(buffer) {
   if (buffer.length > MAX_LOGO_BYTES) throw new DirectoryError('Logo maksimal 10 MB.');
   if (buffer.length < 24 || buffer.toString('hex', 0, 8) !== '89504e470d0a1a0a') throw new DirectoryError('Logo harus file PNG.');
-  if (buffer.readUInt32BE(16) !== buffer.readUInt32BE(20)) throw new DirectoryError('Logo harus persegi, misalnya 512×512.');
 }
 
 /** @returns {string} nilai kolom logo */
-function resolveLogo(input, upload, current) {
-  if (upload?.length) {
-    checkPng(upload);
-    fs.mkdirSync(LOGO_DIR, { recursive: true });
-    // Nama unik supaya file lama tidak tertimpa dan perubahan logo terdeteksi.
-    const name = `${input.category}-${slug(input.name).slice(0, 40)}-${crypto.randomBytes(4).toString('hex')}.png`;
-    fs.writeFileSync(path.join(LOGO_DIR, name), upload);
-    return `logos/${name}`;
-  }
-  return current;
+function storeLogo({ category, name }, upload) {
+  checkPng(upload);
+  fs.mkdirSync(LOGO_DIR, { recursive: true });
+  // Nama unik supaya file lama tidak tertimpa dan perubahan logo terdeteksi.
+  const file = `${category}-${slug(name).slice(0, 40)}-${crypto.randomBytes(4).toString('hex')}.png`;
+  fs.writeFileSync(path.join(LOGO_DIR, file), upload);
+  return `logos/${file}`;
 }
 
 // ========================= TULIS =========================
@@ -174,7 +176,7 @@ const save = db.transaction((id, input, upload, actor) => {
   const duplicate = list(data.category).find((e) => e.id !== before?.id && e.name.toLowerCase() === data.name.toLowerCase());
   if (duplicate) throw new DirectoryError(`"${duplicate.name}" sudah ada${duplicate.active ? '' : ' (nonaktif, aktifkan lagi saja)'}.`);
 
-  data.logo = resolveLogo(data, upload, before?.logo ?? '');
+  data.logo = upload?.length ? storeLogo(data, upload) : before?.logo ?? '';
   if (!logoFile(data)) throw new DirectoryError('Logo wajib: unggah PNG persegi.');
 
   const moved = !before || before.category !== data.category || before.section !== data.section;
@@ -190,6 +192,29 @@ const save = db.transaction((id, input, upload, actor) => {
   }
   bump(data.category);
   return data;
+});
+
+const setExtras = (entry, values, actor) => {
+  db.prepare("UPDATE directory_entries SET extra_logos = ?, updated_by = ?, updated_at = datetime('now', 'localtime') WHERE id = ?")
+    .run(JSON.stringify(values), actor, entry.id);
+  bump(entry.category);
+};
+
+const addLogos = db.transaction((id, uploads, actor) => {
+  const entry = get(id);
+  if (!entry) throw new DirectoryError('Entri tidak ditemukan.');
+  if (!logoFile(entry)) throw new DirectoryError('Isi logo utama dulu lewat tombol Ubah.');
+  const current = JSON.parse(entry.extra_logos);
+  if (current.length + uploads.length > MAX_EXTRA_LOGOS) {
+    throw new DirectoryError(`Logo tambahan maksimal ${MAX_EXTRA_LOGOS} (sekarang ${current.length}).`);
+  }
+  uploads.forEach(checkPng); // semua dicek dulu supaya tidak ada yang tersimpan separuh
+  setExtras(entry, [...current, ...uploads.map((u) => storeLogo(entry, u))], actor);
+});
+
+const clearLogos = db.transaction((id, actor) => {
+  const entry = get(id);
+  if (entry) setExtras(entry, [], actor);
 });
 
 const toggle = db.transaction((id, actor) => {
@@ -238,7 +263,7 @@ const setPageHash = (key, hash) =>
   db.prepare('INSERT INTO directory_pages (key, hash) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET hash = excluded.hash').run(key, hash);
 
 module.exports = {
-  DirectoryError, CATEGORIES, RECRUITMENT, MAX_NAME, MAX_DESCRIPTION, MAX_LEADER, MAX_LINK, MAX_LOGO_BYTES, LOGO_DIR,
-  list, get, state, logoFile, save, toggle, remove, move, publish,
+  DirectoryError, CATEGORIES, RECRUITMENT, MAX_NAME, MAX_DESCRIPTION, MAX_LEADER, MAX_LINK, MAX_LOGO_BYTES, MAX_EXTRA_LOGOS, LOGO_DIR,
+  list, get, state, logoFile, extraFiles, addLogos, clearLogos, save, toggle, remove, move, publish,
   pending, markApplied, pageKeys, pageHash, setPageHash,
 };

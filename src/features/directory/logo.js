@@ -7,12 +7,19 @@ const { DirectoryError } = require('./repo');
 const SIZE = 512;
 const PNG  = '89504e470d0a1a0a';
 
-/** PNG dikecilkan ke maksimal 512 px; file lain dikembalikan apa adanya untuk ditolak repo. */
+/**
+ * PNG dikecilkan ke maksimal 512 px. Logo yang tidak persegi diberi ruang transparan,
+ * karena thumbnail Discord memotong gambar menjadi persegi.
+ * File selain PNG dikembalikan apa adanya untuk ditolak repo.
+ */
 async function shrinkLogo(buffer) {
   if (buffer.toString('hex', 0, 8) !== PNG) return buffer;
   try {
+    const { width, height } = await sharp(buffer).metadata();
+    const side = Math.min(SIZE, Math.max(width, height));
     return await sharp(buffer)
-      .resize(SIZE, SIZE, { fit: 'inside', withoutEnlargement: true }) // rasio tetap
+      .ensureAlpha()
+      .resize(side, side, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png({ compressionLevel: 9 })
       .toBuffer();
   } catch {

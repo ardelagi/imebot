@@ -2,9 +2,8 @@
 // Panel Direktori di Discord. Semua tombol, menu, dan form memakai customId "dir:<aksi>:<argumen>".
 
 const fs   = require('fs');
-const path = require('path');
 const {
-  MessageFlags, ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder,
+  MessageFlags, ContainerBuilder, TextDisplayBuilder,
   ActionRowBuilder, ButtonBuilder, ButtonStyle, StringSelectMenuBuilder,
   ModalBuilder, LabelBuilder, TextInputBuilder, TextInputStyle, FileUploadBuilder,
 } = require('discord.js');
@@ -12,6 +11,7 @@ const colors = require('colors');
 const config = require('../../config');
 const repo   = require('./repo');
 const sync   = require('./sync');
+const { addEntry } = require('./build');
 const { shrinkLogo } = require('./logo');
 const ui     = require('../../utils/ui');
 
@@ -113,25 +113,21 @@ function entryCard(id, note = '') {
     `Rekrutmen: ${repo.RECRUITMENT[e.recruitment]}`,
   ].filter(Boolean).join('\n');
 
-  const file = repo.logoFile(e);
+  const extras = repo.extraFiles(e);
+  const logo = new ContainerBuilder();
   const files = [];
-  let head = text(`${info}\n-# Belum ada logo. Tekan Ubah untuk mengunggah.`);
-  if (file) {
-    const name = path.basename(file).replace(/[^\w.-]/g, '-');
-    files.push({ attachment: file, name });
-    head = new SectionBuilder().addTextDisplayComponents(text(info))
-      .setThumbnailAccessory(new ThumbnailBuilder().setURL(`attachment://${name}`));
-  }
+  addEntry(logo, files, e, repo.logoFile(e) ? info : `${info}\n-# Belum ada logo. Tekan Ubah untuk mengunggah.`);
 
   return {
     ...view(
       ...(note ? [text(note)] : []),
-      head,
+      logo,
       row(
         button(`dir:edit:${e.id}`, 'Ubah', ButtonStyle.Primary),
         button(`dir:recruit:${e.id}`, 'Ganti rekrutmen'),
         button(`dir:up:${e.id}`, 'Naik'),
         button(`dir:down:${e.id}`, 'Turun'),
+        button(`dir:logos:${e.id}`, 'Tambah logo', ButtonStyle.Secondary, extras.length >= repo.MAX_EXTRA_LOGOS),
       ),
       select(`dir:move:${e.id}`, 'Pindah tingkatan', targets(`${e.category}:${e.section}`)),
       row(
@@ -140,6 +136,7 @@ function entryCard(id, note = '') {
           ? button(`dir:toggle:${e.id}`, 'Nonaktifkan', ButtonStyle.Danger)
           : button(`dir:toggle:${e.id}`, 'Aktifkan', ButtonStyle.Success),
         ...(e.active ? [] : [button(`dir:delete:${e.id}`, 'Hapus permanen', ButtonStyle.Danger)]),
+        ...(extras.length ? [button(`dir:clearlogos:${e.id}`, 'Hapus logo tambahan')] : []),
       ),
     ),
     files,
@@ -163,13 +160,22 @@ function form(entry, target) {
     .addLabelComponents(
       input('name', 'Nama', repo.MAX_NAME, { required: true }),
       new LabelBuilder()
-        .setLabel('Logo')
-        .setDescription(needLogo ? 'PNG persegi, maksimal 10 MB' : 'Kosongkan kalau tidak diganti. PNG persegi, maks. 10 MB')
+        .setLabel('Logo utama')
+        .setDescription(needLogo ? 'PNG, maksimal 10 MB' : 'Kosongkan kalau tidak diganti. PNG, maks. 10 MB')
         .setFileUploadComponent(new FileUploadBuilder().setCustomId('logo').setRequired(needLogo).setMaxValues(1)),
       input('description', 'Deskripsi (opsional)', repo.MAX_DESCRIPTION, { long: true }),
       input('leader', 'Pemimpin (opsional)', repo.MAX_LEADER),
       input('link', 'Link Discord (opsional)', repo.MAX_LINK),
     );
+}
+
+function logoForm(entry) {
+  const free = repo.MAX_EXTRA_LOGOS - repo.extraFiles(entry).length;
+  return new ModalBuilder().setCustomId(`dir:addlogo:${entry.id}`).setTitle('Tambah logo')
+    .addLabelComponents(new LabelBuilder()
+      .setLabel('Logo tambahan')
+      .setDescription(`Bisa pilih sampai ${free} file PNG, maks. 10 MB per file`)
+      .setFileUploadComponent(new FileUploadBuilder().setCustomId('logos').setRequired(true).setMaxValues(Math.max(free, 1))));
 }
 
 // ========================= AKSI =========================
@@ -191,6 +197,13 @@ async function submit(i) {
   const [, action, ...args] = i.customId.split(':');
   await i.deferReply({ flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2 });
   try {
+    if (action === 'addlogo') {
+      const uploads = [];
+      for (const file of i.fields.getUploadedFiles('logos').values()) uploads.push(await download(file));
+      repo.addLogos(args[0], uploads, i.user.username);
+      console.log(colors.cyan(`[DIREKTORI] ${i.user.username} menambah logo entri #${args[0]}`));
+      return await i.editReply(entryCard(args[0], '✅ Logo ditambahkan.'));
+    }
     const before = action === 'save' ? repo.get(args[0]) : null;
     if (action === 'save' && !before) throw new repo.DirectoryError('Entri sudah tidak ada.');
     const fields = Object.fromEntries(['name', 'description', 'leader', 'link'].map((id) => [id, i.fields.getTextInputValue(id)]));
@@ -247,10 +260,12 @@ async function handle(client, i) {
   const entry = repo.get(args[0]);
   if (!entry) return i.update(entryCard(args[0]));
   if (action === 'edit') return i.showModal(form(entry));
+  if (action === 'logos') return i.showModal(logoForm(entry));
 
   try {
     if (action === 'up' || action === 'down') repo.move(entry.id, action === 'up' ? -1 : 1);
     else if (action === 'toggle') repo.toggle(entry.id, actor);
+    else if (action === 'clearlogos') repo.clearLogos(entry.id, actor);
     else if (action === 'recruit') {
       const order = Object.keys(repo.RECRUITMENT);
       const next = order[(order.indexOf(entry.recruitment) + 1) % order.length];

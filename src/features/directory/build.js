@@ -5,12 +5,13 @@ const path   = require('path');
 const crypto = require('crypto');
 const {
   MessageFlags, ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder,
-  SeparatorBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle,
+  SeparatorBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MediaGalleryBuilder, MediaGalleryItemBuilder,
 } = require('discord.js');
 const repo = require('./repo');
 
-// 7 entri = paling banyak 30 komponen (batas 40) dan 7 lampiran (batas 10).
+// 7 entri = paling banyak 37 komponen (batas 40).
 const PER_MESSAGE = 7;
+const MAX_FILES   = 10; // batas lampiran Discord; logo tambahan ikut dihitung
 const MAX_CHARS   = 3800; // batas Discord 4000, sisakan untuk judul
 
 const text = (content) => new TextDisplayBuilder().setContent(content);
@@ -29,15 +30,19 @@ function entryText(e) {
 function chunk(entries) {
   const chunks = [];
   let size = 0;
+  let files = 0;
   for (const entry of entries) {
     const length = entryText(entry).length;
+    const logos = (repo.logoFile(entry) ? 1 : 0) + repo.extraFiles(entry).length;
     const last = chunks.at(-1);
-    if (!last || last.length >= PER_MESSAGE || size + length > MAX_CHARS) {
+    if (!last || last.length >= PER_MESSAGE || size + length > MAX_CHARS || files + logos > MAX_FILES) {
       chunks.push([entry]);
       size = length;
+      files = logos;
     } else {
       last.push(entry);
       size += length;
+      files += logos;
     }
   }
   return chunks;
@@ -53,22 +58,37 @@ function payload(key, container, files = []) {
   };
 }
 
+/** Tambahkan satu entri (teks, logo utama, logo tambahan) beserta lampirannya. */
+function addEntry(container, files, entry, body) {
+  const attach = (file) => {
+    // Awalan id mencegah dua lampiran bernama sama.
+    const name = `${entry.id}-${path.basename(file).replace(/[^\w.-]/g, '-')}`;
+    files.push({ attachment: file, name });
+    return `attachment://${name}`;
+  };
+
+  const main = repo.logoFile(entry);
+  if (main) {
+    container.addSectionComponents(new SectionBuilder()
+      .addTextDisplayComponents(text(body))
+      .setThumbnailAccessory(new ThumbnailBuilder().setURL(attach(main)).setDescription(`Logo ${entry.name}`)));
+  } else { // Section wajib punya thumbnail; tanpa logo tampil sebagai teks biasa.
+    container.addTextDisplayComponents(text(body));
+  }
+
+  const extras = repo.extraFiles(entry);
+  if (extras.length) {
+    container.addMediaGalleryComponents(new MediaGalleryBuilder().addItems(
+      extras.map((file) => new MediaGalleryItemBuilder().setURL(attach(file)).setDescription(`Logo ${entry.name}`))));
+  }
+}
+
 function entryPage(key, heading, entries) {
   const container = new ContainerBuilder().addTextDisplayComponents(text(heading));
   const files = [];
   for (const entry of entries) {
     container.addSeparatorComponents(new SeparatorBuilder());
-    const file = repo.logoFile(entry);
-    if (!file) { // Section wajib punya thumbnail; tanpa logo tampil sebagai teks biasa.
-      container.addTextDisplayComponents(text(entryText(entry)));
-      continue;
-    }
-    // Awalan id mencegah dua lampiran bernama sama.
-    const name = `${entry.id}-${path.basename(file).replace(/[^\w.-]/g, '-')}`;
-    files.push({ attachment: file, name });
-    container.addSectionComponents(new SectionBuilder()
-      .addTextDisplayComponents(text(entryText(entry)))
-      .setThumbnailAccessory(new ThumbnailBuilder().setURL(`attachment://${name}`).setDescription(`Logo ${entry.name}`)));
+    addEntry(container, files, entry, entryText(entry));
   }
   return payload(key, container, files);
 }
@@ -107,4 +127,4 @@ function buildPages(category, links = {}) {
   return pages;
 }
 
-module.exports = { buildPages, indexPage, PER_MESSAGE };
+module.exports = { buildPages, indexPage, addEntry, PER_MESSAGE };
