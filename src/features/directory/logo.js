@@ -9,7 +9,7 @@ const PNG  = '89504e470d0a1a0a';
 
 /**
  * PNG dikecilkan ke maksimal 512 px. Logo yang tidak persegi diberi ruang transparan,
- * karena thumbnail Discord memotong gambar menjadi persegi.
+ * karena galeri Discord memotong gambar kalau ada lebih dari satu.
  * File selain PNG dikembalikan apa adanya untuk ditolak repo.
  */
 async function shrinkLogo(buffer) {

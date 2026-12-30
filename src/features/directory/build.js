@@ -4,12 +4,12 @@
 const path   = require('path');
 const crypto = require('crypto');
 const {
-  MessageFlags, ContainerBuilder, TextDisplayBuilder, SectionBuilder, ThumbnailBuilder,
+  MessageFlags, ContainerBuilder, TextDisplayBuilder,
   SeparatorBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MediaGalleryBuilder, MediaGalleryItemBuilder,
 } = require('discord.js');
 const repo = require('./repo');
 
-// 7 entri = paling banyak 37 komponen (batas 40).
+// 7 entri = paling banyak 30 komponen (batas 40).
 const PER_MESSAGE = 7;
 const MAX_FILES   = 10; // batas lampiran Discord; logo tambahan ikut dihitung
 const MAX_CHARS   = 3800; // batas Discord 4000, sisakan untuk judul
@@ -58,29 +58,20 @@ function payload(key, container, files = []) {
   };
 }
 
-/** Tambahkan satu entri (teks, logo utama, logo tambahan) beserta lampirannya. */
+/** Tambahkan satu entri: teks, lalu semua logonya (utama lebih dulu) dalam ukuran besar. */
 function addEntry(container, files, entry, body) {
-  const attach = (file) => {
+  container.addTextDisplayComponents(text(body));
+
+  const logos = [repo.logoFile(entry), ...repo.extraFiles(entry)].filter(Boolean);
+  if (!logos.length) return;
+
+  const items = logos.map((file) => {
     // Awalan id mencegah dua lampiran bernama sama.
     const name = `${entry.id}-${path.basename(file).replace(/[^\w.-]/g, '-')}`;
     files.push({ attachment: file, name });
-    return `attachment://${name}`;
-  };
-
-  const main = repo.logoFile(entry);
-  if (main) {
-    container.addSectionComponents(new SectionBuilder()
-      .addTextDisplayComponents(text(body))
-      .setThumbnailAccessory(new ThumbnailBuilder().setURL(attach(main)).setDescription(`Logo ${entry.name}`)));
-  } else { // Section wajib punya thumbnail; tanpa logo tampil sebagai teks biasa.
-    container.addTextDisplayComponents(text(body));
-  }
-
-  const extras = repo.extraFiles(entry);
-  if (extras.length) {
-    container.addMediaGalleryComponents(new MediaGalleryBuilder().addItems(
-      extras.map((file) => new MediaGalleryItemBuilder().setURL(attach(file)).setDescription(`Logo ${entry.name}`))));
-  }
+    return new MediaGalleryItemBuilder().setURL(`attachment://${name}`).setDescription(`Logo ${entry.name}`);
+  });
+  container.addMediaGalleryComponents(new MediaGalleryBuilder().addItems(items));
 }
 
 function entryPage(key, heading, entries) {
