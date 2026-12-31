@@ -127,8 +127,9 @@ Pesan statis (rules, FAQ, kamus, keybind, dll.) dikelola dari panel web di menu 
 
 ## Panel Server Up
 
-- Ketik `.serverup` di channel admin untuk memasang tombol pengumuman Server Up.
-- Channel tujuan dan ping diatur di `config.json` (`announcement.serverUp`). Saat ini masih channel uji dengan `pingEveryone: false`. Untuk dipakai sungguhan, ganti `channelId` dan ubah `pingEveryone` menjadi `true`, lalu restart bot.
+- Ketik `.serverup` untuk memasang tombol **UP**. Sekali tekan, pengumuman Server Up langsung terkirim tanpa konfirmasi (jeda 60 detik).
+- Hanya role di `announcement.serverUp.roleId` yang bisa memasang dan menekannya.
+- Channel tujuan dan ping `@everyone` diatur di `announcement.serverUp` (`config.json`).
 
 ## Direktori
 

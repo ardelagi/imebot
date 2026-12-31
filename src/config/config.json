@@ -10,8 +10,9 @@
   "announcement": {
     "maintenanceChannelId": "1419589149480058970",
     "serverUp": {
-      "channelId": "1445377818782339173",
-      "pingEveryone": false
+      "channelId": "1419589149480058970",
+      "pingEveryone": true,
+      "roleId": "1357424329280847992"
     }
   },
   "web": {
