@@ -8,7 +8,11 @@
     "channelId": "1484844151345512518"
   },
   "announcement": {
-    "maintenanceChannelId": "1419589149480058970"
+    "maintenanceChannelId": "1419589149480058970",
+    "serverUp": {
+      "channelId": "1445377818782339173",
+      "pingEveryone": false
+    }
   },
   "web": {
     "adminRoleIds": ["1381094853626171472"]

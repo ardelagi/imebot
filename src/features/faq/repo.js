@@ -7,7 +7,7 @@ const { db } = require('./schema');
 const NAME_PATTERN    = /^[a-z0-9_-]{1,32}$/;
 const MAX_DESCRIPTION = 100;
 const MAX_RESPONSE    = 4000; // batas teks Components V2
-const RESERVED        = new Set(['help', 'direktori']);
+const RESERVED        = new Set(['help', 'direktori', 'serverup']);
 
 /** Error yang pesannya aman ditampilkan ke admin. */
 class CommandError extends Error {}

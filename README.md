@@ -125,6 +125,11 @@ Pesan statis (rules, FAQ, kamus, keybind, dll.) dikelola dari panel web di menu 
 - Folder `src/messages/<folder>/*.json` hanya dipakai sebagai isi awal, diimpor **sekali** saat database pertama dibuat. Mengubah file itu setelahnya tidak berpengaruh.
 - Batas Discord: total teks 4000 karakter dan 40 komponen per pesan. Panel menolak kalau terlampaui.
 
+## Panel Server Up
+
+- Ketik `.serverup` di channel admin untuk memasang tombol pengumuman Server Up.
+- Channel tujuan dan ping diatur di `config.json` (`announcement.serverUp`). Saat ini masih channel uji dengan `pingEveryone: false`. Untuk dipakai sungguhan, ganti `channelId` dan ubah `pingEveryone` menjadi `true`, lalu restart bot.
+
 ## Direktori
 
 - Ketik `.direktori` di channel admin untuk memasang panel. Hanya role di `web.adminRoleIds` yang bisa memakainya.

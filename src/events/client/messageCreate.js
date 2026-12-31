@@ -6,6 +6,7 @@ const colors = require('colors');
 const { handlePrefixCommand } = require('../../features/faq/prefixCommand');
 const { handleAutoFaqReply } = require('../../features/faq/autoReply');
 const { postPanel } = require('../../features/directory/panel');
+const serverUp = require('../../features/announcement/serverUpPanel');
 const counter = require('../../utils/eventCounter');
 
 module.exports = {
@@ -19,6 +20,7 @@ module.exports = {
       counter.increment('messages');
 
       if (await postPanel(message)) return;
+      if (await serverUp.postPanel(message)) return;
 
       // ====== PREFIX COMMANDS ======
       const handled = await handlePrefixCommand(message);
