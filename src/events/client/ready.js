@@ -8,6 +8,7 @@ const { startMonitorLoop }          = require('../../features/serverMonitor/loop
 const { startMaintenanceAnnouncer } = require('../../features/announcement/announcer');
 const { removeLegacyMessages }      = require('../../features/announcement/cleanup');
 const { waitReady: waitRedis }      = require('../../utils/redisClient');
+const { ensurePanel }  = require('../../features/announcement/serverUpPanel');
 const config = require('../../config/config.json');
 
 module.exports = {
@@ -36,6 +37,7 @@ module.exports = {
     await startDirectorySync(client);
 
     await removeLegacyMessages(client);
+    await ensurePanel(client);
 
     const monitorChannelId = config?.monitor?.channelId;
     if (monitorChannelId && monitorChannelId !== 'CHANNEL_ID_DISINI') {

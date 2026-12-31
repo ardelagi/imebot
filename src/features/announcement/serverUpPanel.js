@@ -8,6 +8,8 @@ const colors = require('colors');
 const config = require('../../config');
 const ui     = require('../../utils/ui');
 const { compose } = require('./messages');
+const { getMessage } = require('../../database/db');
+const { spawnOrEdit } = require('../../utils/spawnManager');
 
 const ASSETS_DIR  = path.join(__dirname, '../../../assets');
 const COOLDOWN_MS = 60 * 1000; // cegah pengumuman dobel
@@ -63,4 +65,21 @@ async function postPanel(message) {
   return true;
 }
 
-module.exports = { handle, postPanel };
+/** Saat bot menyala: pasang tombol di panelChannelId kalau belum ada di sana. */
+async function ensurePanel(client) {
+  const channelId = target().panelChannelId;
+  if (!channelId) return;
+  try {
+    const row = getMessage('server-up-button');
+    if (row?.channel_id === channelId) {
+      const channel = await client.channels.fetch(channelId);
+      // Sudah ada: biarkan. Mengedit pesan di thread yang diarsipkan akan gagal dan memicu kiriman dobel.
+      if (await channel.messages.fetch(row.message_id).catch(() => null)) return;
+    }
+    await spawnOrEdit(client, 'server-up-button', channelId, panel());
+  } catch (err) {
+    console.log(colors.red(`[SERVER UP] Gagal memasang tombol: ${err.message}`));
+  }
+}
+
+module.exports = { handle, postPanel, ensurePanel };
